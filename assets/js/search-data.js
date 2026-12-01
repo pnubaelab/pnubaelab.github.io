@@ -672,11 +672,6 @@ ninja.data = [{
           description: "M.S Program",
           section: "People",handler: () => {
               window.location.href = "/people/%EC%9C%A4%EC%86%8C%EC%98%81/";
-            },},{id: "people-chaeho-yoon-윤채호",
-          title: 'Chaeho Yoon(윤채호)',
-          description: "Research Intern (Incoming)",
-          section: "People",handler: () => {
-              window.location.href = "/people/%EC%9C%A4%EC%B1%84%ED%98%B8/";
             },},{id: "people-gawon-lee-이가원",
           title: 'Gawon Lee(이가원)',
           description: "M.S. KISTI",
@@ -694,7 +689,7 @@ ninja.data = [{
               window.location.href = "/people/%EC%9D%B4%EB%A7%98/";
             },},{id: "people-minseop-lee-이민섭",
           title: 'Minseop Lee(이민섭)',
-          description: "M.S.",
+          description: "M.S. Korea Electric Power Corporation",
           section: "People",handler: () => {
               window.location.href = "/people/%EC%9D%B4%EB%AF%BC%EC%84%AD/";
             },},{id: "people-sangjae-lee-이상재",
@@ -727,6 +722,11 @@ ninja.data = [{
           description: "Doctor Program",
           section: "People",handler: () => {
               window.location.href = "/people/%EC%9E%84%EC%A7%84%ED%99%8D/";
+            },},{id: "people-jiwon-jeon-전지원",
+          title: 'Jiwon Jeon(전지원)',
+          description: "Undergraduate Student",
+          section: "People",handler: () => {
+              window.location.href = "/people/%EC%A0%84%EC%A7%80%EC%9B%90/";
             },},{id: "people-minsu-jeong-정민수",
           title: 'Minsu Jeong(정민수)',
           description: "M.S Program",
@@ -789,7 +789,7 @@ ninja.data = [{
               window.location.href = "/people/%ED%95%98%EB%8B%88%ED%94%84/";
             },},{id: "people-mingi-han-한민기",
           title: 'Mingi Han(한민기)',
-          description: "Undergraduate Student",
+          description: "Undergraduate Student. DN Solutions",
           section: "People",handler: () => {
               window.location.href = "/people/%ED%95%9C%EB%AF%BC%EA%B8%B0/";
             },},{id: "people-yeongjae-han-한영재",
@@ -804,7 +804,7 @@ ninja.data = [{
               window.location.href = "/people/%ED%97%88%EC%9E%AC%ED%98%84/";
             },},{id: "people-seongmoon-hong-홍성문",
           title: 'Seongmoon Hong(홍성문)',
-          description: "M.S",
+          description: "M.S. Korea Institute of Machinery &amp; Materials",
           section: "People",handler: () => {
               window.location.href = "/people/%ED%99%8D%EC%84%B1%EB%AC%B8/";
             },},{id: "people-hyeonseok-hwang-황현석",
