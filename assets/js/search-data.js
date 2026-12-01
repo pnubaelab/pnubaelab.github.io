@@ -1707,6 +1707,21 @@ ninja.data = [{
           description: "APIEMS 2026, BPEX, Busan, Korea",
           section: "Photo",handler: () => {
               window.location.href = "/photo/APIEMS2026_2/";
+            },},{id: "photo-apiems-2026",
+          title: 'APIEMS 2026',
+          description: "APIEMS 2026, BPEX, Busan, Korea",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/APIEMS2026_3/";
+            },},{id: "photo-apiems-2026",
+          title: 'APIEMS 2026',
+          description: "APIEMS 2026, BPEX, Busan, Korea",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/APIEMS2026_4/";
+            },},{id: "photo-apiems-2026",
+          title: 'APIEMS 2026',
+          description: "APIEMS 2026, BPEX, Busan, Korea",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/APIEMS2026_5/";
             },},{id: "projects-",
           title: '',
           description: "센서 인식 기술을 활용한 AGV 트랜스폰더 예지보전 기술 개발",
