@@ -351,3 +351,5 @@ latest_posts:
 </div>
 
 </div>
+
+{% include visitor_dashboard.liquid %}

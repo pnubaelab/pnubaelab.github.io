@@ -336,3 +336,15 @@
 {% endif %}
 
 <script defer src="{{ "/assets/js/optional-libraries.js" | relative_url | bust_file_cache }}"></script>
+
+{% if site.feedpulse_site_id %}
+  {% assign feedpulse_domain = site.feedpulse_domain | default: site.url | remove: "https://" | remove: "http://" | split: "/" | first | downcase %}
+  <script defer src="{{ '/assets/maps/d3-array.min.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/maps/d3-geo.min.js' | relative_url }}"></script>
+  <script
+    defer
+    src="{{ '/assets/js/visitor-dashboard.js' | relative_url }}"
+    data-feedpulse-site-id="{{ site.feedpulse_site_id }}"
+    data-feedpulse-domain="{{ feedpulse_domain }}"
+  ></script>
+{% endif %}

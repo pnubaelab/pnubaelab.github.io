@@ -1,0 +1,66 @@
+{% if site.feedpulse_site_id %}
+{% assign feedpulse_domain = site.feedpulse_domain | default: site.url | remove: "https://" | remove: "http://" | split: "/" | first | downcase %}
+<div class="visitor-dashboard-section" style="margin: 2rem 0;">
+  <section
+    class="fp-dashboard"
+    data-baseurl="{{ site.baseurl }}"
+    data-site-id="{{ site.feedpulse_site_id }}"
+    data-domain="{{ feedpulse_domain }}"
+    aria-label="Live visitor globe, statistics, flag counter, and traffic feed"
+  >
+    <div class="fp-dashboard__grid">
+      <div class="fp-globe">
+        <div class="fp-globe__stage">
+          <div class="fp-globe__tooltip" role="status" hidden></div>
+        </div>
+        <div class="fp-globe__links">
+          <a href="https://feed-pulse.com/dashboard?site={{ site.feedpulse_site_id }}" target="_blank" rel="noopener noreferrer">Live View ↗</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://feed-pulse.com/site/{{ feedpulse_domain }}/traffic" target="_blank" rel="noopener noreferrer">FeedPulse</a>
+        </div>
+      </div>
+
+      <div class="fp-metrics">
+        <div class="fp-metric-online" aria-live="polite">
+          <span class="fp-metric-online__dot" aria-hidden="true"></span>
+          <span class="fp-metric__online-value">0</span>
+          <span class="fp-metric-online__label">Online</span>
+        </div>
+        <div class="fp-metric-monthly" aria-live="polite">
+          <span class="fp-metric__monthly-value">0</span>
+          <span class="fp-metric-monthly__label">Visitors/mo</span>
+        </div>
+      </div>
+
+      <div class="fp-panel fp-panel--flags">
+        <div class="fp-panel__header">
+          <span class="fp-panel__title">Flag Counter</span>
+        </div>
+        <div class="fp-panel__list fp-flags__list" aria-live="polite">
+          <div class="fp-panel__empty">Loading…</div>
+        </div>
+        <div class="fp-panel__submeta fp-flags__count">0 countries</div>
+      </div>
+
+      <div class="fp-panel fp-panel--traffic">
+        <div class="fp-panel__header">
+          <span class="fp-panel__title">Live Traffic</span>
+          <span class="fp-panel__live-dot" aria-hidden="true"></span>
+        </div>
+        <div class="fp-panel__list fp-traffic__list" aria-live="polite">
+          <div class="fp-panel__empty">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <img
+        src="https://feed-pulse.com/api/track-pixel/{{ site.feedpulse_site_id }}?via=img&amp;nojs=1"
+        referrerpolicy="no-referrer-when-downgrade"
+        style="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none;"
+        alt=""
+      />
+    </noscript>
+  </section>
+</div>
+{% endif %}
