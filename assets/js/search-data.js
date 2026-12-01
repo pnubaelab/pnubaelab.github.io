@@ -1647,6 +1647,11 @@ ninja.data = [{
           description: "2026 INFORMS, San Francisco, CA, USA",
           section: "Photo",handler: () => {
               window.location.href = "/photo/2026Informs/";
+            },},{id: "photo-재영-생일",
+          title: '재영 생일',
+          description: "Happy Birthday!!!",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/%EC%9E%AC%EC%98%81%EC%83%9D%EC%9D%BC/";
             },},{id: "photo-2026년-icicic",
           title: '2026년 ICICIC',
           description: "ICICIC2026, Chongqing, China",
@@ -1692,6 +1697,16 @@ ninja.data = [{
           description: "GRN-BRI 2026, Jeonbuk National University, Jeonju, Korea",
           section: "Photo",handler: () => {
               window.location.href = "/photo/GRNBRI2026_4/";
+            },},{id: "photo-apiems-2026",
+          title: 'APIEMS 2026',
+          description: "APIEMS 2026, BPEX, Busan, Korea",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/APIEMS2026_1/";
+            },},{id: "photo-apiems-2026",
+          title: 'APIEMS 2026',
+          description: "APIEMS 2026, BPEX, Busan, Korea",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/APIEMS2026_2/";
             },},{id: "projects-",
           title: '',
           description: "센서 인식 기술을 활용한 AGV 트랜스폰더 예지보전 기술 개발",
