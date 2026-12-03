@@ -6,7 +6,7 @@ require_relative '../bin/asset_cache'
 
 module ResponsiveImageCache
   def generate(site)
-    photos = site.collections['photo']&.docs || []
+    photos = %w[photo people].flat_map { |name| site.collections[name]&.docs || [] }
     photos.each { |photo| photo.data.delete('photo_sources') }
     @photo_variants = Hash.new { |hash, path| hash[path] = [] }
     result = super

@@ -6,13 +6,16 @@ module Jekyll
     safe true
     priority :low
 
+    # Collections whose `img` front matter gets intrinsic dimensions.
+    COLLECTIONS = %w[photo people].freeze
+
     def generate(site)
-      photos = site.collections['photo']
-      return unless photos
+      documents = COLLECTIONS.flat_map { |name| site.collections[name]&.docs || [] }
+      return if documents.empty?
 
       source = File.realpath(site.source)
       cache = {}
-      photos.docs.each do |document|
+      documents.each do |document|
         document.data.delete('photo_width')
         document.data.delete('photo_height')
         path = local_image(source, document.data['img'])

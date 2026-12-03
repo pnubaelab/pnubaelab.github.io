@@ -1,5 +1,6 @@
 require 'open3'
 require_relative '../bin/asset_cache'
+require_relative 'photo_dimensions'
 
 module Jekyll
   # Average color per photo, shown as a placeholder while the image loads.
@@ -12,12 +13,12 @@ module Jekyll
     CACHE_NAMESPACE = 'photo-color-v1'.freeze
 
     def generate(site)
-      photos = site.collections['photo']
-      return unless photos
+      documents = PhotoDimensionsGenerator::COLLECTIONS.flat_map { |name| site.collections[name]&.docs || [] }
+      return if documents.empty?
 
       source = File.realpath(site.source)
       cache = SiteAssetCache.new(File.expand_path(site.config['cache_dir'] || '.jekyll-cache', site.source), CACHE_NAMESPACE)
-      photos.docs.each do |document|
+      documents.each do |document|
         document.data.delete('photo_color')
         path = local_image(source, document.data['img'])
         next unless path

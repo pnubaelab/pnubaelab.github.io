@@ -1,0 +1,56 @@
+{%- comment -%} Compact alumni row: avatar, name, and where they are now. {%- endcomment -%}
+{%- assign person = include.person -%}
+{%- assign person_link = person.url | relative_url -%}
+{%- if person.redirect -%}{%- assign person_link = person.redirect -%}{%- endif -%}
+{%- comment -%} The last "(...)" is the Korean name; earlier ones (nicknames) stay in the English name. {%- endcomment -%}
+{%- assign name_parts = person.title | split: '(' -%}
+{%- assign name_en = person.title | strip -%}
+{%- assign name_ko = '' -%}
+{%- if name_parts.size > 1 -%}
+  {%- assign name_ko = name_parts.last | remove: ')' | strip -%}
+  {%- assign ko_suffix = '(' | append: name_parts.last -%}
+  {%- assign name_en = person.title | replace: ko_suffix, '' | strip -%}
+{%- endif -%}
+{%- comment -%}
+  Split "PhD. Professor at X" / "M.S. LG Electronics" / "Undergraduate Student, Y"
+  into a degree line and a current-position line.
+{%- endcomment -%}
+{%- assign desc = person.description | default: '' | strip -%}
+{%- assign degree = '' -%}
+{%- assign position = desc -%}
+{%- assign head3 = desc | slice: 0, 3 -%}
+{%- assign head21 = desc | slice: 0, 21 -%}
+{%- if head3 == 'PhD' -%}
+  {%- assign degree = 'Ph.D.' -%}{%- assign position = desc | slice: 3, desc.size -%}
+{%- elsif head3 == 'M.S' -%}
+  {%- assign degree = 'M.S.' -%}{%- assign position = desc | slice: 3, desc.size -%}
+{%- elsif head21 == 'Undergraduate Student' -%}
+  {%- assign degree = 'Undergraduate' -%}{%- assign position = desc | slice: 21, desc.size -%}
+{%- endif -%}
+{%- assign position = position | strip -%}
+{%- assign lead = position | slice: 0 -%}
+{%- if lead == '.' or lead == ',' -%}{%- assign position = position | slice: 1, position.size | strip -%}{%- endif -%}
+{%- assign tail = position | slice: -1 -%}
+{%- if tail == '.' -%}{%- assign keep = position.size | minus: 1 -%}{%- assign position = position | slice: 0, keep -%}{%- endif -%}
+<a class="alumni-item" href="{{ person_link }}"{% if person.redirect %} target="_blank" rel="noopener"{% endif %}>
+  <span class="alumni-avatar"{% if person.photo_color %} style="--photo-color: {{ person.photo_color }}"{% endif %}>
+    {%- assign first_letter = name_en | slice: 0 -%}
+    <span class="person-initials" aria-hidden="true">{{ first_letter | upcase }}</span>
+    {%- if person.img and person.img != '' -%}
+      {%- assign sources = person.photo_sources -%}
+      <img
+        {% if sources and sources.size > 0 %}
+          src="{{ sources.first.url | relative_url }}"
+        {% else %}
+          src="{{ person.img | relative_url }}"
+        {% endif %}
+        width="56" height="56" alt="" loading="lazy" decoding="async" onerror="this.remove()"
+      >
+    {%- endif -%}
+  </span>
+  <span class="alumni-text">
+    <span class="alumni-name">{{ name_en }}{% if name_ko != '' %} <span class="alumni-name-ko">{{ name_ko }}</span>{% endif %}</span>
+    {% if degree != '' %}<span class="alumni-degree">{{ degree }}</span>{% endif %}
+    {% if position != '' %}<span class="alumni-position" title="{{ position | escape }}">{{ position }}</span>{% endif %}
+  </span>
+</a>

@@ -1,0 +1,30 @@
+{%- assign project = include.project -%}
+<article
+  class="pj-card"
+  data-title="{{ project.title | escape }}"
+  data-funder="{{ project.author | escape }}"
+  data-start="{{ project.start_date | date: '%Y-%m-%d' }}"
+  data-end="{{ project.end_date | date: '%Y-%m-%d' }}"
+>
+  <div class="pj-card-top">
+    <span class="pj-badge"></span>
+    <span class="pj-dates">
+      {{- project.start_date | date: '%Y.%m' -}}
+      {%- if project.end_date %} – {{ project.end_date | date: '%Y.%m' }}{% endif -%}
+    </span>
+  </div>
+  <h3 class="pj-card-title">
+    {%- if project.inline -%}
+      {{ project.title }}
+    {%- else -%}
+      <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
+    {%- endif -%}
+  </h3>
+  {%- if project.author %}
+    <span class="pj-funder"><i class="fa-solid fa-building-columns" aria-hidden="true"></i>{{ project.author }}</span>
+  {%- endif %}
+  <div class="pj-card-foot">
+    <span class="pj-duration"></span>
+    <div class="pj-meter" aria-hidden="true"><span></span></div>
+  </div>
+</article>

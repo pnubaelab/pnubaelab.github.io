@@ -1,0 +1,955 @@
+{%- comment -%}
+  Projects page: Gantt timeline + year-grouped project cards.
+  Status (ongoing / completed / upcoming) is computed in the browser against
+  the visitor's date, so it stays correct between site rebuilds.
+{%- endcomment -%}
+{%- assign projects = site.projects | where: 'category', 'projects' -%}
+{%- assign sorted_projects = projects | sort: 'end_date' | reverse -%}
+<style>
+  .pj {
+    --pj-accent: var(--global-theme-color);
+    /* Lab blue marks ongoing work; everything else stays neutral. */
+    --pj-ongoing: var(--global-theme-color);
+    --pj-upcoming: var(--global-text-color-light);
+    --pj-muted: var(--global-text-color-light);
+    --pj-line: var(--global-divider-color);
+    --pj-card: var(--global-card-bg-color);
+  }
+
+  /* ---------- Gantt ---------- */
+  .pj-gantt {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding: 1.1rem 1.1rem 0.8rem;
+    border: 1px solid var(--pj-line);
+    border-radius: 14px;
+    background: var(--pj-card);
+  }
+  .pj-gantt-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.9rem;
+  }
+  .pj-gantt-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .pj-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    font-size: 0.78rem;
+    color: var(--pj-muted);
+  }
+  .pj-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .pj-legend i {
+    display: inline-block;
+    width: 18px;
+    height: 8px;
+    border-radius: 4px;
+  }
+  .pj-legend .is-ongoing i {
+    background: var(--pj-ongoing);
+  }
+  .pj-legend .is-elapsed i {
+    background: color-mix(in srgb, var(--pj-ongoing) 60%, #fff);
+  }
+  .pj-legend .is-today i {
+    width: 2px;
+    height: 12px;
+    border-radius: 0;
+    background: #ef4444;
+  }
+
+  .pj-chart {
+    --label-w: 36%;
+    --row-h: 68px;
+    position: relative;
+  }
+  .pj-axis,
+  .pj-row {
+    display: grid;
+    grid-template-columns: var(--label-w) 1fr;
+    align-items: center;
+  }
+  .pj-axis {
+    position: sticky;
+    top: 56px;
+    z-index: 2;
+    height: 26px;
+    background: var(--pj-card);
+    border-bottom: 1px solid var(--pj-line);
+  }
+  .pj-track {
+    position: relative;
+    height: 100%;
+  }
+  .pj-year {
+    position: absolute;
+    top: 50%;
+    transform: translate(4px, -50%);
+    font-size: 0.72rem;
+    color: var(--pj-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Picker-wheel viewport: three rows visible, the middle one in focus. */
+  .pj-wheel {
+    position: relative;
+    height: calc(var(--row-h) * 3);
+  }
+  .pj-wheel-band {
+    position: absolute;
+    top: var(--row-h);
+    left: 0;
+    right: 0;
+    height: var(--row-h);
+    border-top: 1px solid color-mix(in srgb, var(--pj-ongoing) 35%, var(--pj-line));
+    border-bottom: 1px solid color-mix(in srgb, var(--pj-ongoing) 35%, var(--pj-line));
+    background: color-mix(in srgb, var(--pj-ongoing) 6%, transparent);
+    pointer-events: none;
+  }
+  .pj-rows {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    perspective: 700px;
+    touch-action: pan-x;
+    user-select: none;
+    cursor: grab;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0, #000 30%, #000 70%, rgba(0, 0, 0, 0.25) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0, #000 30%, #000 70%, rgba(0, 0, 0, 0.25) 100%);
+    outline: none;
+  }
+  .pj-rows.is-dragging {
+    cursor: grabbing;
+  }
+  .pj-wheel-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    font-size: 0.78rem;
+    color: var(--pj-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .pj-wheel-nav button {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid var(--pj-line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--global-text-color);
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      opacity 0.15s ease;
+  }
+  .pj-wheel-nav button:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--pj-ongoing) 12%, transparent);
+  }
+  .pj-wheel-nav button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .pj-wheel-nav strong {
+    color: var(--pj-ongoing);
+  }
+  .pj-grid {
+    position: absolute;
+    inset: 0 0 0 var(--label-w);
+    pointer-events: none;
+  }
+  .pj-grid-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px dashed var(--pj-line);
+  }
+  .pj-today {
+    position: absolute;
+    top: -4px;
+    bottom: 0;
+    border-left: 2px solid #ef4444;
+    z-index: 1;
+  }
+  .pj-today::before {
+    content: 'TODAY';
+    position: absolute;
+    top: -16px;
+    left: 0;
+    transform: translateX(-50%);
+    padding: 0 4px;
+    border-radius: 3px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .pj-row {
+    position: absolute;
+    top: var(--row-h);
+    left: 0;
+    right: 0;
+    align-items: stretch;
+    height: var(--row-h);
+    transform-origin: center center;
+    will-change: transform, opacity;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .pj-row:hover,
+  .pj-row:focus-visible {
+    background: color-mix(in srgb, var(--pj-accent) 8%, transparent);
+    outline: none;
+  }
+  .pj-label {
+    align-self: center;
+    padding: 0 1rem 0 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--global-text-color);
+    word-break: keep-all;
+  }
+  .pj-label-title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .pj-row.is-center .pj-label-title {
+    font-weight: 600;
+  }
+  .pj-label small {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin-top: 0.15rem;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--pj-muted);
+  }
+  .pj-bar {
+    position: absolute;
+    top: calc(50% - 7px);
+    height: 14px;
+    min-width: 6px;
+    border-radius: 7px;
+    background: var(--pj-accent);
+    opacity: 0.45;
+    transform-origin: left center;
+    transition:
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .pj-row:hover .pj-bar {
+    opacity: 0.8;
+  }
+  .pj-bar.is-ongoing {
+    opacity: 1;
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.28) 0 6px,
+        transparent 6px 12px
+      ),
+      var(--pj-ongoing);
+    background-size: 17px 17px, auto;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--pj-ongoing) 55%, transparent);
+    animation: pj-stripes 1.2s linear infinite;
+  }
+  .pj-bar.is-upcoming {
+    opacity: 1;
+    background: color-mix(in srgb, var(--pj-upcoming) 18%, transparent);
+    border: 1.5px dashed var(--pj-upcoming);
+  }
+  .pj-progress {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .pj-chart:not(.is-shown) .pj-bar {
+    transform: scaleX(0);
+  }
+  @keyframes pj-stripes {
+    to {
+      background-position: 17px 0, 0 0;
+    }
+  }
+
+  .pj-tip {
+    position: fixed;
+    z-index: 1000;
+    max-width: 320px;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    background: rgba(17, 24, 39, 0.95);
+    color: #f9fafb;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    pointer-events: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity 0.12s ease,
+      transform 0.12s ease;
+  }
+  .pj-tip.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .pj-tip strong {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .pj-tip span {
+    display: block;
+    color: #cbd5e1;
+  }
+
+  /* ---------- Year-grouped cards ---------- */
+  .pj-year-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin: 2.25rem 0 1rem;
+  }
+  .pj-year-head h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--global-text-color);
+    font-variant-numeric: tabular-nums;
+  }
+  .pj-year-head.is-active h2 {
+    color: var(--pj-ongoing);
+  }
+  .pj-year-head .pj-count {
+    font-size: 0.85rem;
+    color: var(--pj-muted);
+  }
+  .pj-year-head::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--pj-line);
+    transform: translateY(-0.45rem);
+  }
+  .pj-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .pj-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1rem 1.1rem 1rem 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--pj-line);
+    border-radius: 12px;
+    background: var(--pj-card);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .pj-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: transparent;
+  }
+  .pj-card.is-ongoing {
+    border-color: color-mix(in srgb, var(--pj-ongoing) 35%, var(--pj-line));
+  }
+  .pj-card.is-ongoing::before {
+    background: var(--pj-ongoing);
+    opacity: 1;
+  }
+  .pj-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--pj-accent) 40%, var(--pj-line));
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  }
+  .pj-card.is-flash {
+    animation: pj-flash 1.6s ease;
+  }
+  @keyframes pj-flash {
+    0%,
+    40% {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--pj-accent) 55%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+  .pj-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--pj-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .pj-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: color-mix(in srgb, var(--pj-muted) 14%, transparent);
+    color: var(--pj-muted);
+  }
+  .pj-badge:empty {
+    display: none;
+  }
+  .pj-card.is-ongoing .pj-badge {
+    background: color-mix(in srgb, var(--pj-ongoing) 15%, transparent);
+    color: var(--pj-ongoing);
+  }
+  .pj-card.is-ongoing .pj-badge::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pj-pulse 1.8s ease-out infinite;
+  }
+  .pj-card.is-upcoming .pj-badge {
+    background: color-mix(in srgb, var(--pj-upcoming) 15%, transparent);
+    color: var(--pj-upcoming);
+  }
+  @keyframes pj-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--pj-ongoing) 70%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 7px transparent;
+    }
+  }
+  .pj-card-title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--global-text-color);
+  }
+  .pj-card-title a {
+    color: inherit;
+  }
+  .pj-card-title a:hover {
+    color: var(--pj-accent);
+  }
+  .pj-funder {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--pj-muted) 12%, transparent);
+    color: var(--global-text-color);
+    font-size: 0.78rem;
+  }
+  .pj-funder i {
+    color: var(--pj-muted);
+  }
+  .pj-card.is-ongoing .pj-funder {
+    background: color-mix(in srgb, var(--pj-ongoing) 10%, transparent);
+  }
+  .pj-card.is-ongoing .pj-funder i {
+    color: var(--pj-ongoing);
+  }
+  .pj-card-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: auto;
+    font-size: 0.75rem;
+    color: var(--pj-muted);
+  }
+  .pj-meter {
+    flex: 1;
+    height: 5px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--pj-muted) 18%, transparent);
+  }
+  .pj-meter span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: var(--pj-muted);
+    opacity: 0.45;
+  }
+  .pj-card.is-ongoing .pj-meter span {
+    background: var(--pj-ongoing);
+    opacity: 1;
+  }
+  .pj-card.is-upcoming .pj-meter span {
+    width: 0;
+  }
+
+  @media (max-width: 640px) {
+    .pj-gantt {
+      padding: 0.9rem 0.75rem 0.6rem;
+    }
+    .pj-axis {
+      grid-template-columns: 1fr;
+    }
+    .pj-axis > :first-child {
+      display: none;
+    }
+    .pj-grid {
+      left: 0;
+    }
+    .pj-chart {
+      --row-h: 92px;
+    }
+    .pj-row {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .pj-label {
+      position: relative;
+      z-index: 2;
+      padding: 0 0.25rem;
+      font-size: 0.7rem;
+      background: var(--pj-card);
+    }
+    .pj-row.is-center .pj-label {
+      background: color-mix(in srgb, var(--pj-ongoing) 6%, var(--pj-card));
+    }
+    .pj-row .pj-track {
+      flex: none;
+      height: 14px;
+      margin-top: 4px;
+    }
+    .pj-bar {
+      top: 3px;
+      height: 8px;
+    }
+    .pj-year {
+      font-size: 0.62rem;
+    }
+    .pj-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pj-bar,
+    .pj-card {
+      transition: none;
+    }
+    .pj-bar.is-ongoing,
+    .pj-card.is-ongoing .pj-badge::before,
+    .pj-card.is-flash {
+      animation: none;
+    }
+    .pj-chart:not(.is-shown) .pj-bar {
+      transform: none;
+    }
+  }
+</style>
+
+<div class="pj">
+  <section class="pj-gantt" aria-label="Project timeline">
+    <div class="pj-gantt-head">
+      <h3 class="pj-gantt-title">Ongoing Projects</h3>
+      <div class="pj-legend">
+        <span class="is-elapsed"><i></i>Elapsed</span>
+        <span class="is-ongoing"><i></i>Remaining</span>
+        <span class="is-today"><i></i>Today</span>
+      </div>
+    </div>
+    <div class="pj-chart" id="pj-chart"></div>
+  </section>
+
+  {%- comment -%}
+    Projects that have not ended at build time go in an "In Progress" group;
+    finished ones are grouped by their end year. Badges are recomputed in the
+    browser, so a project that ends between rebuilds is still labelled right.
+  {%- endcomment -%}
+  {%- assign today_num = site.time | date: '%Y%m%d' | plus: 0 -%}
+  {%- assign active_count = 0 -%}
+  {%- for project in sorted_projects -%}
+    {%- assign end_num = project.end_date | date: '%Y%m%d' | plus: 0 -%}
+    {%- if end_num >= today_num -%}{%- assign active_count = active_count | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}
+
+  {%- if active_count > 0 %}
+  <div class="pj-year-head is-active">
+    <h2 id="in-progress">In Progress</h2>
+    <span class="pj-count">{{ active_count }} project{% if active_count != 1 %}s{% endif %}</span>
+  </div>
+  <div class="pj-cards">
+    {%- for project in sorted_projects -%}
+      {%- assign end_num = project.end_date | date: '%Y%m%d' | plus: 0 -%}
+      {%- if end_num >= today_num -%}
+        {%- include projects_timeline_card.liquid project=project -%}
+      {%- endif -%}
+    {%- endfor %}
+  </div>
+  {%- endif -%}
+
+  {%- assign year = '' -%}
+  {%- for project in sorted_projects -%}
+    {%- assign end_num = project.end_date | date: '%Y%m%d' | plus: 0 -%}
+    {%- if end_num >= today_num -%}{%- continue -%}{%- endif -%}
+    {%- assign current_year = project.end_date | date: '%Y' -%}
+    {%- if current_year == '' -%}{%- assign current_year = 'Unknown' -%}{%- endif -%}
+    {%- if current_year != year -%}
+      {%- if year != '' %}</div>{% endif -%}
+      {%- assign year_count = 0 -%}
+      {%- for p in sorted_projects -%}
+        {%- assign py = p.end_date | date: '%Y' -%}
+        {%- assign pe = p.end_date | date: '%Y%m%d' | plus: 0 -%}
+        {%- if py == current_year and pe < today_num -%}{%- assign year_count = year_count | plus: 1 -%}{%- endif -%}
+      {%- endfor %}
+  <div class="pj-year-head">
+    <h2 id="y{{ current_year }}">{{ current_year }}</h2>
+    <span class="pj-count">{{ year_count }} project{% if year_count != 1 %}s{% endif %}</span>
+  </div>
+  <div class="pj-cards">
+      {%- assign year = current_year -%}
+    {%- endif -%}
+    {%- include projects_timeline_card.liquid project=project -%}
+  {%- endfor -%}
+  {%- if year != '' %}</div>{% endif %}
+</div>
+
+<script>
+  (() => {
+    const DAY = 86400000;
+    const today = new Date();
+    const parse = value => {
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+      return match ? new Date(+match[1], +match[2] - 1, +match[3]) : null;
+    };
+    const fmt = date => `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}`;
+    const duration = (start, end) => {
+      const months = Math.max(1, Math.round((end - start) / DAY / 30.44));
+      const years = Math.floor(months / 12);
+      const rest = months % 12;
+      return [years ? `${years}년` : '', rest ? `${rest}개월` : ''].filter(Boolean).join(' ');
+    };
+
+    const cards = [...document.querySelectorAll('.pj-card')];
+    const projects = cards.map(card => {
+      const start = parse(card.dataset.start);
+      const end = parse(card.dataset.end);
+      const valid = Boolean(start && end && end >= start);
+      const status = !valid ? 'completed' : today < start ? 'upcoming' : today > end ? 'completed' : 'ongoing';
+      const progress = !valid ? 1 : Math.min(1, Math.max(0, (today - start) / (end - start || 1)));
+      return { card, start, end, valid, status, progress, title: card.dataset.title, funder: card.dataset.funder };
+    });
+
+    // Cards: status badge, duration and progress meter.
+    const labels = { ongoing: 'Ongoing', completed: 'Completed', upcoming: 'Upcoming' };
+    projects.forEach(p => {
+      p.card.classList.add(`is-${p.status}`);
+      p.card.querySelector('.pj-badge').textContent = labels[p.status];
+      if (p.valid) {
+        const text = duration(p.start, p.end);
+        p.card.querySelector('.pj-duration').textContent = p.status === 'ongoing' ? `${text} · ${Math.round(p.progress * 100)}%` : text;
+        p.card.querySelector('.pj-meter span').style.width = `${p.progress * 100}%`;
+      } else {
+        p.card.querySelector('.pj-card-foot').hidden = true;
+      }
+    });
+
+    // Gantt.
+    const chart = document.getElementById('pj-chart');
+    // Only ongoing projects are drawn; finished ones live in the cards below.
+    const rows = projects.filter(p => p.valid && p.status === 'ongoing').sort((a, b) => b.start - a.start || b.end - a.end);
+    if (!chart) return;
+    if (!rows.length) {
+      chart.closest('.pj-gantt').hidden = true;
+      return;
+    }
+    const minYear = Math.min(...rows.map(p => p.start.getFullYear()));
+    const maxYear = Math.max(...rows.map(p => p.end.getFullYear()), today.getFullYear());
+    const t0 = new Date(minYear, 0, 1);
+    const t1 = new Date(maxYear + 1, 0, 1);
+    const pct = date => ((date - t0) / (t1 - t0)) * 100;
+
+    const el = (tag, className, parent) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (parent) parent.appendChild(node);
+      return node;
+    };
+    const axis = el('div', 'pj-axis', chart);
+    el('div', '', axis);
+    const axisTrack = el('div', 'pj-track', axis);
+    const wheel = el('div', 'pj-wheel', chart);
+    const grid = el('div', 'pj-grid', wheel);
+    el('div', 'pj-wheel-band', wheel);
+    const body = el('div', 'pj-rows', wheel);
+    body.tabIndex = 0;
+    body.setAttribute('aria-label', 'Ongoing projects, use arrow keys to scroll');
+    for (let y = minYear; y <= maxYear; y++) {
+      const left = `${pct(new Date(y, 0, 1))}%`;
+      const label = el('span', 'pj-year', axisTrack);
+      label.dataset.year = y;
+      label.textContent = y;
+      label.style.left = left;
+      el('span', 'pj-grid-line', grid).style.left = left;
+    }
+    const fitYearLabels = () => {
+      const narrow = axisTrack.clientWidth / (maxYear - minYear + 1) < 40;
+      axisTrack.querySelectorAll('.pj-year').forEach(label => {
+        label.textContent = narrow ? `'${String(label.dataset.year).slice(2)}` : label.dataset.year;
+      });
+    };
+    fitYearLabels();
+    window.addEventListener('resize', fitYearLabels, { passive: true });
+    if (today >= t0 && today <= t1) el('span', 'pj-today', grid).style.left = `${pct(today)}%`;
+
+    const tip = el('div', 'pj-tip', document.body);
+    tip.setAttribute('role', 'tooltip');
+    const showTip = (p, event) => {
+      tip.innerHTML = '';
+      el('strong', '', tip).textContent = p.title;
+      if (p.funder) el('span', '', tip).textContent = p.funder;
+      el('span', '', tip).textContent = `${fmt(p.start)} – ${fmt(p.end)} · ${duration(p.start, p.end)} · ${labels[p.status]}`;
+      tip.classList.add('is-visible');
+      moveTip(event);
+    };
+    const moveTip = event => {
+      const x = Math.min(event.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+      const y = event.clientY + 16 + tip.offsetHeight > window.innerHeight ? event.clientY - tip.offsetHeight - 12 : event.clientY + 16;
+      tip.style.left = `${Math.max(8, x)}px`;
+      tip.style.top = `${y}px`;
+    };
+    const hideTip = () => tip.classList.remove('is-visible');
+
+    rows.forEach((p, index) => {
+      const row = el('div', 'pj-row', body);
+      row.tabIndex = 0;
+      row.setAttribute('role', 'button');
+      row.setAttribute('aria-label', `${p.title}, ${fmt(p.start)} – ${fmt(p.end)}, ${labels[p.status]}`);
+      const label = el('div', 'pj-label', row);
+      label.title = p.title;
+      el('span', 'pj-label-title', label).textContent = p.title;
+      if (p.funder) el('small', '', label).textContent = p.funder;
+      const track = el('div', 'pj-track', row);
+      const bar = el('div', `pj-bar is-${p.status}`, track);
+      bar.style.left = `${pct(p.start)}%`;
+      bar.style.width = `${pct(p.end) - pct(p.start)}%`;
+      bar.style.transitionDelay = `${Math.min(index * 25, 600)}ms`;
+      if (p.status === 'ongoing') el('span', 'pj-progress', bar).style.width = `${p.progress * 100}%`;
+
+      row.addEventListener('mouseenter', event => showTip(p, event));
+      row.addEventListener('mousemove', moveTip);
+      row.addEventListener('mouseleave', hideTip);
+      const jump = () => {
+        hideTip();
+        p.card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        p.card.classList.remove('is-flash');
+        void p.card.offsetWidth;
+        p.card.classList.add('is-flash');
+      };
+      // Off-centre rows roll into place first; the centred row opens its card.
+      row.addEventListener('click', () => (index === current ? jump() : goTo(index)));
+      row.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          jump();
+        }
+      });
+    });
+
+    // ---- Picker wheel ----
+    const rowEls = [...body.querySelectorAll('.pj-row')];
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const nav = el('div', 'pj-wheel-nav');
+    const upButton = el('button', '', nav);
+    upButton.type = 'button';
+    upButton.setAttribute('aria-label', 'Previous project');
+    upButton.innerHTML = '<i class="fa-solid fa-chevron-up" aria-hidden="true"></i>';
+    const counter = el('span', '', nav);
+    const downButton = el('button', '', nav);
+    downButton.type = 'button';
+    downButton.setAttribute('aria-label', 'Next project');
+    downButton.innerHTML = '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+    const head = chart.closest('.pj-gantt').querySelector('.pj-gantt-head');
+    head.insertBefore(nav, head.querySelector('.pj-legend'));
+
+    // Endless wheel: `pos` is a fractional row index; every row is placed at
+    // its shortest wrapped distance from it, so 7 is followed by 1 again.
+    const count = rowEls.length;
+    const loop = count >= 3;
+    const wrap = index => ((index % count) + count) % count;
+    const offsetOf = (index, at) => {
+      let distance = index - at;
+      if (loop) {
+        distance = wrap(distance);
+        if (distance > count / 2) distance -= count;
+      }
+      return distance;
+    };
+    const rowHeight = () => rowEls[0].offsetHeight || 68;
+    let pos = loop || count < 2 ? 0 : 1;
+    let target = pos;
+    let current = 0;
+    let animFrame = 0;
+
+    const paintWheel = () => {
+      const h = rowHeight();
+      current = loop ? wrap(Math.round(pos)) : Math.max(0, Math.min(count - 1, Math.round(pos)));
+      rowEls.forEach((row, index) => {
+        const distance = offsetOf(index, pos);
+        const reach = Math.abs(distance);
+        const shown = reach < 1.75;
+        row.style.visibility = shown ? '' : 'hidden';
+        row.style.pointerEvents = shown ? '' : 'none';
+        row.style.opacity = String(Math.max(0, 1 - reach * 0.38));
+        row.style.transform = reduceMotion
+          ? `translateY(${distance * h}px)`
+          : `translateY(${distance * h}px) rotateX(${Math.max(-70, Math.min(70, -distance * 30))}deg) scale(${1 - Math.min(reach, 2) * 0.06})`;
+        row.classList.toggle('is-center', index === current);
+        row.tabIndex = index === current ? 0 : -1;
+      });
+      counter.innerHTML = `<strong>${current + 1}</strong> / ${count}`;
+      upButton.disabled = !loop && current === 0;
+      downButton.disabled = !loop && current === count - 1;
+    };
+    const animate = () => {
+      const gap = target - pos;
+      pos = reduceMotion || Math.abs(gap) < 0.002 ? target : pos + gap * 0.2;
+      paintWheel();
+      animFrame = pos === target ? 0 : requestAnimationFrame(animate);
+    };
+    const setTarget = value => {
+      target = loop ? value : Math.max(0, Math.min(count - 1, value));
+      if (!animFrame) animFrame = requestAnimationFrame(animate);
+    };
+    const step = delta => setTarget(Math.round(target) + delta);
+    const goTo = index => {
+      const base = Math.round(target);
+      setTarget(loop ? base + offsetOf(index, base) : index);
+    };
+
+    upButton.addEventListener('click', () => step(-1));
+    downButton.addEventListener('click', () => step(1));
+    body.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        step(event.key === 'ArrowDown' ? 1 : -1);
+      }
+    });
+    window.addEventListener('resize', paintWheel, { passive: true });
+
+    // One mouse-wheel notch = one row. A non-looping wheel lets the page
+    // scroll on once it reaches either end.
+    let wheelAccum = 0;
+    let wheelLock = 0;
+    body.addEventListener('wheel', event => {
+      if (Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+      const down = event.deltaY > 0;
+      if (!loop && ((down && current === count - 1) || (!down && current === 0))) return;
+      event.preventDefault();
+      if (Date.now() < wheelLock) return;
+      wheelAccum += event.deltaY;
+      if (Math.abs(wheelAccum) >= 30) {
+        step(wheelAccum > 0 ? 1 : -1);
+        wheelAccum = 0;
+        wheelLock = Date.now() + 160;
+      }
+    }, { passive: false });
+
+    // Drag / swipe with a little momentum, then settle on the nearest row.
+    let drag = null;
+    let suppressClick = false;
+    body.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      drag = { id: event.pointerId, startY: event.clientY, startPos: pos, lastY: event.clientY, lastT: event.timeStamp, velocity: 0, moved: false };
+    });
+    body.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dy = event.clientY - drag.startY;
+      if (!drag.moved && Math.abs(dy) < 5) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        body.setPointerCapture(event.pointerId);
+        body.classList.add('is-dragging');
+        hideTip();
+        cancelAnimationFrame(animFrame);
+        animFrame = 0;
+      }
+      const dt = Math.max(1, event.timeStamp - drag.lastT);
+      drag.velocity = -(event.clientY - drag.lastY) / rowHeight() / dt;
+      drag.lastY = event.clientY;
+      drag.lastT = event.timeStamp;
+      pos = drag.startPos - dy / rowHeight();
+      if (!loop) pos = Math.max(-0.4, Math.min(count - 0.6, pos));
+      target = pos;
+      paintWheel();
+    });
+    const endDrag = event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      if (drag.moved) {
+        suppressClick = true;
+        body.classList.remove('is-dragging');
+        setTarget(Math.round(pos + drag.velocity * 180));
+      }
+      drag = null;
+    };
+    body.addEventListener('pointerup', endDrag);
+    body.addEventListener('pointercancel', endDrag);
+    body.addEventListener('click', event => {
+      if (!suppressClick) return;
+      suppressClick = false;
+      event.stopPropagation();
+      event.preventDefault();
+    }, true);
+
+    paintWheel();
+
+    // Grow bars in when the chart scrolls into view.
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          chart.classList.add('is-shown');
+          observer.disconnect();
+        }
+      }, { threshold: 0.15 });
+      observer.observe(chart);
+      // Never leave the bars collapsed if the observer does not fire.
+      setTimeout(() => chart.classList.add('is-shown'), 2500);
+    } else {
+      chart.classList.add('is-shown');
+    }
+  })();
+</script>
