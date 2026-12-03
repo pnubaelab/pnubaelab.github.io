@@ -155,7 +155,7 @@ for entry in bib_database.entries:
         paper_id_counts[bib_key] += 1
         occurrence = paper_id_counts[bib_key]
         paper_id = f"paper:{bib_key}:{occurrence}"
-        paper_nodes.append({
+        paper_node = {
             "id": paper_id,
             "bib_key": bib_key,
             "name": re.sub(r'\s+', ' ', entry.get('title', bib_key)).strip('{} '),
@@ -165,7 +165,11 @@ for entry in bib_database.entries:
             "venue": entry.get('journal') or entry.get('booktitle') or '',
             "authors": authors,
             "keywords": keywords,
-        })
+        }
+        # Featured papers (selected={true}) sparkle in the constellation.
+        if str(entry.get('selected', '')).strip('{} ').lower() in ('true', 'yes', '1'):
+            paper_node["selected"] = True
+        paper_nodes.append(paper_node)
         for kw in keywords:
             keyword_counter[kw] += 1
             # Link authors to keywords

@@ -7,41 +7,106 @@
     font-style: normal;
   }
 
+  /* Per-card variation: scattered tilt, set on the grid item so nth-child
+     actually varies (the polaroid is its card's only child). */
+  .photo-masonry .grid-item {
+    --rot: -1.2deg;
+  }
+  .photo-masonry .grid-item:nth-child(2n) {
+    --rot: 1deg;
+  }
+  .photo-masonry .grid-item:nth-child(3n) {
+    --rot: -0.4deg;
+  }
+  .photo-masonry .grid-item:nth-child(5n) {
+    --rot: 1.8deg;
+  }
+  .photo-masonry .grid-item:nth-child(7n) {
+    --rot: -2deg;
+  }
+
   .photo-img-wrap {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
     position: relative;
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: white;
+    /* Paper frame, with the photo's average color filling the image area
+       (content-box) until the image itself paints over it. */
+    background:
+      linear-gradient(var(--photo-color, #e4e1dc), var(--photo-color, #e4e1dc)) content-box,
+      #fdfcf9;
     padding: 10px 10px 35px 10px;
     box-shadow:
       0 4px 8px rgba(0, 0, 0, 0.1),
       0 6px 20px rgba(0, 0, 0, 0.05),
       0 1px 3px rgba(0, 0, 0, 0.08);
     border-radius: 2px;
-    transform: rotate(-1deg);
+    transform: perspective(900px) translateY(0) rotateX(0deg) rotateY(0deg) rotate(var(--rot, 0deg)) scale(1);
     transition:
-      transform 0.3s ease,
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.3s ease;
   }
-  .photo-img-wrap:nth-child(odd) {
-    transform: rotate(1deg);
-  }
   .photo-img-wrap:hover {
-    transform: rotate(0deg) scale(1.02);
+    transform: perspective(900px) translateY(-4px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotate(0deg) scale(1.03);
+    transition-duration: 0.15s, 0.3s;
     box-shadow:
-      0 8px 16px rgba(0, 0, 0, 0.15),
-      0 12px 30px rgba(0, 0, 0, 0.08),
+      0 10px 18px rgba(0, 0, 0, 0.14),
+      0 18px 36px rgba(0, 0, 0, 0.1),
       0 2px 6px rgba(0, 0, 0, 0.12);
   }
+
+  /* Light glare that follows the cursor (position set by photo-effects.js). */
+  .photo-img-wrap::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 35px;
+    background: radial-gradient(
+      circle at var(--glare-x, 50%) var(--glare-y, 0%),
+      rgba(255, 255, 255, 0.32),
+      rgba(255, 255, 255, 0) 55%
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .photo-img-wrap:hover::after {
+    opacity: 1;
+  }
+
   .photo-img {
     width: 100%;
     display: block;
-    transition: filter 0.3s;
     border-radius: 2px;
     cursor: pointer;
+    opacity: 0;
   }
+  .grid-item.is-photo-loaded .photo-img {
+    opacity: 1;
+  }
+  /* "Developing" reveal: the photo emerges from its placeholder color. */
+  .grid-item.is-photo-entering .photo-img {
+    animation: photo-develop 0.8s ease-out both;
+  }
+  @keyframes photo-develop {
+    0% {
+      opacity: 0;
+      filter: sepia(0.6) brightness(1.15) saturate(0.6);
+    }
+    45% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      filter: none;
+    }
+  }
+
   .photo-desc-overlay {
     position: absolute;
     top: 10px;
@@ -49,19 +114,33 @@
     right: 10px;
     bottom: 35px;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.4);
-    color: #444;
-    font-size: 1.08em;
+    justify-content: flex-start;
+    align-items: flex-end;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0) 60%);
+    color: #fff;
+    font-size: 0.95em;
     font-weight: 500;
-    text-align: center;
+    line-height: 1.35;
+    text-align: left;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s;
-    padding: 1.2em;
+    padding: 0.9em 1em;
     border-radius: 2px;
   }
+  .photo-desc-overlay span {
+    color: #fff;
+    transform: translateY(6px);
+    transition: transform 0.3s ease;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+  .photo-img-wrap:hover .photo-desc-overlay {
+    opacity: 1;
+  }
+  .photo-img-wrap:hover .photo-desc-overlay span {
+    transform: none;
+  }
+
   .polaroid-text {
     position: absolute;
     bottom: 15px;
@@ -77,12 +156,106 @@
     transform: rotate(-0.5deg);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
   }
-  .photo-img-wrap:hover .photo-img {
-    filter: grayscale(0.7) brightness(0.85);
+
+  /* Year wheel: the current year is anchored at the left; the others turn
+     away from it. --d (signed distance from the anchor) is set by JS. */
+  .photo-year-nav {
+    position: sticky;
+    top: 56px;
+    z-index: 20;
+    padding: 6px 0 4px;
   }
-  .photo-img-wrap:hover .photo-desc-overlay {
-    opacity: 1;
-    /* Keep overlay non-interactive so clicks go through to the image for zoom */
+  /* GradualBlur (React Bits) ported to static CSS: position "top",
+     strength 2, 6 layers, linear curve, exponential, tinted with the page
+     background. Each layer adds blur over a later slice of the ramp, so the
+     photos sharpen smoothly from under the year bar into the gallery. */
+  .photo-year-blur {
+    position: absolute;
+    top: 0;
+    left: -14px;
+    right: -14px;
+    bottom: -2.25rem;
+    z-index: -1;
     pointer-events: none;
+  }
+  .photo-year-blur > i {
+    position: absolute;
+    inset: 0;
+    -webkit-backdrop-filter: blur(var(--r));
+    backdrop-filter: blur(var(--r));
+    -webkit-mask-image: linear-gradient(to top, transparent var(--from), #000 var(--to));
+    mask-image: linear-gradient(to top, transparent var(--from), #000 var(--to));
+  }
+  .photo-year-blur > i:nth-child(1) { --r: 0.94px; --from: 0%; --to: 16.67%; }
+  .photo-year-blur > i:nth-child(2) { --r: 2.24px; --from: 16.67%; --to: 33.33%; }
+  .photo-year-blur > i:nth-child(3) { --r: 4.14px; --from: 33.33%; --to: 50%; }
+  .photo-year-blur > i:nth-child(4) { --r: 7.09px; --from: 50%; --to: 66.67%; }
+  .photo-year-blur > i:nth-child(5) { --r: 11.74px; --from: 66.67%; --to: 83.33%; }
+  .photo-year-blur > i:nth-child(6) { --r: 19.1px; --from: 83.33%; --to: 100%; }
+  /* Tint wash: fades the blurred photos into the page color at the top. */
+  .photo-year-blur > b {
+    position: absolute;
+    inset: 0;
+    background: var(--global-bg-color);
+    --wash: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.016) 12.5%, rgba(0, 0, 0, 0.104) 25%, rgba(0, 0, 0, 0.275) 37.5%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.725) 62.5%, rgba(0, 0, 0, 0.896) 75%, rgba(0, 0, 0, 0.984) 87.5%, #000 100%);
+    -webkit-mask-image: var(--wash);
+    mask-image: var(--wash);
+    opacity: 0.92;
+  }
+  /* Without backdrop-filter, keep the bar readable with a solid fade. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .photo-year-blur > b {
+      opacity: 1;
+    }
+  }
+  .photo-year-track {
+    position: relative;
+    height: 2.4rem;
+    -webkit-mask-image: linear-gradient(to right, #000 75%, transparent);
+    mask-image: linear-gradient(to right, #000 75%, transparent);
+  }
+  .photo-year-chip {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 104px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    color: var(--global-text-color) !important;
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+    text-decoration: none !important;
+    transform-origin: left bottom;
+    will-change: transform, opacity;
+  }
+  @media (hover: hover) {
+    .photo-year-chip:hover {
+      color: var(--global-theme-color) !important;
+    }
+  }
+  .photo-year-chip.is-active {
+    color: var(--global-theme-color) !important;
+  }
+  .photo-year-count {
+    font-size: 0.6em;
+    font-weight: 500;
+    opacity: 0.55;
+  }
+  .category-section {
+    scroll-margin-top: 120px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo-img-wrap,
+    .photo-img-wrap:hover {
+      transform: rotate(var(--rot, 0deg));
+      transition: box-shadow 0.3s ease;
+    }
+    .grid-item.is-photo-entering .photo-img {
+      animation: none;
+    }
   }
 </style>

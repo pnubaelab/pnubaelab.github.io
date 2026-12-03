@@ -5,7 +5,7 @@
   {% endif %}
 >
   <div class="card hoverable">
-    <div class="photo-img-wrap">
+    <div class="photo-img-wrap"{% if project.photo_color %} style="--photo-color: {{ project.photo_color }}"{% endif %}>
       {% if project.img %}
         {% assign photo_is_priority = false %}
         {% if include.photo_priority and include.photo_priority <= 3 %}
@@ -43,7 +43,7 @@
           data-zoomable
         >
       {% endif %}
-      <div class="photo-desc-overlay">{{ project.description }}</div>
+      <div class="photo-desc-overlay"><span>{{ project.description }}</span></div>
       <div class="polaroid-text">{{ project.date | date: '%b %d, %Y' }}</div>
     </div>
   </div>

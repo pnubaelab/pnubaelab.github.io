@@ -49,15 +49,17 @@ display_categories: [2026, 2025, 2024, 2023, 2022, 2021, 2020]
   grid-row-end: span var(--masonry-row-span, 1);
 }
 
+/* Once placed by the masonry planner, show every card: unloaded ones appear
+   as a polaroid holding the photo's average color, then the photo develops. */
+.photo-masonry.is-masonry .grid-item {
+  opacity: 1;
+  transform: none;
+}
+
 .photo-masonry .grid-item.is-photo-loaded {
   opacity: 1;
   transform: none;
   pointer-events: auto;
-}
-
-.photo-masonry .grid-item.is-photo-entering {
-  animation: photo-pop-in 0.48s cubic-bezier(0.18, 0.89, 0.32, 1.28) both;
-  will-change: opacity, transform;
 }
 
 .photo-masonry .grid-item.is-photo-error {
@@ -81,7 +83,6 @@ display_categories: [2026, 2025, 2024, 2023, 2022, 2021, 2020]
 }
 
 .photo-masonry .card:hover {
-  transform: scale(1.02);
   z-index: 10;
   position: relative;
 }
@@ -93,25 +94,9 @@ display_categories: [2026, 2025, 2024, 2023, 2022, 2021, 2020]
   display: block;
 }
 
-@keyframes photo-pop-in {
-  0% {
-    opacity: 0;
-    transform: translateY(16px) scale(0.92);
-  }
-  65% {
-    opacity: 1;
-    transform: translateY(-2px) scale(1.025);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .photo-masonry .grid-item.is-photo-loaded,
   .photo-masonry .grid-item.is-photo-error {
-    animation: none;
     opacity: 1;
     transform: none;
     will-change: auto;
@@ -195,6 +180,24 @@ display_categories: [2026, 2025, 2024, 2023, 2022, 2021, 2020]
   {% assign priority_photo_count = 0 %}
 
 {% if page.display_categories %}
+
+<nav class="photo-year-nav" aria-label="Jump to year">
+<div class="photo-year-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+<div class="photo-year-track">
+{% for year in page.display_categories %}
+{% assign year_str = year | append: '' %}
+{% assign year_count = 0 %}
+{% for project in sorted_projects %}
+{% assign project_year = project.date | date: "%Y" %}
+{% if project_year == year_str %}{% assign year_count = year_count | plus: 1 %}{% endif %}
+{% endfor %}
+{% if year_count > 0 %}<a class="photo-year-chip" href="#photo-year-{{ year }}">{{ year }}<span class="photo-year-count">{{ year_count }}</span></a>{% endif %}
+{% endfor %}
+</div>
+</nav>
+{% endif %}
+
+{% if page.display_categories %}
 {% for year in page.display_categories %}
 {% assign year_str = year | append: '' %}
 {% assign has_year_projects = false %}
@@ -207,7 +210,7 @@ display_categories: [2026, 2025, 2024, 2023, 2022, 2021, 2020]
 {% endfor %}
 {% if has_year_projects %}
 
-<div class="category-section">
+<div class="category-section" id="photo-year-{{ year }}">
 {% assign year_mod = year | modulo: 2 %}
 <h2 class="category-title {% if year_mod == 0 %}category-title--even{% else %}category-title--odd{% endif %}">{{ year }}</h2>
 <div class="photo-masonry">
@@ -239,3 +242,4 @@ Roland Barthes
 </div>
 
 <script defer src="{{ '/assets/js/photo-gallery.js' | relative_url | bust_file_cache }}"></script>
+<script defer src="{{ '/assets/js/photo-effects.js' | relative_url | bust_file_cache }}"></script>

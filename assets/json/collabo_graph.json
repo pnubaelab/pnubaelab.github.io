@@ -15491,7 +15491,8 @@
         "Maritime traffic network",
         "Clustering",
         "Machine learning"
-      ]
+      ],
+      "selected": true
     },
     {
       "id": "paper:park2026factorizedaxisconvolutionalgated:1",
@@ -15676,7 +15677,8 @@
         "health indicator",
         "multidomain supervised time-frequency feature fusion autoencoder",
         "rotating machinery"
-      ]
+      ],
+      "selected": true
     },
     {
       "id": "paper:park2027healthindicatorlearninghscf:1",
@@ -15829,7 +15831,8 @@
         "Data standardization",
         "Container terminal operations",
         "Large Language Model"
-      ]
+      ],
+      "selected": true
     },
     {
       "id": "paper:kim2026applicationlargelanguagemodels:1",
@@ -16059,7 +16062,8 @@
         "Centroid radial distribution",
         "Deep learning",
         "Explainable AI"
-      ]
+      ],
+      "selected": true
     },
     {
       "id": "paper:choo2025Trajectory:1",
@@ -16265,7 +16269,8 @@
         "Port operations",
         "Queueing theory",
         "Time Series Forecasting"
-      ]
+      ],
+      "selected": true
     },
     {
       "id": "paper:lee2025iconv:1",
@@ -16406,7 +16411,8 @@
         "LSTM",
         "Container volume prediction",
         "Time Series Forecasting"
-      ]
+      ],
+      "selected": true
     },
     {
       "id": "paper:sim2023correlation:1",
@@ -16428,7 +16434,8 @@
         "Neural Network",
         "Autocorrelation",
         "Deep learning"
-      ]
+      ],
+      "selected": true
     },
     {
       "id": "paper:park2021vessel:1",
