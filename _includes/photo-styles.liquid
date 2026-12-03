@@ -84,10 +84,12 @@
     display: block;
     border-radius: 2px;
     cursor: pointer;
-    opacity: 0;
   }
-  .grid-item.is-photo-loaded .photo-img {
-    opacity: 1;
+  /* Hide only in-grid images that have not loaded yet. Scoped to the grid
+     because medium-zoom clones the <img> (class included) into <body> for the
+     zoomed view, and an unscoped rule would make that clone invisible. */
+  .photo-masonry .grid-item:not(.is-photo-loaded) .photo-img {
+    opacity: 0;
   }
   /* "Developing" reveal: the photo emerges from its placeholder color. */
   .grid-item.is-photo-entering .photo-img {
