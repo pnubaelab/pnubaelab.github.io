@@ -1722,6 +1722,21 @@ ninja.data = [{
           description: "APIEMS 2026, BPEX, Busan, Korea",
           section: "Photo",handler: () => {
               window.location.href = "/photo/APIEMS2026_5/";
+            },},{id: "photo-2026-baekam-paper-award",
+          title: '2026 Baekam Paper Award',
+          description: "37th Baekam Paper Award",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/2026%EB%B0%B1%EC%95%94%EB%85%BC%EB%AC%B8%EC%83%813/";
+            },},{id: "photo-2026-baekam-paper-award",
+          title: '2026 Baekam Paper Award',
+          description: "37th Baekam Paper Award",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/2026%EB%B0%B1%EC%95%94%EB%85%BC%EB%AC%B8%EC%83%812/";
+            },},{id: "photo-2026-baekam-paper-award",
+          title: '2026 Baekam Paper Award',
+          description: "37th Baekam Paper Award",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/2026%EB%B0%B1%EC%95%94%EB%85%BC%EB%AC%B8%EC%83%811/";
             },},{id: "projects-",
           title: '',
           description: "센서 인식 기술을 활용한 AGV 트랜스폰더 예지보전 기술 개발",
