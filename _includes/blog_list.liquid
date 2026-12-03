@@ -1,0 +1,673 @@
+{%- comment -%}
+  Blog index: latest post as a hero, the rest as cover cards.
+  Search and tag filtering run in the browser over every post.
+{%- endcomment -%}
+<style>
+  .bl {
+    --bl-accent: var(--global-theme-color);
+    --bl-line: var(--global-divider-color);
+    --bl-card: var(--global-card-bg-color);
+    --bl-muted: var(--global-text-color-light);
+  }
+
+  /* ---------- Header ---------- */
+  .bl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0.5rem 0 1.25rem;
+  }
+  .bl-kicker {
+    margin: 0 0 0.2rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bl-accent);
+  }
+  .bl-head h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 700;
+  }
+  .bl-search {
+    position: relative;
+    flex: 0 1 280px;
+  }
+  .bl-search i {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    color: var(--bl-muted);
+  }
+  .bl-search input {
+    width: 100%;
+    padding: 0.55rem 0.9rem 0.55rem 2.2rem;
+    border: 1px solid var(--bl-line);
+    border-radius: 2px;
+    background: var(--bl-card);
+    color: var(--global-text-color);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .bl-search input:focus {
+    border-color: var(--bl-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--bl-accent) 18%, transparent);
+  }
+
+  .bl-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.75rem;
+  }
+  .bl-chip {
+    padding: 0.28rem 0.75rem;
+    border: 1px solid var(--bl-line);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--global-text-color);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .bl-chip:hover {
+    border-color: var(--bl-accent);
+    color: var(--bl-accent);
+  }
+  .bl-chip.is-active {
+    background: var(--bl-accent);
+    border-color: var(--bl-accent);
+    color: #fff;
+  }
+  .bl-chip small {
+    opacity: 0.65;
+    margin-left: 0.2rem;
+  }
+
+  /* ---------- Covers ---------- */
+  .bl-cover {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+  }
+  .bl-cover::before {
+    /* soft dot grid */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1.2px);
+    background-size: 16px 16px;
+    mask-image: linear-gradient(115deg, transparent 30%, #000 85%);
+  }
+  .bl-cover::after {
+    /* glow orb */
+    content: '';
+    position: absolute;
+    width: 70%;
+    aspect-ratio: 1;
+    right: -18%;
+    top: -40%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.28), transparent 65%);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bl-cover-icon {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.6rem;
+    font-size: 3.4rem;
+    opacity: 0.22;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+  }
+  .bl-cover-word {
+    position: absolute;
+    left: 1rem;
+    bottom: 0.7rem;
+    right: 5rem;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  /* One palette per research domain. */
+  .bl-d-ai   { --c1: #24145e; --c2: #7c4dff; }
+  .bl-d-llm  { --c1: #0b3d91; --c2: #2f86f0; }
+  .bl-d-port { --c1: #06304f; --c2: #1597b8; }
+  .bl-d-ship { --c1: #062a3a; --c2: #12a58c; }
+  .bl-d-rul  { --c1: #3d2a10; --c2: #e08a1e; }
+  .bl-d-etc  { --c1: #2b3440; --c2: #6b7b8f; }
+  .bl-cover-domain {
+    position: absolute;
+    left: 1rem;
+    bottom: 2.55rem;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .bl-hero .bl-cover-domain {
+    left: 1.3rem;
+    bottom: 3.7rem;
+    font-size: 0.75rem;
+  }
+  .bl-svg {
+    width: 1.15em;
+    height: 1em;
+    fill: currentColor;
+    vertical-align: -0.12em;
+  }
+  .bl-chip .bl-svg {
+    margin-right: 0.3rem;
+  }
+  .bl-cover-icon.bl-svg {
+    width: 1.3em;
+    height: 1.14em;
+    opacity: 0.28;
+  }
+  .bl-chip i {
+    margin-right: 0.3rem;
+  }
+  .bl-chip-sep {
+    width: 1px;
+    margin: 0.15rem 0.3rem;
+    background: var(--bl-line);
+  }
+
+  .bl-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.6rem;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Shared card bits ---------- */
+  .bl-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--bl-line);
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--bl-card);
+    color: var(--global-text-color) !important;
+    text-decoration: none !important;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s, border-color 0.3s;
+  }
+  .bl-card:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--bl-accent) 45%, var(--bl-line));
+    box-shadow: 0 10px 28px rgba(15, 40, 90, 0.14);
+  }
+  .bl-card:hover .bl-cover::after {
+    transform: translate(-12%, 14%) scale(1.15);
+  }
+  .bl-card:hover .bl-cover-icon {
+    transform: rotate(-8deg) scale(1.12);
+    opacity: 0.32;
+  }
+  .bl-card:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--bl-accent) 55%, transparent);
+    outline-offset: 2px;
+  }
+  .bl-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1rem 1.1rem 1.05rem;
+  }
+  .bl-date {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--bl-muted);
+  }
+  .bl-title {
+    margin: 0.3rem 0 0.45rem;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--global-text-color);
+    transition: color 0.2s;
+  }
+  .bl-card:hover .bl-title {
+    color: var(--bl-accent);
+  }
+  .bl-title .fa-arrow-up-right-from-square {
+    font-size: 0.7em;
+    margin-left: 0.3rem;
+    opacity: 0.55;
+  }
+  .bl-desc {
+    margin: 0 0 0.8rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--bl-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .bl-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+  .bl-authors {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .bl-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--bl-card);
+    box-shadow: 0 0 0 1px var(--bl-line);
+  }
+  .bl-avatar-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--bl-accent) 15%, var(--bl-card));
+    color: var(--bl-accent);
+    font-size: 0.72rem;
+  }
+  .bl-ptags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .bl-ptag {
+    padding: 0.1rem 0.5rem;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--bl-accent) 9%, transparent);
+    color: var(--bl-accent);
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  /* ---------- Hero ---------- */
+  .bl-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    margin-bottom: 1.6rem;
+  }
+  .bl-hero .bl-cover {
+    min-height: 250px;
+  }
+  .bl-hero .bl-cover-word {
+    font-size: 2rem;
+    right: 1.5rem;
+    bottom: 1.1rem;
+    left: 1.3rem;
+    -webkit-line-clamp: 3;
+  }
+  .bl-hero .bl-cover-icon {
+    font-size: 6rem;
+    top: 1.5rem;
+    bottom: auto;
+    right: 1.5rem;
+  }
+  .bl-hero .bl-body {
+    padding: 1.5rem 1.6rem;
+    justify-content: center;
+  }
+  .bl-hero .bl-title {
+    font-size: 1.5rem;
+  }
+  .bl-hero .bl-desc {
+    -webkit-line-clamp: 3;
+    font-size: 0.95rem;
+  }
+  .bl-new {
+    display: inline-block;
+    margin-right: 0.45rem;
+    padding: 0.08rem 0.45rem;
+    border-radius: 2px;
+    background: var(--bl-accent);
+    color: #fff;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    vertical-align: 1px;
+  }
+
+  /* ---------- Grid ---------- */
+  .bl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 1.25rem;
+  }
+  .bl-grid .bl-cover {
+    height: 132px;
+  }
+  .bl-item {
+    display: flex;
+  }
+  .bl-item > .bl-card {
+    flex: 1;
+  }
+  .bl-item.is-hidden {
+    display: none;
+  }
+  .bl-item.is-in {
+    animation: bl-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes bl-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  .bl-empty {
+    display: none;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    color: var(--bl-muted);
+  }
+  .bl-empty.is-shown {
+    display: block;
+  }
+
+  @media (max-width: 767px) {
+    .bl-hero {
+      grid-template-columns: 1fr;
+    }
+    .bl-hero .bl-cover {
+      min-height: 170px;
+    }
+    .bl-hero .bl-cover-word {
+      font-size: 1.5rem;
+    }
+    .bl-head h1 {
+      font-size: 1.8rem;
+    }
+    .bl-search {
+      flex-basis: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bl-card,
+    .bl-cover::after,
+    .bl-cover-icon,
+    .bl-item.is-in {
+      transition: none;
+      animation: none;
+    }
+    .bl-card:hover {
+      transform: none;
+    }
+  }
+</style>
+
+{%- assign posts = site.posts -%}
+<div class="bl">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bl-ico-container" viewBox="0 0 64 56"><path fill-rule="evenodd" d="M2 30h29v20h-29ZM5.34 34h1.6v12h-1.6ZM9.49 34h1.6v12h-1.6ZM13.63 34h1.6v12h-1.6ZM17.77 34h1.6v12h-1.6ZM21.91 34h1.6v12h-1.6ZM26.06 34h1.6v12h-1.6ZM33 30h29v20h-29ZM36.34 34h1.6v12h-1.6ZM40.49 34h1.6v12h-1.6ZM44.63 34h1.6v12h-1.6ZM48.77 34h1.6v12h-1.6ZM52.91 34h1.6v12h-1.6ZM57.06 34h1.6v12h-1.6ZM17 6h30v20h-30ZM20.49 10h1.6v12h-1.6ZM24.77 10h1.6v12h-1.6ZM29.06 10h1.6v12h-1.6ZM33.34 10h1.6v12h-1.6ZM37.63 10h1.6v12h-1.6ZM41.91 10h1.6v12h-1.6Z"/></symbol></svg>
+  <header class="bl-head">
+    <div>
+      <p class="bl-kicker">Seminars · Studies · Notes</p>
+      <h1>{{ site.blog_name | default: 'Blog' }}</h1>
+    </div>
+    <label class="bl-search">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" id="bl-q" placeholder="Search title, presenter, tag…" aria-label="Search posts">
+    </label>
+  </header>
+  <div class="bl-tags" id="bl-tags" role="toolbar" aria-label="Filter by tag"></div>
+
+  <div class="bl-grid" id="bl-grid">
+    {%- for post in posts -%}
+      {%- comment -%} Post type, read from how the post introduces itself. {%- endcomment -%}
+      {%- assign body = post.content | downcase -%}
+      {%- if post.redirect contains '://' -%}
+        {%- assign kind = 'External' -%}{%- assign icon = 'fa-arrow-up-right-from-square' -%}
+      {%- elsif body contains 'freshman study' -%}
+        {%- assign kind = 'Freshman Study' -%}{%- assign icon = 'fa-seedling' -%}
+      {%- elsif body contains 'scsc' -%}
+        {%- assign kind = 'SCSC Seminar' -%}{%- assign icon = 'fa-people-group' -%}
+      {%- elsif body contains 'seminar' -%}
+        {%- assign kind = 'Lab Seminar' -%}{%- assign icon = 'fa-chalkboard-user' -%}
+      {%- elsif body contains '<iframe' -%}
+        {%- assign kind = 'Interactive' -%}{%- assign icon = 'fa-cube' -%}
+      {%- else -%}
+        {%- assign kind = 'Post' -%}{%- assign icon = 'fa-pen-nib' -%}
+      {%- endif -%}
+
+      {%- if post.redirect contains '://' -%}
+        {%- assign href = post.redirect -%}
+      {%- elsif post.redirect -%}
+        {%- assign href = post.redirect | relative_url -%}
+      {%- else -%}
+        {%- assign href = post.url | relative_url -%}
+      {%- endif -%}
+
+      {%- comment -%}
+        Jekyll splits a tag string like "A, Two Words, C" on spaces; rejoin it
+        and split on commas instead so multi-word tags survive.
+      {%- endcomment -%}
+      {%- assign raw_tags = post.tags | join: ' ' -%}
+      {%- if raw_tags contains ',' -%}
+        {%- assign src_tags = raw_tags | split: ',' -%}
+      {%- else -%}
+        {%- assign src_tags = post.tags -%}
+      {%- endif -%}
+      {%- assign tag_list = '' -%}
+      {%- for t in src_tags -%}
+        {%- assign tt = t | strip -%}
+        {%- if tt != '' -%}{%- assign tag_list = tag_list | append: tt | append: '|' -%}{%- endif -%}
+      {%- endfor -%}
+      {%- assign tags = tag_list | split: '|' -%}
+
+      {%- comment -%} Research domain, from title + tags; first match wins. {%- endcomment -%}
+      {%- assign hay = post.title | append: ' ' | append: tag_list | downcase -%}
+      {%- if hay contains 'mamba' or hay contains 'ssm' or hay contains 'jepa' -%}
+        {%- assign dom = 'ai' -%}{%- assign dom_name = 'AI' -%}{%- assign dom_icon = 'fa-brain' -%}
+      {%- elsif hay contains 'llm' or hay contains 'qwen' or hay contains 'bitnet' or hay contains 'recursive' -%}
+        {%- assign dom = 'llm' -%}{%- assign dom_name = 'LLM' -%}{%- assign dom_icon = 'fa-comments' -%}
+      {%- elsif hay contains 'rul' or hay contains 'remaining useful' or hay contains 'degradation' -%}
+        {%- assign dom = 'rul' -%}{%- assign dom_name = 'RUL · PHM' -%}{%- assign dom_icon = 'fa-gears' -%}
+      {%- elsif hay contains 'vessel' or hay contains 'ship' or hay contains 'ais' or hay contains 'maritime' -%}
+        {%- assign dom = 'ship' -%}{%- assign dom_name = 'Shipping' -%}{%- assign dom_icon = 'fa-ship' -%}
+      {%- elsif hay contains 'port' or hay contains 'yard' or hay contains 'container' or hay contains 'queuing' or hay contains 'terminal' or hay contains 'discrete event' -%}
+        {%- assign dom = 'port' -%}{%- assign dom_name = 'Port' -%}{%- assign dom_icon = 'fa-boxes-stacked' -%}
+      {%- elsif hay contains 'gnn' or hay contains 'learning' or hay contains 'ai' or hay contains 'ml' -%}
+        {%- assign dom = 'ai' -%}{%- assign dom_name = 'AI' -%}{%- assign dom_icon = 'fa-brain' -%}
+      {%- else -%}
+        {%- assign dom = 'etc' -%}{%- assign dom_name = 'Notes' -%}{%- assign dom_icon = 'fa-pen-nib' -%}
+      {%- endif -%}
+      {%- comment -%} Cover word: first tag that doesn't just repeat the domain. {%- endcomment -%}
+      {%- assign dom_key = dom_name | downcase -%}
+      {%- assign first_tag = nil -%}
+      {%- for t in tags -%}
+        {%- assign t_key = t | downcase -%}
+        {%- if t_key != dom_key and t_key != dom -%}{%- assign first_tag = t -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+      {%- assign show_desc = true -%}
+      {%- if post.description == blank or post.description == post.title -%}{%- assign show_desc = false -%}{%- endif -%}
+
+      {%- capture names -%}
+        {%- assign authors = post.author | default: post.authors -%}
+        {%- for a in authors -%}{{ a | strip }} {% endfor -%}
+      {%- endcapture -%}
+
+      <div class="bl-item{% if forloop.first %} bl-hero-slot{% endif %}" data-tags="{{ tags | join: '|' | escape }}" data-dom="{{ dom }}" data-q="{{ post.title | append: ' ' | append: post.description | append: ' ' | append: names | append: ' ' | append: kind | append: ' ' | append: dom_name | append: ' ' | append: tag_list | downcase | escape }}">
+        <a class="bl-card" href="{{ href }}"{% if post.redirect contains '://' %} target="_blank" rel="noopener"{% endif %}>
+          <div class="bl-cover bl-d-{{ dom }}">
+            <span class="bl-badge"><i class="fa-solid {{ icon }}" aria-hidden="true"></i>{{ kind }}</span>
+            {%- if dom == 'port' %}
+            <svg class="bl-cover-icon bl-svg" aria-hidden="true"><use href="#bl-ico-container"></use></svg>
+            {%- else %}
+            <i class="fa-solid {{ dom_icon }} bl-cover-icon" aria-hidden="true"></i>
+            {%- endif %}
+            {%- if first_tag %}<span class="bl-cover-domain">{{ dom_name }}</span>{% endif %}
+            <span class="bl-cover-word">{{ first_tag | default: dom_name }}</span>
+          </div>
+          <div class="bl-body">
+            <span class="bl-date">{% if forloop.first %}<span class="bl-new">Latest</span>{% endif %}{{ post.date | date: '%b %d, %Y' }}</span>
+            <h3 class="bl-title">
+              {{- post.title -}}
+              {%- if post.redirect contains '://' %}<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>{% endif -%}
+            </h3>
+            {%- if show_desc %}<p class="bl-desc">{{ post.description }}</p>{% endif %}
+            <div class="bl-foot">
+              <div class="bl-authors">
+                {%- for a in authors -%}
+                  {%- assign a_t = a | strip -%}
+                  {%- assign person = site.people | where_exp: 'p', 'p.title contains a_t' | first -%}
+                  {%- if person and person.img -%}
+                    <img class="bl-avatar" src="{{ person.img | relative_url }}" alt="" loading="lazy">
+                  {%- else -%}
+                    <span class="bl-avatar bl-avatar-fallback">{{ a_t | slice: 0 }}</span>
+                  {%- endif -%}
+                  {%- if person -%}
+                    {%- assign pname = person.title | split: '(' | first | strip -%}
+                    <span>{{ pname }}</span>
+                  {%- else -%}
+                    <span>{{ a_t }}</span>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              <div class="bl-ptags">
+                {%- for t in tags limit: 3 -%}<span class="bl-ptag">#{{ t }}</span>{%- endfor -%}
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    {%- endfor -%}
+  </div>
+  <p class="bl-empty" id="bl-empty"><i class="fa-regular fa-face-meh-blank"></i> No posts match.</p>
+</div>
+
+<script>
+  (function () {
+    var grid = document.getElementById('bl-grid');
+    if (!grid) return;
+    var items = Array.prototype.slice.call(grid.querySelectorAll('.bl-item'));
+    var heroSlot = grid.querySelector('.bl-hero-slot');
+
+    // Lift the latest post out of the grid into a wide hero card.
+    var hero = null;
+    if (heroSlot) {
+      hero = heroSlot;
+      hero.querySelector('.bl-card').classList.add('bl-hero');
+      grid.parentNode.insertBefore(hero, grid);
+    }
+
+    // Tag chips, most-used first.
+    var counts = {};
+    items.forEach(function (it) {
+      (it.dataset.tags || '').split('|').forEach(function (t) {
+        if (t) counts[t] = (counts[t] || 0) + 1;
+      });
+    });
+    var tags = Object.keys(counts).sort(function (a, b) {
+      return counts[b] - counts[a] || a.localeCompare(b);
+    });
+    var bar = document.getElementById('bl-tags');
+    var active = '';
+    function chip(label, value, n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bl-chip' + (value === active ? ' is-active' : '');
+      b.dataset.v = value;
+      b.innerHTML = label + (n ? '<small>' + n + '</small>' : '');
+      b.setAttribute('aria-pressed', value === active);
+      return b;
+    }
+    bar.appendChild(chip('All', '', items.length));
+    var DOMS = [
+      ['ai', 'AI', 'fa-brain'],
+      ['llm', 'LLM', 'fa-comments'],
+      ['port', 'Port', 'svg:bl-ico-container'],
+      ['ship', 'Shipping', 'fa-ship'],
+      ['rul', 'RUL', 'fa-gears'],
+    ];
+    DOMS.forEach(function (d) {
+      var n = items.filter(function (it) { return it.dataset.dom === d[0]; }).length;
+      var ico = d[2].indexOf('svg:') === 0
+        ? '<svg class="bl-svg"><use href="#' + d[2].slice(4) + '"></use></svg>'
+        : '<i class="fa-solid ' + d[2] + '"></i>';
+      if (n) bar.appendChild(chip(ico + d[1], 'dom:' + d[0], n));
+    });
+    var sep = document.createElement('span');
+    sep.className = 'bl-chip-sep';
+    bar.appendChild(sep);
+    tags.slice(0, 9).forEach(function (t) {
+      var b = chip('#' + t.replace(/[&<>"]/g, ''), t, counts[t]);
+      bar.appendChild(b);
+    });
+
+    var q = document.getElementById('bl-q');
+    var empty = document.getElementById('bl-empty');
+    function apply() {
+      var term = q.value.trim().toLowerCase();
+      var filtering = !!(term || active);
+      var shown = 0;
+      // While filtering, the hero joins the grid so results read as one list.
+      if (hero) {
+        if (filtering && hero.parentNode !== grid) grid.insertBefore(hero, grid.firstChild);
+        if (!filtering && hero.parentNode === grid) grid.parentNode.insertBefore(hero, grid);
+        hero.querySelector('.bl-card').classList.toggle('bl-hero', !filtering);
+      }
+      items.forEach(function (it) {
+        var okTag = !active ||
+          (active.indexOf('dom:') === 0
+            ? it.dataset.dom === active.slice(4)
+            : ('|' + it.dataset.tags + '|').indexOf('|' + active + '|') !== -1);
+        var okQ = !term || it.dataset.q.indexOf(term) !== -1;
+        var ok = okTag && okQ;
+        it.classList.toggle('is-hidden', !ok);
+        it.classList.remove('is-in');
+        if (ok) {
+          void it.offsetWidth;
+          it.classList.add('is-in');
+          shown++;
+        }
+      });
+      empty.classList.toggle('is-shown', shown === 0);
+    }
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('.bl-chip');
+      if (!b) return;
+      active = b.dataset.v === active ? '' : b.dataset.v;
+      Array.prototype.forEach.call(bar.children, function (c) {
+        var on = c.dataset.v === active;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', on);
+      });
+      apply();
+    });
+    q.addEventListener('input', apply);
+  })();
+</script>
