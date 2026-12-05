@@ -184,10 +184,8 @@
     right: 0;
     width: calc(100% - var(--collabo-clear-right));
   }
-  .publications-page > .post-header,
   .publications-page .collabo-toolbar,
   .publications-page .collabo-footer,
-  .publications-page .collabo-stats,
   .publications-page .publications-reading-pane {
     position: relative;
     z-index: 2;
@@ -202,7 +200,13 @@
     backdrop-filter: blur(18px);
   }
   .publications-page > .post-header {
+    position: relative;
+    z-index: 2;
     margin-bottom: 1.4rem;
+    padding: 0.5rem 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
   }
   .publications-page .post-description {
     margin-bottom: 0;
@@ -212,8 +216,10 @@
     padding: 0.75rem 1rem;
     border-radius: 12px;
   }
-  .publications-page .collabo-stats {
-    margin-bottom: 1.5rem;
+  .publications-page .publications-reading-pane .pub-stats-container {
+    padding-bottom: 1.2rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid var(--global-divider-color);
   }
   .publications-page .pub-stats-container,
   .publications-page .pub-stats-row {
@@ -241,8 +247,6 @@
     color: var(--global-text-color);
   }
   @media (max-width: 575.98px) {
-    .publications-page > .post-header,
-    .publications-page .collabo-stats,
     .publications-page .publications-reading-pane {
       padding: 1rem;
       border-radius: 14px;
@@ -450,9 +454,6 @@
       </div>
       <p id="collabo-status" class="collabo-hint" role="status" aria-live="polite">Size = related papers · Drag to rotate · Scroll to zoom</p>
     </div>
-  </div>
-  <div class="collabo-stats" style="margin-top: .25rem;">
-    {% include pub_stats.liquid %}
   </div>
   <div id="coauthor-table" style="width: 100%;"></div>
 </div>

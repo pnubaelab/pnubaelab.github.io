@@ -12,6 +12,8 @@ collabo_background: true
 
 <section class="publications-reading-pane" aria-label="Publication list">
 
+{% include pub_stats.liquid %}
+
 {% include bib_search.liquid %}
 
 <div class="publications">
