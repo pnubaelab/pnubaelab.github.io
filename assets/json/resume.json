@@ -5,7 +5,7 @@
     "image": "bae.jpg",
     "email": "hrbae@pusan.ac.kr",
     "phone": "+82-51-510-2733",
-    "url": "https://baelab.pusan.ac.kr",
+    "url": "https://pnubaelab.github.io/",
     "summary": "Professor of Industrial Engineering, leading the Big Data Analytics and Engineering Lab.",
     "location": {
       "address": "Pusan National University, Jangjeon‑dong, Geumjeong‑gu, Busan",
@@ -231,18 +231,18 @@
   ],
   "publications": [
     {
-      "name": "Automatic control of workflow processes using ECA rules",
-      "publisher": "IEEE transactions on knowledge and data engineering",
-      "releaseDate": "2004-08-31",
-      "url": "https://www.tandfonline.com/doi/full/10.1080/00207540701244820",
-      "summary": "Proposed a novel approach for automatic execution of business processes using event-condition-action (ECA) rules with active database capabilities, introducing block-based process classification and hierarchical tree transformation methods."
+      "name": "Generative AI and Machine Learning Collaboration for Container Dwell Time Prediction via Data Standardization",
+      "publisher": "Transportation Research Part E: Logistics and Transportation Review",
+      "releaseDate": "2026-12",
+      "url": "https://doi.org/10.1016/j.tre.2026.105171",
+      "summary": "Proposed a collaborative framework in which generative AI standardizes unstructured owner and cargo information into international codes for machine-learning-based import container dwell time prediction, improving MAE by 13.88% and reducing container relocations by up to 14.68%."
     },
     {
-      "name": "Genetic algorithms for job shop scheduling problems with alternative routings",
-      "publisher": "International Journal of Production Research",
-      "releaseDate": "2008-05-15",
-      "url": "https://www.tandfonline.com/doi/full/10.1080/00207540701244820",
-      "summary": "Developed mixed-integer linear programming (MILP) formulations and genetic algorithms for job shop scheduling problems with alternative machine routings, addressing four performance measures: mean flow time, makespan, maximum lateness, and total absolute deviation from due dates."
+      "name": "Time-series approach to vessel turnaround time forecasting using queuing-based operation indicators",
+      "publisher": "Advanced Engineering Informatics",
+      "releaseDate": "2026-01",
+      "url": "https://doi.org/10.1016/j.aei.2025.103974",
+      "summary": "Proposed a forecasting framework that feeds dynamic operation indicators from a two-stage queuing model into time-series models, achieving up to 28% MAPE improvement on Busan Port data, with SHAP analysis confirming the indicators' influence."
     },
     {
       "name": "Correlation recurrent units: A novel neural architecture for improving the predictive performance of time-series data",

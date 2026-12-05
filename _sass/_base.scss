@@ -1,17 +1,7 @@
 /*******************************************************************************
  * Styles for the base elements of the theme.
  ******************************************************************************/
-$global-font-stack: "A2z", "ZCOOL KuaiLe", sans-serif;
-$zcool-chinese-unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
-
-@font-face {
-  font-family: "ZCOOL KuaiLe";
-  font-style: normal;
-  font-weight: 400;
-  src: url("https://fonts.gstatic.com/s/zcoolkuaile/v22/tssqApdaRQokwFjFJjvM6h2moYby.woff2") format("woff2");
-  font-display: swap;
-  unicode-range: $zcool-chinese-unicode-range;
-}
+$global-font-stack: "A2z", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", sans-serif;
 
 @font-face {
   font-family: "A2z";
@@ -65,7 +55,7 @@ strong {
 
 strong {
   color: var(--global-theme-color);
-  font-family: "A2z", sans-serif;
+  font-family: $global-font-stack;
   font-weight: 700;
 }
 
@@ -87,7 +77,7 @@ table {
   }
 
   th {
-    font-family: "A2z", sans-serif;
+    font-family: $global-font-stack;
     font-weight: bold;
   }
 }

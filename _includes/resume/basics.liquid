@@ -10,6 +10,16 @@
 
     <tr>
       <td class="p-1 pr-2 font-weight-bold">
+        {%- case content[0] -%}
+          {%- when 'name' -%}{%- assign b_icon = 'fa-solid fa-user' -%}
+          {%- when 'label' -%}{%- assign b_icon = 'fa-solid fa-id-badge' -%}
+          {%- when 'email' -%}{%- assign b_icon = 'fa-solid fa-envelope' -%}
+          {%- when 'phone' -%}{%- assign b_icon = 'fa-solid fa-phone' -%}
+          {%- when 'url' -%}{%- assign b_icon = 'fa-solid fa-globe' -%}
+          {%- when 'summary' -%}{%- assign b_icon = 'fa-solid fa-align-left' -%}
+          {%- else -%}{%- assign b_icon = 'fa-solid fa-circle-info' -%}
+        {%- endcase -%}
+        <i class="{{ b_icon }} cv-basics-icon"></i>
         <b>{{ content[0] | capitalize }}</b>
       </td>
       <td class="p-1 pl-2 font-weight-light text">
