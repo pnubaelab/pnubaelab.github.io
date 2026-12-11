@@ -82,11 +82,6 @@ display_categories: [2026, 2025, 2024, 2023, 2022, 2021, 2020]
   transition: transform 0.2s ease;
 }
 
-.photo-masonry .card:hover {
-  z-index: 10;
-  position: relative;
-}
-
 .photo-masonry .photo-img {
   width: 100%;
   height: auto;

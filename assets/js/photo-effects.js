@@ -1,4 +1,4 @@
-// Decorative extras for the photo gallery: cursor-following tilt/glare on
+// Decorative extras for the photo gallery: pointer-following tilt/glare on
 // polaroids and a sticky year navigation with scroll spy. Layout lives in
 // photo-gallery.js; this file only writes CSS custom properties and classes.
 (function () {
@@ -6,51 +6,98 @@
 
   // --- Tilt + glare -------------------------------------------------------
   var gallery = document.querySelector(".photo-gallery");
-  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   var maxTilt = 5;
 
-  if (gallery && finePointer.matches) {
-    var current = null;
+  if (gallery) {
+    var activeCard = null;
+    var activeWrap = null;
+    var contactId = null;
     var lastEvent = null;
     var frame = null;
 
-    function reset(wrap) {
-      wrap.style.removeProperty("--tilt-x");
-      wrap.style.removeProperty("--tilt-y");
-      wrap.style.removeProperty("--glare-x");
-      wrap.style.removeProperty("--glare-y");
+    function clearTilt() {
+      if (!activeCard) return;
+      activeCard.classList.remove("is-photo-interacting");
+      activeWrap.style.removeProperty("--tilt-x");
+      activeWrap.style.removeProperty("--tilt-y");
+      activeWrap.style.removeProperty("--glare-x");
+      activeWrap.style.removeProperty("--glare-y");
+      activeCard = null;
+      activeWrap = null;
+      lastEvent = null;
     }
 
     function update() {
       frame = null;
-      if (!current || !lastEvent) return;
-      // Measure the untransformed card, not the tilting polaroid itself.
-      var rect = current.parentNode.getBoundingClientRect();
+      if (!activeCard || reducedMotion.matches) return;
+      // The card stays still while its polaroid tilts.
+      var rect = activeCard.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
       var x = Math.min(1, Math.max(0, (lastEvent.clientX - rect.left) / rect.width));
       var y = Math.min(1, Math.max(0, (lastEvent.clientY - rect.top) / rect.height));
-      current.style.setProperty("--tilt-x", ((0.5 - y) * 2 * maxTilt).toFixed(2) + "deg");
-      current.style.setProperty("--tilt-y", ((x - 0.5) * 2 * maxTilt).toFixed(2) + "deg");
-      current.style.setProperty("--glare-x", (x * 100).toFixed(1) + "%");
-      current.style.setProperty("--glare-y", (y * 100).toFixed(1) + "%");
+      activeWrap.style.setProperty("--tilt-x", ((0.5 - y) * 2 * maxTilt).toFixed(2) + "deg");
+      activeWrap.style.setProperty("--tilt-y", ((x - 0.5) * 2 * maxTilt).toFixed(2) + "deg");
+      activeWrap.style.setProperty("--glare-x", (x * 100).toFixed(1) + "%");
+      activeWrap.style.setProperty("--glare-y", (y * 100).toFixed(1) + "%");
     }
 
-    gallery.addEventListener("pointermove", function (event) {
-      if (event.pointerType !== "mouse" || reducedMotion.matches) return;
-      var wrap = event.target.closest ? event.target.closest(".photo-img-wrap") : null;
-      if (wrap !== current) {
-        if (current) reset(current);
-        current = wrap;
+    function photoCardAt(target) {
+      return target.closest(".photo-masonry .is-photo-loaded .card");
+    }
+
+    function tilt(card, event) {
+      if (card !== activeCard) {
+        clearTilt();
+        if (card) {
+          activeCard = card;
+          activeWrap = card.querySelector(".photo-img-wrap");
+          activeCard.classList.add("is-photo-interacting");
+        }
       }
-      if (!current) return;
+      if (!activeCard || reducedMotion.matches) return;
       lastEvent = event;
       if (frame === null) frame = window.requestAnimationFrame(update);
-    });
+    }
 
-    gallery.addEventListener("pointerleave", function () {
-      if (current) reset(current);
-      current = null;
-      lastEvent = null;
+    function handleHover(event) {
+      if (contactId === null && event.pointerType === "mouse") tilt(photoCardAt(event.target), event);
+    }
+
+    // Touch and pen keep the original target via implicit pointer capture.
+    gallery.addEventListener(
+      "pointerdown",
+      function (event) {
+        if (contactId !== null || event.pointerType === "mouse" || !event.isPrimary || event.button !== 0) return;
+        var card = photoCardAt(event.target);
+        if (!card) return;
+        contactId = event.pointerId;
+        tilt(card, event);
+      },
+      { passive: true }
+    );
+
+    gallery.addEventListener("pointerover", handleHover);
+    gallery.addEventListener(
+      "pointermove",
+      function (event) {
+        if (event.pointerId === contactId) tilt(activeCard, event);
+        else handleHover(event);
+      },
+      { passive: true }
+    );
+
+    function endContact(event) {
+      if (event.pointerId !== contactId) return;
+      contactId = null;
+      clearTilt();
+    }
+
+    gallery.addEventListener("pointerup", endContact);
+    gallery.addEventListener("pointercancel", endContact);
+    gallery.addEventListener("lostpointercapture", endContact);
+    gallery.addEventListener("pointerleave", function (event) {
+      endContact(event);
+      if (contactId === null && event.pointerType === "mouse") clearTilt();
     });
   }
 
@@ -71,6 +118,7 @@
 
   var activeIndex = -1;
   var wheelFrame = null;
+  var fixedNavbar = document.querySelector("#navbar.fixed-top");
 
   function setActive(index) {
     if (index === activeIndex) return;
@@ -96,6 +144,7 @@
   }
 
   var peek = 64;
+  var slot = 104;
 
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
@@ -104,7 +153,6 @@
   function renderWheel() {
     wheelFrame = null;
     var progress = scrollProgress();
-    var slot = chips[0].offsetWidth || 104;
     // At the top the current year is flush left; once scrolling, the year just
     // passed folds into a narrow "peek" slot so it stays reachable.
     var shift = peek * Math.min(progress, 1);
@@ -134,6 +182,11 @@
 
   function scheduleWheel() {
     if (wheelFrame === null) wheelFrame = window.requestAnimationFrame(renderWheel);
+  }
+
+  function positionYearBar() {
+    if (fixedNavbar && gallery) gallery.style.setProperty("--photo-year-top", fixedNavbar.offsetHeight + "px");
+    scheduleWheel();
   }
 
   // Sections re-flow into masonry as they come into view, so the target can
@@ -207,7 +260,10 @@
   });
 
   window.addEventListener("scroll", scheduleWheel, { passive: true });
-  window.addEventListener("resize", scheduleWheel);
-  if (typeof ResizeObserver === "function" && gallery) new ResizeObserver(scheduleWheel).observe(gallery);
-  renderWheel();
+  window.addEventListener("resize", positionYearBar);
+  if (typeof ResizeObserver === "function" && gallery) {
+    new ResizeObserver(scheduleWheel).observe(gallery);
+    if (fixedNavbar) new ResizeObserver(positionYearBar).observe(fixedNavbar);
+  }
+  positionYearBar();
 })();

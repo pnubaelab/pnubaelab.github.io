@@ -31,6 +31,7 @@
     position: relative;
     width: 100%;
     display: flex;
+    touch-action: pan-y pinch-zoom;
     justify-content: center;
     align-items: center;
     /* Paper frame, with the photo's average color filling the image area
@@ -49,7 +50,11 @@
       transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.3s ease;
   }
-  .photo-img-wrap:hover {
+  .photo-masonry .card.is-photo-interacting {
+    position: relative;
+    z-index: 10;
+  }
+  .photo-masonry .card.is-photo-interacting > .photo-img-wrap {
     transform: perspective(900px) translateY(-4px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotate(0deg) scale(1.03);
     transition-duration: 0.15s, 0.3s;
     box-shadow:
@@ -58,7 +63,7 @@
       0 2px 6px rgba(0, 0, 0, 0.12);
   }
 
-  /* Light glare that follows the cursor (position set by photo-effects.js). */
+  /* Light glare that follows the pointer (position set by photo-effects.js). */
   .photo-img-wrap::after {
     content: '';
     position: absolute;
@@ -75,7 +80,7 @@
     transition: opacity 0.3s;
     pointer-events: none;
   }
-  .photo-img-wrap:hover::after {
+  .card.is-photo-interacting > .photo-img-wrap::after {
     opacity: 1;
   }
 
@@ -85,10 +90,13 @@
     border-radius: 2px;
     cursor: pointer;
   }
-  /* Hide only in-grid images that have not loaded yet. Scoped to the grid
-     because medium-zoom clones the <img> (class included) into <body> for the
-     zoomed view, and an unscoped rule would make that clone invisible. */
-  .photo-masonry .grid-item:not(.is-photo-loaded) .photo-img {
+  /* Hide only in-grid images that have not loaded yet, or loaded offscreen and
+     are waiting to enter the viewport so the develop animation can play.
+     Scoped to the grid because medium-zoom clones the <img> (class included)
+     into <body> for the zoomed view, and an unscoped rule would make that
+     clone invisible. */
+  .photo-masonry .grid-item:not(.is-photo-loaded) .photo-img,
+  .photo-masonry .grid-item.is-photo-pending-reveal .photo-img {
     opacity: 0;
   }
   /* "Developing" reveal: the photo emerges from its placeholder color. */
@@ -136,10 +144,10 @@
     transition: transform 0.3s ease;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   }
-  .photo-img-wrap:hover .photo-desc-overlay {
+  .card.is-photo-interacting .photo-desc-overlay {
     opacity: 1;
   }
-  .photo-img-wrap:hover .photo-desc-overlay span {
+  .card.is-photo-interacting .photo-desc-overlay span {
     transform: none;
   }
 
@@ -159,13 +167,13 @@
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
   }
 
-  /* Year wheel: the current year is anchored at the left; the others turn
-     away from it. --d (signed distance from the anchor) is set by JS. */
+  /* Only the year links intercept input over photos scrolling under the bar. */
   .photo-year-nav {
     position: sticky;
-    top: 56px;
+    top: var(--photo-year-top, 56px);
     z-index: 20;
     padding: 6px 0 4px;
+    pointer-events: none;
   }
   /* GradualBlur (React Bits) ported to static CSS: position "top",
      strength 2, 6 layers, linear curve, exponential, tinted with the page
@@ -220,10 +228,10 @@
     position: absolute;
     left: 0;
     bottom: 0;
-    width: 104px;
     display: inline-flex;
     align-items: baseline;
     gap: 3px;
+    pointer-events: auto;
     color: var(--global-text-color) !important;
     font-size: 1.05rem;
     font-weight: 600;
@@ -247,17 +255,27 @@
     opacity: 0.55;
   }
   .category-section {
-    scroll-margin-top: 120px;
+    scroll-margin-top: calc(var(--photo-year-top, 56px) + 64px);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .photo-img-wrap,
-    .photo-img-wrap:hover {
+    .photo-masonry .card.is-photo-interacting > .photo-img-wrap {
       transform: rotate(var(--rot, 0deg));
       transition: box-shadow 0.3s ease;
     }
+    .card.is-photo-interacting > .photo-img-wrap::after {
+      opacity: 0;
+    }
+    .photo-desc-overlay,
+    .photo-desc-overlay span {
+      transition: none;
+    }
     .grid-item.is-photo-entering .photo-img {
       animation: none;
+    }
+    .photo-masonry .grid-item.is-photo-pending-reveal .photo-img {
+      opacity: 1;
     }
   }
 </style>

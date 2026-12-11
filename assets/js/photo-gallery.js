@@ -3,6 +3,8 @@
   var scheduledGrids = [];
   var pendingPlacements = new Map();
   var enteringCandidates = [];
+  var pendingRevealItems = new Set();
+  var revealFrame = null;
   var activeGrids = new Set();
   var dirtyGrids = new Set();
   var grids = Array.prototype.slice.call(document.querySelectorAll(".photo-masonry"));
@@ -104,8 +106,54 @@
     pendingLayoutRects = new WeakMap();
   }
 
+  function startEntering(item) {
+    item.classList.remove("is-photo-pending-reveal");
+    item.classList.add("is-photo-entering");
+    item.addEventListener(
+      "animationend",
+      function () {
+        item.classList.remove("is-photo-entering");
+      },
+      { once: true }
+    );
+  }
+
+  function flushPendingReveals() {
+    revealFrame = null;
+    if (pendingRevealItems.size === 0) return;
+    if (reducedMotionQuery.matches) {
+      pendingRevealItems.forEach(function (item) {
+        item.classList.remove("is-photo-pending-reveal");
+      });
+      pendingRevealItems.clear();
+      return;
+    }
+    pendingRevealItems.forEach(function (item) {
+      if (!item.isConnected) {
+        pendingRevealItems.delete(item);
+        return;
+      }
+      var rect = item.getBoundingClientRect();
+      if (rect.bottom < 0) {
+        pendingRevealItems.delete(item);
+        item.classList.remove("is-photo-pending-reveal");
+      } else if (rect.top <= window.innerHeight) {
+        pendingRevealItems.delete(item);
+        startEntering(item);
+      }
+    });
+  }
+
+  function scheduleRevealCheck() {
+    if (pendingRevealItems.size === 0 || revealFrame !== null) return;
+    revealFrame = window.requestAnimationFrame(flushPendingReveals);
+  }
+
   function handleReducedMotionChange(event) {
-    if (event.matches) stopLayoutAnimations();
+    if (event.matches) {
+      stopLayoutAnimations();
+      flushPendingReveals();
+    }
   }
 
   if (typeof reducedMotionQuery.addEventListener === "function") {
@@ -343,22 +391,21 @@
         animateLayoutPositions(grid);
         dirtyGrids.delete(grid);
       });
-      // Read visibility after the final placement, then start only onscreen effects.
-      var entering = reducedMotionQuery.matches
-        ? []
-        : enteringCandidates.filter(function (item) {
-            return isNearViewport(item, 0);
-          });
-      entering.forEach(function (item) {
-        item.classList.add("is-photo-entering");
-        item.addEventListener(
-          "animationend",
-          function () {
-            item.classList.remove("is-photo-entering");
-          },
-          { once: true }
-        );
-      });
+      // Read visibility after the final placement. Start onscreen develop
+      // effects immediately and hold offscreen loaded photos until they scroll
+      // into view so the reveal animation plays when the user actually sees them.
+      if (!reducedMotionQuery.matches) {
+        enteringCandidates.forEach(function (item) {
+          var rect = item.getBoundingClientRect();
+          if (rect.bottom >= 0 && rect.top <= window.innerHeight) {
+            startEntering(item);
+          } else if (rect.top > window.innerHeight) {
+            item.classList.add("is-photo-pending-reveal");
+            pendingRevealItems.add(item);
+          }
+        });
+      }
+      if (pendingRevealItems.size > 0) flushPendingReveals();
     });
   }
 
@@ -516,9 +563,13 @@
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) stopLayoutAnimations();
-    else activeGrids.forEach(scheduleMasonry);
+    else {
+      activeGrids.forEach(scheduleMasonry);
+      scheduleRevealCheck();
+    }
   });
 
+  window.addEventListener("scroll", scheduleRevealCheck, { passive: true });
   window.addEventListener("resize", onResize);
   window.addEventListener("load", layoutAllMasonry);
 })();
