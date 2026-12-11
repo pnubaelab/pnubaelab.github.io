@@ -1102,6 +1102,11 @@ ninja.data = [{
           description: "2025년 BAELAB 단합대회",
           section: "Photo",handler: () => {
               window.location.href = "/photo/2025%EB%85%84BAELAB%EB%8B%A8%ED%95%A9%EB%8C%80%ED%9A%8C7/";
+            },},{id: "photo-2025춘계산업공학회학술대회",
+          title: '2025춘계산업공학회학술대회',
+          description: "2025년 춘계산업공학회 제주도 출발 전 연구실 단체사진",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/2025%EB%85%84%EC%B6%98%EA%B3%84%EC%82%B0%EC%97%85%EA%B3%B5%ED%95%99%ED%9A%8C4/";
             },},{id: "photo-2025-상반기-제주도-선도워크숍",
           title: '2025_상반기_제주도_선도워크숍',
           description: "2025년 인간 중심-탄소 중립 글로벌 공급망 연구센터 워크숍",

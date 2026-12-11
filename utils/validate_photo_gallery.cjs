@@ -11,6 +11,7 @@ function fixture({
   eagerImages = 0,
   fixedWideIndices = [],
   gridCount = 2,
+  reducedMotion = true,
 } = {}) {
   const frames = [];
   const timers = new Map();
@@ -74,6 +75,7 @@ function fixture({
         img,
         index,
         values,
+        rectTop: top,
         dataset: { fixedWide: fixedWideIndices.includes(index) ? "true" : undefined },
         classList: classList(),
         isConnected: true,
@@ -96,7 +98,7 @@ function fixture({
         setAttribute: (key, value) => attrs.set(key, value),
         removeAttribute: (key) => attrs.delete(key),
         hasAttribute: (key) => attrs.has(key),
-        getBoundingClientRect: () => ({ top, bottom: top + 200, left: 0 }),
+        getBoundingClientRect: () => ({ top: item.rectTop, bottom: item.rectTop + 200, left: 0 }),
         querySelector: (selector) => (selector === ".photo-img" ? img : card),
       };
       const card = {
@@ -119,7 +121,10 @@ function fixture({
     innerHeight: 800,
     scrollX: 0,
     scrollY: 0,
-    matchMedia: () => ({ matches: true, addEventListener() {} }),
+    matchMedia: (query) => ({
+      matches: query === "(prefers-reduced-motion: reduce)" ? reducedMotion : true,
+      addEventListener() {},
+    }),
     getComputedStyle: () => ({
       getPropertyValue: (key) => ({ "--photo-column-count": String(columns), "column-gap": "4", "row-gap": "4", "grid-auto-rows": "2" })[key],
     }),
@@ -364,8 +369,75 @@ for (const columns of [2, 1, 3]) {
   validateLayout(alternating.grids[0], columns);
 }
 validateAlternation();
-for (const filename of ["assets/js/photo-gallery.js", "_pages/photos.md", "utils/validate_photo_gallery.cjs"]) {
+// Offscreen-loaded photos must defer their develop animation until scrolled into view.
+const reveal = fixture({ reducedMotion: false, gridCount: 1, heights: [200, 200] });
+reveal.grids[0].items[0].rectTop = 100;
+reveal.grids[0].items[1].rectTop = 1200;
+reveal.flushFrame();
+reveal.grids[0].items[0].img.dispatch("load");
+reveal.grids[0].items[1].img.dispatch("load");
+reveal.flushFrame();
+assert.ok(reveal.grids[0].items[0].classList.contains("is-photo-entering"), "onscreen photo must animate immediately on load");
+assert.ok(reveal.grids[0].items[1].classList.contains("is-photo-pending-reveal"), "offscreen loaded photo must wait to reveal until onscreen");
+assert.equal(reveal.grids[0].items[1].classList.contains("is-photo-entering"), false);
+reveal.grids[0].items[1].rectTop = 300;
+reveal.windowEvents.scroll();
+reveal.flushFrame();
+assert.equal(reveal.grids[0].items[1].classList.contains("is-photo-pending-reveal"), false);
+assert.ok(reveal.grids[0].items[1].classList.contains("is-photo-entering"), "deferred photo must animate once scrolled into view");
+reveal.grids[0].items[1].dispatch("animationend");
+assert.equal(reveal.grids[0].items[1].classList.contains("is-photo-entering"), false);
+
+function validateTouchEffects() {
+  const listeners = new Map();
+  const frames = [];
+  const properties = new Map();
+  const classes = new Set();
+  const wrap = {
+    style: {
+      setProperty: (name, value) => properties.set(name, value),
+      removeProperty: (name) => properties.delete(name),
+    },
+  };
+  const card = {
+    classList: { add: (name) => classes.add(name), remove: (name) => classes.delete(name) },
+    querySelector: () => wrap,
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }),
+  };
+  const gallery = { addEventListener: (type, handler) => listeners.set(type, handler) };
+  const source = fs.readFileSync(path.join(__dirname, "../assets/js/photo-effects.js"), "utf8");
+  vm.runInNewContext(source, {
+    document: { querySelector: (selector) => (selector === ".photo-gallery" ? gallery : null) },
+    window: { matchMedia: () => ({ matches: false }), requestAnimationFrame: (handler) => frames.push(handler) },
+  });
+
+  const touch = {
+    target: { closest: () => card },
+    pointerType: "touch",
+    pointerId: 1,
+    isPrimary: true,
+    button: 0,
+    clientX: 25,
+    clientY: 50,
+  };
+  listeners.get("pointerdown")(touch);
+  frames.shift()();
+  assert.ok(classes.has("is-photo-interacting"), "touching a loaded photo must activate the tilt");
+  assert.equal(properties.get("--tilt-y"), "-2.50deg");
+  listeners.get("pointermove")({ ...touch, clientX: 75 });
+  frames.shift()();
+  assert.equal(properties.get("--tilt-y"), "2.50deg", "the tilt must follow a finger across the card");
+  listeners.get("pointermove")({ ...touch, clientX: 80 });
+  listeners.get("pointercancel")(touch);
+  frames.shift()();
+  assert.equal(classes.has("is-photo-interacting"), false, "a scroll must release the card");
+  assert.equal(properties.size, 0, "a queued update must not restore the effect after cancellation");
+}
+
+validateTouchEffects();
+
+for (const filename of ["assets/js/photo-gallery.js", "assets/js/photo-effects.js", "_pages/photos.md", "utils/validate_photo_gallery.cjs"]) {
   const content = fs.readFileSync(path.join(__dirname, "..", filename), "utf8");
   assert.doesNotMatch(content, /^(?:<{7}|={7}|>{7})(?: |$)/m, `${filename} must not contain merge conflict markers`);
 }
-console.log("Photo gallery chronology, alternating large photos, gap filling, responsive geometry, loading and merge integrity checks passed.");
+console.log("Photo gallery layout, responsive geometry, loading, touch effects and merge integrity checks passed.");
