@@ -27,8 +27,6 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/tech-text.css' | relative_url | bust_file_cache }}">
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
 
@@ -40,61 +38,49 @@ latest_posts:
 }
 
 .hero-section {
-  container-type: inline-size;
-  padding: 56px 16px;
-  margin: -40px -20px 0 -20px;
-  text-align: center;
   position: relative;
-  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)), 
-              url('{{ "/assets/img/LOGMS2025.jpg" | relative_url }}');
-  background-size: cover;
-  background-position: center;
-  /* background-attachment: fixed;  제거하여 스크롤 고정(parallax) 비활성화 */
-  background-attachment: scroll; /* 명시적으로 일반 스크롤 */
-  color: white;
+  margin: -24px 0 28px;
+  aspect-ratio: 3 / 1; /* same as the film */
+  overflow: hidden;
+  background: url('{{ "/assets/img/baelab-film-poster.jpg" | relative_url | bust_file_cache }}') center / cover;
 }
 
-.hero-section::before {
-  content: '';
+.hero-loop,
+.hero-film {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-film {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.3);
-  z-index: 1;
+  inset: 0;
+  visibility: hidden;
 }
 
-.hero-title {
-  font-family: 'KorailJang', sans-serif;
-  font-size: min(14.59cqw, 175px);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #fff;
-  margin: 0 0 12px;
-  position: relative;
-  z-index: 2;
-  line-height: 1.17;
-  white-space: nowrap;
-  text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.8);
+/* The whole picture is the on/off switch. */
+.hero-play {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hero-play:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -6px;
+}
+
+.hero-section.is-film .hero-film {
+  visibility: visible;
 }
 
 .hero-colon {
   color: #ff0000;
   font-size: clamp(1.2rem, 5vw, 5rem);
-}
-
-.hero-subtitle {
-  font-family: 'KorailJang', sans-serif;
-  font-size: clamp(0.95rem, 2.2vw, 1.8rem); /* slightly smaller to keep hero compact */
-  margin: 0;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  position: relative;
-  z-index: 2;
-  color: white;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
 }
 
 .section-container {
@@ -249,10 +235,9 @@ latest_posts:
 
 @media (max-width: 768px) {
   .hero-section {
-  padding: 48px 16px; /* further reduced on mobile */
-  margin: -20px -20px 0 -20px; /* remove bottom gap on mobile */
+    margin: -20px 0 24px;
   }
-  
+
   .section-grid {
     grid-template-columns: 1fr;
     gap: 30px;
@@ -281,15 +266,13 @@ latest_posts:
 </style>
 
 <div class="hero-section">
-  <h1 class="hero-title tech-text" data-tech-text>
-    <span class="tech-text-label">BAE LAB</span><canvas class="tech-text-canvas" aria-hidden="true"></canvas>
-  </h1>
-  <p class="hero-subtitle tech-text" data-tech-text>
-    <span class="tech-text-label">BIGDATA ANALYTICS ENGINEERING LAB · PNU</span><canvas class="tech-text-canvas" aria-hidden="true"></canvas>
-  </p>
+  <h1 class="sr-only">BAE LAB: Bigdata Analytics Engineering Lab, Pusan National University</h1>
+  <video class="hero-loop" src="{{ '/assets/video/baelab-film-loop.mp4' | relative_url | bust_file_cache }}" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+  <video class="hero-film" data-src="{{ '/assets/video/baelab-film.mp4' | relative_url | bust_file_cache }}" muted playsinline preload="none" aria-label="BAE LAB research film"></video>
+  <button type="button" class="hero-play" aria-label="BAE LAB research film (2 min 43 s)" aria-pressed="false"></button>
 </div>
 
-<script src="{{ '/assets/js/tech-text.js' | relative_url | bust_file_cache }}" defer></script>
+<script src="{{ '/assets/js/hero-film.js' | relative_url | bust_file_cache }}" defer></script>
 <!-- Partner/affiliation logos -->
 <div class="logo-strip">
   <div class="logo-item">

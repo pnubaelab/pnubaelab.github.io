@@ -329,8 +329,10 @@ ul.task-list input[type="checkbox"] {
 .navbar {
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
-  background-color: var(--global-bg-color);
-  opacity: 0.95;
+  // Only the background is see-through; the menu text stays solid.
+  background-color: color-mix(in srgb, var(--global-bg-color) 65%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
 .navbar .dropdown-menu {
