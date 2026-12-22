@@ -9,7 +9,8 @@
   const start = (video) => video.play().catch(() => {});
   let on = false;
   let loading = false;
-  let rescued = false;
+  let retries = 0;
+  let resumeAt = 0;
 
   const setLoading = (value) => {
     loading = value;
@@ -18,9 +19,11 @@
 
   const turnOn = () => {
     on = true;
+    retries = 0;
+    resumeAt = 0;
     setLoading(true);
     play.setAttribute("aria-pressed", "true");
-    if (!film.src) film.src = film.dataset.src; // nothing of the film is downloaded before the first click
+    if (!film.getAttribute("src") || film.error) film.src = film.dataset.src; // nothing of the film is downloaded before the first click
     film.currentTime = 0;
     start(film);
   };
@@ -34,25 +37,22 @@
     start(loop);
   };
 
-  // If streaming breaks off, download the whole film once and go on from the same moment.
-  const rescue = async () => {
-    const time = film.currentTime;
-    if (rescued) {
+  // If streaming breaks off, reconnect and go on from the same moment.
+  const rescue = () => {
+    const time = film.currentTime || resumeAt;
+    if (!on || retries >= 3) {
       film.removeAttribute("src"); // so the next click starts afresh
-      rescued = false;
       turnOff();
       return;
     }
-    rescued = true;
-    try {
-      const response = await fetch(film.dataset.src);
-      if (!response.ok) throw new Error(response.statusText);
-      film.src = URL.createObjectURL(await response.blob());
+    retries += 1;
+    resumeAt = time;
+    setTimeout(() => {
+      if (!on) return;
+      film.src = film.dataset.src;
       film.currentTime = time;
-      if (on) start(film);
-    } catch {
-      rescue();
-    }
+      start(film);
+    }, 500 * retries);
   };
 
   // The ship stays on screen until the film really has a picture to show.

@@ -268,7 +268,7 @@ latest_posts:
 <div class="hero-section">
   <h1 class="sr-only">BAE LAB: Bigdata Analytics Engineering Lab, Pusan National University</h1>
   <video class="hero-loop" src="{{ '/assets/video/baelab-film-loop.mp4' | relative_url | bust_file_cache }}" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
-  <video class="hero-film" data-src="{{ '/assets/video/baelab-film.mp4' | relative_url | bust_file_cache }}" muted playsinline preload="none" aria-label="BAE LAB research film"></video>
+  <video class="hero-film" data-src="https://zomezome.com/baelab.mp4" muted playsinline preload="none" aria-label="BAE LAB research film"></video>
   <button type="button" class="hero-play" aria-label="BAE LAB research film (2 min 43 s)" aria-pressed="false"></button>
 </div>
 
