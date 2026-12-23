@@ -56,17 +56,79 @@ $(document).ready(function () {
 
   // bootstrap-toc
   if ($("#toc-sidebar").length) {
-    // remove related publications years from the TOC
+    // remove related publications years from the TOC, except on the publications page itself
     $(".publications h2").each(function () {
-      $(this).attr("data-toc-skip", "");
+      if ($(this).closest(".publications-page").length) {
+        // scrollspy cannot follow an id that starts with a digit
+        this.id = "y" + $(this).text().trim();
+      } else {
+        $(this).attr("data-toc-skip", "");
+      }
     });
+    // list sections only, not the graph, timeline, project card and person names
+    $(".collabo-title, .pj-gantt-title, .pj-card-title, .person-name").attr("data-toc-skip", "");
     var navSelector = "#toc-sidebar";
     var $myNav = $(navSelector);
     Toc.init($myNav);
+
+    // Publications span 30 years: fold them into decades. Only the decade being
+    // read is open, the same way the sidebar opens nested headings elsewhere.
+    if ($(".publications-page").length) {
+      const $list = $myNav.children("ul").addClass("toc-decades");
+      const decades = {};
+      $list.children("li").each(function () {
+        const $link = $(this).children("a");
+        const name = $link.text().trim().slice(0, 3) + "0s";
+        if (!decades[name]) {
+          const $decade = $("<li></li>").append($('<a class="nav-link"></a>').attr("href", $link.attr("href")).text(name));
+          decades[name] = $('<ul class="nav navbar-nav"></ul>').appendTo($decade);
+          $list.append($decade);
+        }
+        decades[name].append(this);
+      });
+    }
     $("body").scrollspy({
       target: navSelector,
       // Count a section as current once its heading sits just below the fixed navbar.
       offset: 90,
+    });
+
+    // Jump below the fixed navbar. The address is replaced without a hashchange
+    // event, because the publication search treats a new hash as a search term.
+    let settleTimer;
+    const stopSettling = () => clearInterval(settleTimer);
+    $(window).on("wheel touchstart keydown mousedown", stopSettling);
+    $(document).on("click", navSelector + " .nav-link", function (event) {
+      const target = document.getElementById(this.getAttribute("href").slice(1));
+      if (!target || event.isDefaultPrevented()) return;
+      event.preventDefault();
+      target.style.scrollMarginTop = $("#navbar").outerHeight() + 16 + "px";
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", this.getAttribute("href"));
+
+      // Images that load on the way push the section down. Once the scroll has
+      // stopped, line it up again, unless the reader has started to scroll.
+      stopSettling();
+      const deadline = Date.now() + 5000;
+      let lastY = null;
+      settleTimer = setInterval(function () {
+        if (Date.now() > deadline) return stopSettling();
+        const offTarget = Math.abs(target.getBoundingClientRect().top - parseFloat(target.style.scrollMarginTop)) > 2;
+        if (window.scrollY === lastY && offTarget) {
+          target.scrollIntoView({ behavior: "instant", block: "start" });
+        }
+        lastY = window.scrollY;
+      }, 150);
+    });
+
+    // Keep the current entry visible when the list is taller than the window.
+    $(window).on("activate.bs.scrollspy", function () {
+      const nav = $myNav[0];
+      const link = $myNav.find(".nav-link.active").last()[0];
+      if (!link || nav.scrollHeight <= nav.clientHeight) return;
+      const offset = link.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+      nav.scrollTop += offset - nav.clientHeight / 2;
     });
   }
 

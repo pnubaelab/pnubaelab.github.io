@@ -1,22 +1,8 @@
 /*******************************************************************************
  * Styles for the base elements of the theme.
  ******************************************************************************/
-$global-font-stack: "MaruBuri", "Noto Serif SC", "Noto Serif JP", "Noto Serif KR", serif;
-
-// Naver MaruBuri (https://noonnu.cc/font_page/487)
-@font-face {
-  font-family: "MaruBuri";
-  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2") format("woff2");
-  font-weight: 300 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "MaruBuri";
-  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2") format("woff2");
-  font-weight: 700 800;
-  font-display: swap;
-}
+// One family for every language: Latin, then Korean, Japanese and Chinese.
+$global-font-stack: "Noto Serif", "Noto Serif KR", "Noto Serif JP", "Noto Serif SC", serif;
 
 // Headline font: every h1 and the section titles on the main page
 @font-face {
@@ -28,8 +14,26 @@ $global-font-stack: "MaruBuri", "Noto Serif SC", "Noto Serif JP", "Noto Serif KR
 
 // Typography
 
+// Two weights: 500 for text, 800 (ExtraBold) for emphasis.
 body {
   font-family: $global-font-stack;
+  font-weight: 500;
+}
+
+b,
+th,
+dt,
+.font-weight-bold {
+  font-weight: 800 !important;
+}
+
+.btn,
+small,
+.news-title,
+.font-weight-light,
+.font-weight-lighter,
+.font-weight-normal {
+  font-weight: 500 !important;
 }
 
 p,
@@ -45,19 +49,19 @@ span,
 strong {
   color: var(--global-text-color);
   font-family: $global-font-stack;
-  font-weight: 300;
+  font-weight: 500;
 }
 
 strong {
   color: var(--global-theme-color);
   font-family: $global-font-stack;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 h1 {
   color: var(--global-text-color);
   font-family: "KorailJang", $global-font-stack;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 hr {
@@ -73,7 +77,7 @@ table {
 
   th {
     font-family: $global-font-stack;
-    font-weight: bold;
+    font-weight: 800;
   }
 }
 
@@ -370,7 +374,7 @@ ul.task-list input[type="checkbox"] {
   .navbar-nav .nav-item .nav-link {
     font-family: "KorailJang", $global-font-stack;
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--global-text-color);
 
     &:hover {
@@ -380,7 +384,7 @@ ul.task-list input[type="checkbox"] {
 
   .navbar-nav .nav-item.active > .nav-link {
     background-color: inherit;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--global-theme-color);
 
     &:hover {
@@ -830,6 +834,9 @@ footer.sticky-bottom {
           background-color: var(--global-theme-color);
           margin-bottom: 0.5rem;
           color: var(--global-card-bg-color) !important;
+          // Long names wrap instead of spilling out of a narrow column.
+          white-space: normal;
+          overflow-wrap: anywhere;
 
           &,
           div,
@@ -853,13 +860,13 @@ footer.sticky-bottom {
       }
 
       .title {
-        font-weight: bolder;
+        font-weight: 800;
       }
 
       // Additional info such as "JCR Q1, Top 3.85%"
       .periodical strong {
         font-family: "KorailJang", $global-font-stack;
-        font-weight: 400;
+        font-weight: 500;
       }
 
       .author {
@@ -1162,33 +1169,124 @@ progress::-moz-progress-bar {
   }
 }
 
-/* Table of Contents */
-nav[data-toggle="toc"] {
-  top: 5rem;
+/* Table of Contents: a thin rail with a dot on the current section, like the CV timeline */
+#toc-sidebar {
+  top: 6rem;
+  // Long lists scroll inside the sidebar.
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
 
-  .nav .nav > li > a {
-    font-size: 1rem;
-  }
+  > .nav {
+    // As a flex column, the open decade is sized as if its chips were stacked.
+    display: block;
+    position: relative;
+    padding: 0.25rem 0;
 
-  .nav > li > a {
-    color: var(--global-text-color);
-    font-size: 1.15rem;
-    line-height: 1.35;
-
-    &:hover {
-      color: var(--global-hover-color);
-      border-left-color: var(--global-hover-color);
+    // the rail
+    &::before {
+      content: "";
+      position: absolute;
+      top: 1rem;
+      bottom: 1rem;
+      left: 9px;
+      width: 2px;
+      border-radius: 1px;
+      background: var(--global-divider-color);
     }
   }
 
-  .nav-link.active {
-    color: var(--global-theme-color);
-    border-left-color: var(--global-theme-color);
-    font-weight: 700;
+  .nav > li > a {
+    position: relative;
+    padding: 0.4rem 0.5rem 0.4rem 2rem;
+    border-left: 0;
+    color: var(--global-text-color);
+    font-family: "KorailJang", $global-font-stack;
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.35;
+    transition: color 0.2s ease;
 
-    &:hover {
-      color: var(--global-hover-color);
-      border-left-color: var(--global-hover-color);
+    &:hover,
+    &.active {
+      color: var(--global-theme-color);
+    }
+
+    &.active {
+      font-weight: 800;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--global-theme-color);
+      outline-offset: -2px;
+      border-radius: 6px;
+    }
+  }
+
+  // the dot
+  > .nav > li > a::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--global-theme-color);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--global-theme-color) 25%, var(--global-bg-color));
+    transform: translateY(-50%) scale(0);
+    transition: transform 0.25s ease;
+  }
+
+  > .nav > li > a.active::before {
+    transform: translateY(-50%) scale(1);
+  }
+
+  .nav .nav {
+    padding-bottom: 0.25rem;
+
+    > li > a {
+      padding: 0.15rem 0.5rem 0.15rem 2.75rem;
+      font-size: 1rem;
+    }
+  }
+
+  // Publication years: small chips under their decade. The newest decade is
+  // open until one is being read.
+  .toc-decades .nav {
+    grid-template-columns: repeat(auto-fill, minmax(2.9rem, 1fr));
+    gap: 0.3rem;
+    padding: 0.15rem 0.5rem 0.6rem 2rem;
+
+    > li > a {
+      padding: 0.2rem 0;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--global-text-color) 6%, transparent);
+      text-align: center;
+      transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+
+      &:hover {
+        background: color-mix(in srgb, var(--global-theme-color) 18%, transparent);
+      }
+
+      &.active {
+        background: var(--global-theme-color);
+        color: var(--global-hover-text-color);
+      }
+    }
+  }
+
+  .toc-decades .nav-link.active + .nav,
+  .toc-decades:not(:has(.active)) > li:first-child > .nav {
+    display: grid;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a,
+    a::before {
+      transition: none !important;
     }
   }
 }
@@ -1196,7 +1294,7 @@ nav[data-toggle="toc"] {
 /* small screens */
 @media (max-width: 576px) {
   /* override stickyness so that the navigation does not follow scrolling */
-  nav[data-toggle="toc"] {
+  #toc-sidebar {
     visibility: hidden;
     height: 0;
     top: 0;

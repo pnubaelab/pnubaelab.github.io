@@ -36,7 +36,7 @@
   .pj-gantt-title {
     margin: 0;
     font-size: 1.1rem;
-    font-weight: 600;
+    font-weight: 800;
   }
   .pj-legend {
     display: flex;
@@ -91,6 +91,10 @@
   .pj-track {
     position: relative;
     height: 100%;
+  }
+  .pj-year,
+  .pj-dates {
+    font-family: 'KorailJang', sans-serif;
   }
   .pj-year {
     position: absolute;
@@ -195,7 +199,7 @@
     background: #ef4444;
     color: #fff;
     font-size: 0.6rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.06em;
   }
   .pj-row {
@@ -232,7 +236,7 @@
     -webkit-line-clamp: 2;
   }
   .pj-row.is-center .pj-label-title {
-    font-weight: 600;
+    font-weight: 800;
   }
   .pj-label small {
     display: block;
@@ -241,7 +245,7 @@
     text-overflow: ellipsis;
     margin-top: 0.15rem;
     font-size: 0.72rem;
-    font-weight: 400;
+    font-weight: 500;
     color: var(--pj-muted);
   }
   .pj-bar {
@@ -333,9 +337,11 @@
     margin: 2.25rem 0 1rem;
   }
   .pj-year-head h2 {
+    order: 1;
     margin: 0;
+    font-family: 'KorailJang', sans-serif;
     font-size: 2rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--global-text-color);
     font-variant-numeric: tabular-nums;
   }
@@ -346,7 +352,7 @@
     font-size: 0.85rem;
     color: var(--pj-muted);
   }
-  .pj-year-head::after {
+  .pj-year-head::before {
     content: '';
     flex: 1;
     height: 1px;
@@ -421,7 +427,7 @@
     padding: 0.1rem 0.55rem;
     border-radius: 999px;
     font-size: 0.7rem;
-    font-weight: 600;
+    font-weight: 800;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     background: color-mix(in srgb, var(--pj-muted) 14%, transparent);
@@ -457,7 +463,7 @@
   .pj-card-title {
     margin: 0;
     font-size: 0.98rem;
-    font-weight: 600;
+    font-weight: 800;
     line-height: 1.45;
     color: var(--global-text-color);
   }

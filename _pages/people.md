@@ -4,6 +4,8 @@ title: People
 permalink: /people/
 description:
 nav: true
+toc:
+  sidebar: left
 display_categories: [current, parttime, alumni]
 ---
 
@@ -11,16 +13,19 @@ display_categories: [current, parttime, alumni]
 .people h2.category {
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
+  justify-content: flex-end;
+  gap: 0.6rem;
   color: var(--global-text-color);
-  font-size: 1.6rem;
-  font-weight: 600;
+  font-family: "KorailJang", sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
   text-transform: capitalize;
   border-bottom: 1px solid var(--global-divider-color);
   padding: 0.5rem 0 0.4rem;
   margin: 2.5rem 0 1.25rem;
 }
 .people h2.category .category-count {
+  order: -1;
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--global-text-color-light);
@@ -70,7 +75,7 @@ display_categories: [current, parttime, alumni]
   align-items: center;
   justify-content: center;
   font-size: 2.4rem;
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.92);
   background: linear-gradient(135deg, var(--global-theme-color), #8aa9d6);
@@ -80,7 +85,7 @@ display_categories: [current, parttime, alumni]
 }
 .person-name {
   font-size: 1.02rem;
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.3;
   margin: 0;
   transition: color 0.2s;
@@ -155,7 +160,7 @@ display_categories: [current, parttime, alumni]
   min-width: 0;
 }
 .alumni-name {
-  font-weight: 600;
+  font-weight: 800;
   font-size: 0.95rem;
   line-height: 1.3;
   transition: color 0.2s;
@@ -164,13 +169,13 @@ display_categories: [current, parttime, alumni]
   color: var(--global-theme-color);
 }
 .alumni-name-ko {
-  font-weight: 400;
+  font-weight: 500;
   font-size: 0.85em;
   color: var(--global-text-color-light);
 }
 .alumni-degree {
   font-size: 0.74rem;
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: 0.02em;
   color: var(--global-theme-color);
   line-height: 1.4;
@@ -208,7 +213,7 @@ display_categories: [current, parttime, alumni]
 {% for category in page.display_categories %}
   {% assign categorized_people = site.people | where: "category", category %}
   {% if categorized_people.size == 0 %}{% continue %}{% endif %}
-  <h2 class="category">{% if category == 'parttime' %}Part-time{% else %}{{ category }}{% endif %}<span class="category-count">{{ categorized_people.size }}</span></h2>
+  <h2 class="category" id="{{ category }}" data-toc-text="{% if category == 'parttime' %}Part-time{% else %}{{ category | capitalize }}{% endif %}">{% if category == 'parttime' %}Part-time{% else %}{{ category }}{% endif %}<span class="category-count">{{ categorized_people.size }}</span></h2>
 
   {% if category == "alumni" %}
     {% assign sorted_people = categorized_people | sort: "importance" | reverse %}

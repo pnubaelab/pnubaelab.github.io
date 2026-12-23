@@ -104,7 +104,7 @@ latest_posts:
 .card-title {
   font-family: 'KorailJang', sans-serif;
   font-size: 1.8rem;
-  font-weight: 600;
+  font-weight: 800;
   color: #333 !important;
   margin-bottom: 20px;
   text-transform: uppercase;
@@ -112,7 +112,7 @@ latest_posts:
 }
 
 .card-content {
-  font-family: 'MaruBuri', serif;
+  font-family: 'Noto Serif', 'Noto Serif KR', 'Noto Serif JP', 'Noto Serif SC', serif;
   font-size: 1rem;
   line-height: 1.6;
   color: #444 !important;
@@ -131,14 +131,14 @@ latest_posts:
 
 /* Document style intro override */
 .highlight-box.doc-intro { text-align:left; padding:10px 0 32px 0; margin:10px 0 40px 0; }
-.highlight-box.doc-intro .doc-heading { font-family:'KorailJang'; font-size:2.2rem; font-weight:600; margin:0 0 14px 0; letter-spacing:.5px; text-transform:none; }
-.highlight-box.doc-intro .doc-body { font-size:1rem; line-height:1.6; margin:0; max-width:860px;}
+.highlight-box.doc-intro .doc-heading { font-family:'KorailJang', sans-serif; font-size:2.2rem; font-weight: 800; margin:0 0 14px 0; letter-spacing:.5px; text-transform:none; }
+.highlight-box.doc-intro .doc-body { font-size:1rem; line-height:1.6; margin:0; max-width:860px; }
 .highlight-box.doc-intro.doc-center { text-align:center; }
 
 .highlight-text {
   font-family: 'KorailJang', sans-serif;
   font-size: clamp(1.4rem, 4vw, 2.1rem);
-  font-weight: 600;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 1px;
   margin: 0;
@@ -160,7 +160,7 @@ latest_posts:
   text-align: center;
   color: #333;
   font-family: 'KorailJang', sans-serif;
-  font-weight: 600;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -0.5px;
   transition: all 0.3s ease;
@@ -292,28 +292,26 @@ latest_posts:
   </div>
 
 <div class="section-container">
-    <div class="highlight-box doc-intro doc-center">
-      <h2 class="doc-heading">From Raw Data to Operational Intelligence<span class="hero-colon">.</span></h2>
-      <p class="doc-body">We fuse advanced analytics, AI engineering, and domain knowledge to transform complex industrial processes into measurable, optimizable, and sustainable systems.</p>
+    <div class="highlight-box doc-intro">
+      <h2 class="doc-heading">From Raw Signals to Operational Intelligence<span class="hero-colon">.</span></h2>
+      <p class="doc-body">Our mission is to turn the complexity of real-world industry into intelligent, resilient systems, uniting modern AI, operations research, and domain engineering to shape how the physical world moves.</p>
     </div>
     <section class="doc-section" style="margin:0 0 42px 0;">
       <h2 style="font-family:'KorailJang',sans-serif;font-size:1.85rem;margin:0 0 14px 0;letter-spacing:.5px;">
         Research Scope
       </h2>
       <p style="margin:0 0 14px 0;line-height:1.55;">
-         The <strong>Bigdata Analytics Engineering</strong> (BAE) Lab develops data-driven solutions 
-        to address industrial challenges and to advance the <strong>servitization and systematization</strong> 
-        of operations. Harnessing the power of cloud and IoT-era data, we uncover hidden performance drivers 
-        that enhance efficiency and productivity across <strong>port logistics</strong>, <strong>shipbuilding</strong>, 
-        <strong>manufacturing</strong>, <strong>service industries</strong>, and <strong>defense</strong> — 
-        converting raw operational traces into structured, decision-ready intelligence.
+        At the <strong>Bigdata Analytics Engineering (BAE) Lab</strong>, we pursue foundational and applied
+        research at the frontier of industrial intelligence. Drawing from massive operational streams across
+        <strong>port logistics</strong>, <strong>shipbuilding</strong>, <strong>manufacturing</strong>,
+        <strong>service industries</strong>, and <strong>defense</strong>, we uncover the hidden structure
+        behind high-stakes operations, transforming raw traces into clarity, foresight, and decisive action.
       </p>
       <p style="margin:0;line-height:1.55;">
-         Our work spans the entire lifecycle (acquisition → curation → feature abstraction → 
-        AI &amp; hybrid RL/OR with simulation-driven optimization → deployment &amp; monitoring) 
-        and integrates deep learning, reinforcement learning, process mining, and large-scale 
-        data engineering. Our collaborations foster technology transfer and commercialization, 
-        enabling sustainable improvements in industrial efficiency and productivity.
+        Our research spans the entire arc from data to deployment, integrating large-scale data engineering,
+        deep learning, generative AI, process mining, and simulation-guided RL/OR optimization. Partnering
+        closely with industry leaders, we carry breakthroughs beyond publication to build enduring
+        technologies that perform at global scale.
       </p>
     </section>
 

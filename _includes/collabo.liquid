@@ -29,11 +29,11 @@
   }
   .collabo-tooltip-name-author {
     font-size: 11px;
-    font-weight: 400;
+    font-weight: 500;
   }
   .collabo-tooltip-name-keyword {
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 800;
   }
   .collabo-tooltip-name-author-reference {
     font-size: 14px;
@@ -73,7 +73,7 @@
     background: #0b0f1c;
   }
   #coauthor-graph-loader {
-    font-weight: 400;
+    font-weight: 500;
     text-transform: uppercase;
   }
   #coauthor-graph-wrapper {
@@ -225,9 +225,21 @@
   .publications-page .pub-stats-row {
     margin-block: 0;
   }
+  .publications-page .pub-stats-row {
+    justify-content: flex-start;
+    row-gap: 1rem;
+  }
   .publications-page .pub-legend {
     max-width: 100%;
     min-width: 0;
+    gap: 0.5rem 0.9rem;
+  }
+  .publications-page .pub-legend-item {
+    gap: 0.35rem;
+  }
+  .publications-page .pub-legend-label,
+  .publications-page .pub-legend-value {
+    font-size: 1.05rem;
   }
   .publications-page .publications-reading-pane {
     margin-bottom: 2rem;

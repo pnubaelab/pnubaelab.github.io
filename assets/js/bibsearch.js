@@ -51,7 +51,8 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   const updateInputField = () => {
-    const hashValue = decodeURIComponent(window.location.hash.substring(1)); // Remove the '#' character
+    let hashValue = decodeURIComponent(window.location.hash.substring(1)); // Remove the '#' character
+    if (/^y\d{4}$/.test(hashValue)) hashValue = ""; // A year from the sidebar, not a search term
     document.getElementById("bibsearch").value = hashValue;
     filterItems(hashValue);
   };

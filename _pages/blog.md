@@ -170,7 +170,7 @@ pagination:
   .post-list .blog-post-item { padding: 1.6rem 0; }
   .blog-post-row { display: flex; gap: 1.5rem; align-items: flex-start; }
   .blog-post-main { flex: 1; min-width: 0; }
-  .blog-post-item h3 { font-size: 1.35rem; font-weight: 600; margin-bottom: 0.35rem; line-height: 1.35; }
+  .blog-post-item h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 0.35rem; line-height: 1.35; }
   .blog-post-item .post-title { transition: color 0.15s; }
   .blog-ext-icon { font-size: 0.7em; opacity: 0.45; margin-left: 0.2rem; vertical-align: 0.15em; }
   .blog-post-desc { color: var(--global-text-color); opacity: 0.85; margin-bottom: 0.7rem; line-height: 1.55; }
