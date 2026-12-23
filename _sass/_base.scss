@@ -822,6 +822,10 @@ footer.sticky-bottom {
 
     li {
       margin-bottom: 1rem;
+      // Lay out only the papers near the window; the size is a guess until then.
+      content-visibility: auto;
+      contain-intrinsic-size: auto 190px;
+      overflow-clip-margin: 1rem;
 
       .preview {
       }
@@ -931,6 +935,11 @@ footer.sticky-bottom {
         }
       }
 
+      // Closed abstracts and BibTeX take most of the page; skip laying them out.
+      .hidden:not(.open) {
+        content-visibility: hidden;
+      }
+
       .hidden {
         font-size: 0.875rem;
         max-height: 0px;
@@ -977,6 +986,26 @@ footer.sticky-bottom {
     div.award.hidden.open {
       border-color: var(--global-highlight-color);
     }
+  }
+}
+
+.keyword-tag {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  margin: 0.1rem 0.15rem;
+  background-color: rgba(255, 110, 199, 0.1);
+  color: #ff6ec7;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  text-decoration: none;
+  border: 1px solid rgba(255, 110, 199, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: rgba(255, 110, 199, 0.25);
+    color: #ff6ec7;
+    text-decoration: none;
   }
 }
 
@@ -1371,6 +1400,14 @@ progress::-moz-progress-bar {
 
 #toc-sidebar {
   z-index: 1;
+}
+
+// Tabler icons drawn inline in the header, instead of loading the whole icon font
+svg.ti {
+  box-sizing: content-box;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
 }
 
 .echarts {

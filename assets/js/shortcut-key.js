@@ -3,7 +3,7 @@ const updateSearchShortcut = () => {
   const isMac = navigator.platform.toUpperCase().indexOf("MAC") >= 0;
   const shortcutKeyElement = document.querySelector("#search-toggle .nav-link");
   if (shortcutKeyElement && isMac) {
-    shortcutKeyElement.innerHTML = '&#x2318; k <i class="ti ti-search"></i>';
+    shortcutKeyElement.innerHTML = shortcutKeyElement.innerHTML.replace("ctrl k", "&#x2318; k");
   }
 };
 if (document.readyState === "loading") {

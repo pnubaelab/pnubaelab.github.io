@@ -237,7 +237,15 @@
       });
     }
 
+    // The globe only turns while it is on screen.
+    let onScreen = true;
+
     function animate(ts) {
+      if (!onScreen) {
+        rafId = null;
+        lastTime = 0;
+        return;
+      }
       if (!lastTime) lastTime = ts;
       const dt = Math.min(50, ts - lastTime);
       lastTime = ts;
@@ -499,6 +507,12 @@
 
     render();
     rafId = requestAnimationFrame(animate);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[entries.length - 1].isIntersecting;
+        if (onScreen && rafId === null) rafId = requestAnimationFrame(animate);
+      }).observe(svg);
+    }
     trackVisit().finally(refreshStats);
 
     // Poll live stats & traffic every 30s while tab is visible

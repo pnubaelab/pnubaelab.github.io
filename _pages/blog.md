@@ -112,7 +112,7 @@ pagination:
                 {%- assign person = site.people | where_exp: 'p', 'p.title and p.title contains a_t' | first -%}
                 <span class="blog-author" title="{{ person.title | default: a_t }}">
                   {%- if person and person.img -%}
-                    <img src="{{ person.img | relative_url }}" alt="{{ a_t }}" loading="lazy">
+                    <img src="{% include person_thumb_url.liquid person=person %}" alt="{{ a_t }}" loading="lazy">
                   {%- else -%}
                     <span class="blog-author-fallback"><i class="fa-solid fa-user"></i></span>
                   {%- endif -%}

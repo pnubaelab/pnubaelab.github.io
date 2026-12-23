@@ -115,7 +115,7 @@ layout: default
           {%- endif -%}
           <a href="{{ person_href }}" target="_blank" rel="noopener">
             <img
-              src="{{ person.img | relative_url }}"
+              src="{% include person_thumb_url.liquid person=person %}"
               alt="{{ a_t }}"
               title="{{ a_t }}"
               width="80"

@@ -54,6 +54,16 @@ $(document).ready(function () {
     }
   });
 
+  // A keyword under a paper searches the publication list for it.
+  $(document).on("click", ".keyword-tag", function (event) {
+    event.preventDefault();
+    const searchBox = document.getElementById("bibsearch");
+    if (!searchBox) return;
+    searchBox.value = $(this).text().trim();
+    searchBox.dispatchEvent(new Event("input", { bubbles: true }));
+    searchBox.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
   // bootstrap-toc
   if ($("#toc-sidebar").length) {
     // remove related publications years from the TOC, except on the publications page itself

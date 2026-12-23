@@ -25,17 +25,20 @@
       {% endif %}
       {% if entry.preview %}
         {% if entry.preview contains '://' %}
-          <img class="preview img-fluid z-depth-1 rounded" src="{{ entry.preview }}">
+          <img class="preview img-fluid z-depth-1 rounded" src="{{ entry.preview }}" loading="lazy" decoding="async">
         {% else %}
           {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
+          {% comment %} Only animated previews keep the original file; the rest use a small generated copy. {% endcomment %}
+          {% assign keep_original = false %}
+          {% if entry.preview contains '.gif' %}{% assign keep_original = true %}{% endif %}
           {%
             include figure.liquid
-            loading="eager"
+            loading="lazy"
             path=entry_path
             sizes = "200px"
             class="preview z-depth-1 rounded"
             zoomable=true
-            avoid_scaling=true
+            avoid_scaling=keep_original
             alt=entry.preview
           %}
         {% endif %}
@@ -268,7 +271,7 @@
               {%- endif -%}
               <a href="{{ person_href }}" target="_blank" rel="noopener" style="display:inline-block;">
                 <img
-                  src="{{ person.img | relative_url }}"
+                  src="{% include person_thumb_url.liquid person=person %}"
                   alt="{{ author_full }}"
                   title="{{ author_full }}"
                   width="32"
@@ -408,10 +411,6 @@
             <a
               href="#{{ kw | url_encode }}"
               class="keyword-tag"
-              style="display: inline-block; padding: 0.15rem 0.5rem; margin: 0.1rem 0.15rem; background-color: rgba(255, 110, 199, 0.1); color: #ff6ec7; font-size: 0.8rem; border-radius: 4px; text-decoration: none; border: 1px solid rgba(255, 110, 199, 0.3); cursor: pointer; transition: all 0.2s ease;"
-              onmouseover="this.style.backgroundColor='rgba(255, 110, 199, 0.25)'"
-              onmouseout="this.style.backgroundColor='rgba(255, 110, 199, 0.1)'"
-              onclick="event.preventDefault(); var searchBox = document.getElementById('bibsearch'); if(searchBox) { searchBox.value = '{{ kw | escape }}'; searchBox.dispatchEvent(new Event('input', {bubbles: true})); searchBox.scrollIntoView({behavior: 'smooth', block: 'center'}); }"
             >
               {{- kw -}}
             </a>

@@ -1,0 +1,6 @@
+{%- comment -%}
+  URL of the smallest generated copy of a person's photo, for small round avatars.
+  include.person: the people document. The originals run to several megabytes.
+{%- endcomment -%}
+{%- assign thumb = include.person.photo_sources | first -%}
+{{- thumb.url | default: include.person.img | relative_url | uri_escape -}}
