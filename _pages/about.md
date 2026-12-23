@@ -301,17 +301,17 @@ latest_posts:
         Research Scope
       </h2>
       <p style="margin:0 0 14px 0;line-height:1.55;">
-        At the <strong>Bigdata Analytics Engineering (BAE) Lab</strong>, we pursue foundational and applied
-        research at the frontier of industrial intelligence. Drawing from massive operational streams across
+        The <strong>Bigdata Analytics Engineering (BAE) Lab</strong> pursues foundational and applied
+        research at the forefront of industrial intelligence. Drawing from massive operational streams across
         <strong>port logistics</strong>, <strong>shipbuilding</strong>, <strong>manufacturing</strong>,
-        <strong>service industries</strong>, and <strong>defense</strong>, we uncover the hidden structure
+        <strong>service industries</strong>, and <strong>defense</strong>, the lab uncovers the hidden structure
         behind high-stakes operations, transforming raw traces into clarity, foresight, and decisive action.
       </p>
       <p style="margin:0;line-height:1.55;">
-        Our research spans the entire arc from data to deployment, integrating large-scale data engineering,
-        deep learning, generative AI, process mining, and simulation-guided RL/OR optimization. Partnering
-        closely with industry leaders, we carry breakthroughs beyond publication to build enduring
-        technologies that perform at global scale.
+        Working across the entire arc from data to deployment, <strong>BAE Lab</strong> integrates large-scale
+        data engineering, deep learning, time-series modeling, generative AI, process mining, and
+        simulation-guided RL/OR optimization. In partnership with academia and industry worldwide, it takes
+        frontier research from discovery into the field.
       </p>
     </section>
 
