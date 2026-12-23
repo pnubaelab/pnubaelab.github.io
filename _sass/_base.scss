@@ -1291,6 +1291,37 @@ progress::-moz-progress-bar {
   }
 }
 
+/* wide screens: the content keeps the full page width and the contents list
+   hangs in the empty margin to its left */
+@media (min-width: 1200px) {
+  .toc-layout {
+    position: relative;
+
+    > .toc-content {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    > .toc-column {
+      position: absolute;
+      top: 0;
+      right: 100%;
+      bottom: 0;
+      width: min(14rem, calc((100vw - #{$max-content-width}) / 2 - 1rem));
+      max-width: none;
+      padding: 0 0.5rem 0 0;
+      // Above the publication graph, whose backdrop and glass (z-index 2) span the
+      // whole window. Only the links take the mouse.
+      z-index: 3;
+      pointer-events: none;
+
+      a {
+        pointer-events: auto;
+      }
+    }
+  }
+}
+
 /* small screens */
 @media (max-width: 576px) {
   /* override stickyness so that the navigation does not follow scrolling */
