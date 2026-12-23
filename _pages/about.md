@@ -305,7 +305,7 @@ latest_posts:
         research at the forefront of industrial intelligence. Drawing from massive operational streams across
         <strong>port logistics</strong>, <strong>shipbuilding</strong>, <strong>manufacturing</strong>,
         <strong>service industries</strong>, and <strong>defense</strong>, the lab uncovers the hidden structure
-        behind high-stakes operations, transforming raw traces into clarity, foresight, and decisive action.
+        behind high-stakes operations, building models that forecast, explain, and optimize how those systems run.
       </p>
       <p style="margin:0;line-height:1.55;">
         Working across the entire arc from data to deployment, <strong>BAE Lab</strong> integrates large-scale
