@@ -28,15 +28,6 @@ latest_posts:
 ---
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
-
-@font-face {
-    font-family: 'KorailJang';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2212@1.0/KORAILCondensed-Regular.woff2') format('woff2');
-    font-weight: normal;
-    font-display: swap;
-}
-
 .hero-section {
   position: relative;
   margin: -24px 0 28px;
@@ -121,7 +112,7 @@ latest_posts:
 }
 
 .card-content {
-  font-family: 'Inter', sans-serif;
+  font-family: 'MaruBuri', serif;
   font-size: 1rem;
   line-height: 1.6;
   color: #444 !important;

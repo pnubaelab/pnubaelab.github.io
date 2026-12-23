@@ -258,6 +258,17 @@
     scroll-margin-top: calc(var(--photo-year-top, 56px) + 64px);
   }
 
+  .category-title {
+    scroll-margin-top: calc(var(--photo-year-top, 56px) + 16px);
+  }
+  /* The sidebar lists the years; the top bar stays only on phones, where the
+     sidebar is hidden. */
+  @media (min-width: 577px) {
+    .photo-year-nav {
+      display: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .photo-img-wrap,
     .photo-masonry .card.is-photo-interacting > .photo-img-wrap {

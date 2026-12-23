@@ -4,6 +4,8 @@ title: 📸Photos
 permalink: /photos/
 description:
 nav: true
+toc:
+  sidebar: left
 display_categories: [2026, 2025, 2024, 2023, 2022, 2021, 2020]
 ---
 
@@ -207,7 +209,7 @@ display_categories: [2026, 2025, 2024, 2023, 2022, 2021, 2020]
 
 <div class="category-section" id="photo-year-{{ year }}">
 {% assign year_mod = year | modulo: 2 %}
-<h2 class="category-title {% if year_mod == 0 %}category-title--even{% else %}category-title--odd{% endif %}">{{ year }}</h2>
+<h2 id="photos-{{ year }}" class="category-title {% if year_mod == 0 %}category-title--even{% else %}category-title--odd{% endif %}">{{ year }}</h2>
 <div class="photo-masonry">
 {% for project in sorted_projects %}
 {% assign project_year = project.date | date: "%Y" %}

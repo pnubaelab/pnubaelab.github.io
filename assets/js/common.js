@@ -65,6 +65,8 @@ $(document).ready(function () {
     Toc.init($myNav);
     $("body").scrollspy({
       target: navSelector,
+      // Count a section as current once its heading sits just below the fixed navbar.
+      offset: 90,
     });
   }
 

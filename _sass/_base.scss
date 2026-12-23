@@ -1,33 +1,28 @@
 /*******************************************************************************
  * Styles for the base elements of the theme.
  ******************************************************************************/
-$global-font-stack: "A2z", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", sans-serif;
+$global-font-stack: "MaruBuri", "Noto Serif SC", "Noto Serif JP", "Noto Serif KR", serif;
 
+// Naver MaruBuri (https://noonnu.cc/font_page/487)
 @font-face {
-  font-family: "A2z";
-  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-3Light.woff2") format("woff2");
-  font-weight: 300;
+  font-family: "MaruBuri";
+  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2") format("woff2");
+  font-weight: 300 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "A2z";
-  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-3Light.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "MaruBuri";
+  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2") format("woff2");
+  font-weight: 700 800;
   font-display: swap;
 }
 
+// Headline font: every h1 and the section titles on the main page
 @font-face {
-  font-family: "A2z";
-  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-7Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "A2z";
-  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-8ExtraBold.woff2") format("woff2");
-  font-weight: 800;
+  font-family: "KorailJang";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2212@1.0/KORAILCondensed-Regular.woff2") format("woff2");
+  font-weight: normal;
   font-display: swap;
 }
 
@@ -61,8 +56,8 @@ strong {
 
 h1 {
   color: var(--global-text-color);
-  font-family: $global-font-stack;
-  font-weight: 800;
+  font-family: "KorailJang", $global-font-stack;
+  font-weight: 700;
 }
 
 hr {
@@ -373,6 +368,9 @@ ul.task-list input[type="checkbox"] {
   }
 
   .navbar-nav .nav-item .nav-link {
+    font-family: "KorailJang", $global-font-stack;
+    font-size: 1rem;
+    font-weight: 700;
     color: var(--global-text-color);
 
     &:hover {
@@ -382,7 +380,7 @@ ul.task-list input[type="checkbox"] {
 
   .navbar-nav .nav-item.active > .nav-link {
     background-color: inherit;
-    font-weight: bolder;
+    font-weight: 700;
     color: var(--global-theme-color);
 
     &:hover {
@@ -805,6 +803,7 @@ footer.sticky-bottom {
   }
 
   h2.bibliography {
+    font-family: "KorailJang", $global-font-stack;
     color: var(--global-theme-color);
     border-top: 1px solid var(--global-theme-color);
     padding-top: 1rem;
@@ -832,6 +831,12 @@ footer.sticky-bottom {
           margin-bottom: 0.5rem;
           color: var(--global-card-bg-color) !important;
 
+          &,
+          div,
+          a {
+            font-family: "KorailJang", $global-font-stack;
+          }
+
           a {
             color: white;
 
@@ -849,6 +854,12 @@ footer.sticky-bottom {
 
       .title {
         font-weight: bolder;
+      }
+
+      // Additional info such as "JCR Q1, Top 3.85%"
+      .periodical strong {
+        font-family: "KorailJang", $global-font-stack;
+        font-weight: 400;
       }
 
       .author {
@@ -1156,12 +1167,13 @@ nav[data-toggle="toc"] {
   top: 5rem;
 
   .nav .nav > li > a {
-    font-size: 0.75rem;
+    font-size: 1rem;
   }
 
   .nav > li > a {
     color: var(--global-text-color);
-    font-size: 0.75rem;
+    font-size: 1.15rem;
+    line-height: 1.35;
 
     &:hover {
       color: var(--global-hover-color);
@@ -1172,7 +1184,7 @@ nav[data-toggle="toc"] {
   .nav-link.active {
     color: var(--global-theme-color);
     border-left-color: var(--global-theme-color);
-    font-size: 0.75rem;
+    font-weight: 700;
 
     &:hover {
       color: var(--global-hover-color);

@@ -248,8 +248,8 @@
     releasePin = release;
   }
 
-  nav.addEventListener("click", function (event) {
-    var chip = event.target.closest ? event.target.closest(".photo-year-chip") : null;
+  function onYearClick(event) {
+    var chip = event.target.closest ? event.target.closest(".photo-year-chip, .nav-link") : null;
     if (!chip) return;
     var target = document.getElementById(chip.getAttribute("href").slice(1));
     if (!target) return;
@@ -257,7 +257,12 @@
     pinTo(target);
     target.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
     if (history.replaceState) history.replaceState(null, "", chip.getAttribute("href"));
-  });
+  }
+
+  nav.addEventListener("click", onYearClick);
+  // The sidebar table of contents (desktop) jumps the same way.
+  var sidebar = document.getElementById("toc-sidebar");
+  if (sidebar) sidebar.addEventListener("click", onYearClick);
 
   window.addEventListener("scroll", scheduleWheel, { passive: true });
   window.addEventListener("resize", positionYearBar);
