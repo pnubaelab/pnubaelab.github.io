@@ -51,7 +51,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-port-mining",
+        },{id: "post-sketch-semantic-key-point-conditioning-for-long-horizon-vessel-trajectory-prediction",
+        
+          title: "SKETCH: Semantic Key-Point Conditioning for Long-Horizon Vessel Trajectory Prediction",
+        
+        description: "Predict where a vessel is heading first, then how it gets there (ICML 2026 paper review)",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/assets/html/SKETCH_JM.html";
+          
+        },
+      },{id: "post-port-mining",
         
           title: 'Port Mining <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
         
