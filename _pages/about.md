@@ -75,6 +75,7 @@ latest_posts:
 }
 
 .section-container {
+  width: 100%;
   max-width: 1500px;
   margin: 0 auto;
   padding: 0 20px;
@@ -134,6 +135,12 @@ latest_posts:
 .highlight-box.doc-intro .doc-heading { font-family:'KorailJang', sans-serif; font-size:2.2rem; font-weight: 800; margin:0 0 14px 0; letter-spacing:.5px; text-transform:none; }
 .highlight-box.doc-intro .doc-body { font-size:1rem; line-height:1.6; margin:0; max-width:860px; }
 .highlight-box.doc-intro.doc-center { text-align:center; }
+
+/* Research Scope: key words in full ink and the rest muted */
+.research-scope { margin:0 0 42px 0; }
+.research-scope h2 { font-family:'KorailJang', sans-serif; font-size:1.85rem; margin:0 0 14px 0; letter-spacing:.5px; }
+.research-scope p { margin:0; line-height:1.6; color:color-mix(in srgb, var(--global-text-color) 66%, var(--global-bg-color)); }
+.research-scope strong { color:var(--global-text-color); font-weight:600; }
 
 .highlight-text {
   font-family: 'KorailJang', sans-serif;
@@ -294,24 +301,18 @@ latest_posts:
 <div class="section-container">
     <div class="highlight-box doc-intro">
       <h2 class="doc-heading">From Raw Signals to Operational Intelligence<span class="hero-colon">.</span></h2>
-      <p class="doc-body">Our mission is to turn the complexity of real-world industry into intelligent, resilient systems, uniting modern AI, operations research, and domain engineering to shape how the physical world moves.</p>
+      <p class="doc-body">We turn the complexity of real-world industry into intelligent, resilient systems.</p>
     </div>
-    <section class="doc-section" style="margin:0 0 42px 0;">
-      <h2 style="font-family:'KorailJang',sans-serif;font-size:1.85rem;margin:0 0 14px 0;letter-spacing:.5px;">
-        Research Scope
-      </h2>
-      <p style="margin:0 0 14px 0;line-height:1.55;">
-        The <strong>Bigdata Analytics Engineering (BAE) Lab</strong> pursues foundational and applied
-        research at the forefront of industrial intelligence. Drawing from massive operational streams across
-        <strong>port logistics</strong>, <strong>shipbuilding</strong>, <strong>manufacturing</strong>,
-        <strong>service industries</strong>, and <strong>defense</strong>, the lab uncovers the hidden structure
-        behind high-stakes operations, building models that forecast, explain, and optimize how those systems run.
-      </p>
-      <p style="margin:0;line-height:1.55;">
-        Working across the entire arc from data to deployment, <strong>BAE Lab</strong> integrates large-scale
-        data engineering, deep learning, time-series modeling, generative AI, process mining, and
-        simulation-guided RL/OR optimization. In partnership with academia and industry worldwide, it takes
-        frontier research from discovery into the field.
+    <section class="doc-section research-scope">
+      <h2>Research Scope</h2>
+      <p>
+        We study how <strong>ports</strong>, <strong>shipyards</strong>, <strong>factories</strong>,
+        <strong>services</strong>, and <strong>defense</strong> really run.
+        <strong>Deep learning</strong> and <strong>time-series modeling</strong> are at our core. We use them
+        to forecast, explain, and optimize complex operations. Around that core, we bring together
+        large-scale data engineering, <strong>generative AI</strong>, <strong>process mining</strong>, and
+        <strong>simulation-guided RL/OR</strong>. With partners in academia and industry worldwide, we take our
+        research <strong>into the field</strong>.
       </p>
     </section>
 
