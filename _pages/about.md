@@ -318,8 +318,13 @@ latest_posts:
 
   <section class="doc-section" style="margin:0 0 30px 0;">
       <h2 style="font-family:'KorailJang',sans-serif;font-size:1.85rem;margin:0 0 14px 0;letter-spacing:.5px;">Contact & Location</h2>
-      <p style="margin:0 0 6px 0;">Room 602, 10th Engineering Building, Pusan National University</p>
-      <p style="margin:0 0 10px 0;">Email: <a href="mailto:hrbae@pusan.ac.kr">hrbae@pusan.ac.kr</a></p>
+      <p style="margin:0 0 6px 0;">Room 409, 10th Engineering Building, Pusan National University</p>
+      <p style="margin:0 0 6px 0;">
+        2, Busandaehak-ro 63beon-gil, Geumjeong-gu, Busan 46241, Republic of Korea ·
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Pusan+National+University+10th+Engineering+Building" target="_blank" rel="noopener" aria-label="Open the lab location in Google Maps" style="white-space:nowrap;">Map ↗</a>
+      </p>
+      <p style="margin:0 0 14px 0;">Email: <a href="mailto:hrbae@pusan.ac.kr">hrbae@pusan.ac.kr</a></p>
+      <p style="margin:0;">We welcome inquiries from prospective graduate students and research partners.</p>
   </section>
 </div>
 
