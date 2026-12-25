@@ -131,13 +131,13 @@ latest_posts:
 }
 
 /* Document style intro override */
-.highlight-box.doc-intro { text-align:left; padding:0; margin:10px 0 36px 0; }
+.highlight-box.doc-intro { text-align:left; padding:0; margin:10px 0 18px 0; }
 .highlight-box.doc-intro .doc-heading { font-family:'KorailJang', sans-serif; font-size:2.2rem; font-weight: 800; margin:0 0 14px 0; letter-spacing:.5px; text-transform:none; }
 .highlight-box.doc-intro .doc-body { font-size:1rem; line-height:1.6; margin:0; max-width:860px; }
 .highlight-box.doc-intro.doc-center { text-align:center; }
 
 /* Research Scope: key words in full ink and the rest muted */
-.research-scope { margin:0 0 36px 0; }
+.research-scope { margin:0 0 18px 0; }
 .research-scope h2 { font-family:'KorailJang', sans-serif; font-size:1.85rem; margin:0 0 14px 0; letter-spacing:.5px; }
 .research-scope p { margin:0; line-height:1.6; color:color-mix(in srgb, var(--global-text-color) 66%, var(--global-bg-color)); }
 .research-scope strong { color:var(--global-text-color); font-weight:600; }
