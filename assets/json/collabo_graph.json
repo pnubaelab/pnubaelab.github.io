@@ -5,8 +5,8 @@
     "first_author_weight": 3,
     "other_author_weight": 1,
     "minimum_keyword_papers": 2,
-    "topic_vocabulary_size": 576,
-    "topic_vocabulary_hash": "0fc2a94f213a7412",
+    "topic_vocabulary_size": 581,
+    "topic_vocabulary_hash": "a6ce36dda433a3a9",
     "topic_vocabulary_order": "utf8-bytewise-v1",
     "research_profile": "topic-counts+lead+recency",
     "research_reference_year": 2027,
@@ -22,7 +22,7 @@
       "first_author_count": 11,
       "first_author_share": 0.177,
       "collaborative_paper_count": 62,
-      "coauthor_count": 63,
+      "coauthor_count": 62,
       "topic_count": 175,
       "topic_diversity": 0.942,
       "topic_profile": {
@@ -585,14 +585,14 @@
     {
       "id": "Bae, Hyerim",
       "group": 1,
-      "value": 410,
+      "value": 416,
       "type": "author",
-      "paper_count": 342,
+      "paper_count": 348,
       "first_author_count": 34,
-      "first_author_share": 0.099,
-      "collaborative_paper_count": 335,
-      "coauthor_count": 278,
-      "topic_count": 573,
+      "first_author_share": 0.098,
+      "collaborative_paper_count": 341,
+      "coauthor_count": 275,
+      "topic_count": 581,
       "topic_diversity": 0.928,
       "topic_profile": {
         "Maritime safety": 4,
@@ -601,6 +601,11 @@
         "SHapley Additive Explanations (SHAP)": 1,
         "Retrieval-augmented generation": 3,
         "Scenario generation": 2,
+        "World action model": 1,
+        "Visual world model": 1,
+        "Masked rectified flow": 1,
+        "Mutual phase-coupled attention": 1,
+        "Latent planning": 1,
         "Accidents": 2,
         "Modeling": 3,
         "Large Language Model": 8,
@@ -614,12 +619,16 @@
         "Equations": 1,
         "Labeling": 2,
         "Trajectory": 1,
-        "Machine learning": 18,
+        "Machine learning": 19,
         "Data augmentation": 1,
         "Container terminal": 6,
         "Vessel estimated time of arrival prediction": 1,
         "Maritime traffic network": 1,
         "Clustering": 4,
+        "Remaining useful life prediction": 5,
+        "Rolling bearings": 1,
+        "Factorized axis convolutional gated recurrent unit": 1,
+        "Dynamic adaptive pooling": 1,
         "Industry Clustering": 1,
         "Peer Group Selection": 1,
         "Text-based Analysis": 1,
@@ -640,7 +649,6 @@
         "Hierarchy-aware semantic alignment": 1,
         "Port logistics": 5,
         "Degradation process modeling": 1,
-        "Remaining useful life prediction": 4,
         "Health indicator forecasting": 1,
         "Local-global feature mixer": 1,
         "Trend-guided rollout-consistent loss": 1,
@@ -1205,6 +1213,11 @@
         "SHapley Additive Explanations (SHAP)": 1.0,
         "Retrieval-augmented generation": 2.781797,
         "Scenario generation": 1.890899,
+        "World action model": 0.890899,
+        "Visual world model": 0.890899,
+        "Masked rectified flow": 0.890899,
+        "Mutual phase-coupled attention": 0.890899,
+        "Latent planning": 0.890899,
         "Accidents": 1.781797,
         "Modeling": 2.672696,
         "Large Language Model": 7.029992,
@@ -1218,12 +1231,16 @@
         "Equations": 0.890899,
         "Labeling": 1.45213,
         "Trajectory": 0.890899,
-        "Machine learning": 12.146254,
+        "Machine learning": 13.037153,
         "Data augmentation": 0.890899,
         "Container terminal": 3.345579,
         "Vessel estimated time of arrival prediction": 0.890899,
         "Maritime traffic network": 0.890899,
         "Clustering": 2.610183,
+        "Remaining useful life prediction": 3.705458,
+        "Rolling bearings": 0.890899,
+        "Factorized axis convolutional gated recurrent unit": 0.890899,
+        "Dynamic adaptive pooling": 0.890899,
         "Industry Clustering": 0.890899,
         "Peer Group Selection": 0.890899,
         "Text-based Analysis": 0.890899,
@@ -1244,7 +1261,6 @@
         "Hierarchy-aware semantic alignment": 0.890899,
         "Port logistics": 2.879212,
         "Degradation process modeling": 0.890899,
-        "Remaining useful life prediction": 2.81456,
         "Health indicator forecasting": 0.890899,
         "Local-global feature mixer": 0.890899,
         "Trend-guided rollout-consistent loss": 0.890899,
@@ -1788,7 +1804,7 @@
         },
         {
           "name": "Machine learning",
-          "count": 18
+          "count": 19
         },
         {
           "name": "Container terminal operations",
@@ -1801,16 +1817,21 @@
     {
       "id": "Park, Taekhyun",
       "group": 1,
-      "value": 18,
+      "value": 21,
       "type": "author",
-      "paper_count": 12,
-      "first_author_count": 3,
-      "first_author_share": 0.25,
-      "collaborative_paper_count": 12,
+      "paper_count": 13,
+      "first_author_count": 4,
+      "first_author_share": 0.308,
+      "collaborative_paper_count": 13,
       "coauthor_count": 17,
-      "topic_count": 51,
-      "topic_diversity": 0.969,
+      "topic_count": 56,
+      "topic_diversity": 0.971,
       "topic_profile": {
+        "World action model": 1,
+        "Visual world model": 1,
+        "Masked rectified flow": 1,
+        "Mutual phase-coupled attention": 1,
+        "Latent planning": 1,
         "Accidents": 1,
         "Modeling": 1,
         "Large Language Model": 6,
@@ -1864,6 +1885,11 @@
         "Container throughput prediction": 1
       },
       "lead_topic_profile": {
+        "World action model": 1,
+        "Visual world model": 1,
+        "Masked rectified flow": 1,
+        "Mutual phase-coupled attention": 1,
+        "Latent planning": 1,
         "Accidents": 1,
         "Modeling": 1,
         "Large Language Model": 2,
@@ -1888,6 +1914,11 @@
         "Deep learning": 1
       },
       "recent_topic_profile": {
+        "World action model": 0.890899,
+        "Visual world model": 0.890899,
+        "Masked rectified flow": 0.890899,
+        "Mutual phase-coupled attention": 0.890899,
+        "Latent planning": 0.890899,
         "Accidents": 0.890899,
         "Modeling": 0.890899,
         "Large Language Model": 5.248194,
@@ -1963,6 +1994,527 @@
         }
       ],
       "active_from": 2025,
+      "active_to": 2026
+    },
+    {
+      "id": "Kim, Minseop",
+      "group": 1,
+      "value": 50,
+      "type": "author",
+      "paper_count": 32,
+      "first_author_count": 9,
+      "first_author_share": 0.281,
+      "collaborative_paper_count": 32,
+      "coauthor_count": 31,
+      "topic_count": 79,
+      "topic_diversity": 0.946,
+      "topic_profile": {
+        "World action model": 1,
+        "Visual world model": 1,
+        "Masked rectified flow": 1,
+        "Mutual phase-coupled attention": 1,
+        "Latent planning": 1,
+        "Container terminal": 1,
+        "Vessel estimated time of arrival prediction": 1,
+        "Maritime traffic network": 1,
+        "Clustering": 1,
+        "Machine learning": 6,
+        "HS code prediction": 1,
+        "Small language model": 1,
+        "Trie-constrained token prediction": 1,
+        "Hierarchy-aware semantic alignment": 1,
+        "Port logistics": 2,
+        "Condition-based maintenance": 2,
+        "Health indicators": 1,
+        "Shape constraint function": 1,
+        "Autoencoder": 1,
+        "Health indicator learning": 1,
+        "Container dwell time prediction": 2,
+        "Generative artificial intelligence": 1,
+        "Data standardization": 1,
+        "Container terminal operations": 4,
+        "Large Language Model": 3,
+        "Container Throughput": 1,
+        "Generative AI": 1,
+        "Smart Port": 1,
+        "Time Series Analysis": 1,
+        "Time Series Forecasting": 6,
+        "Deep learning": 10,
+        "Convolutional Neural Network": 1,
+        "Auto Convolution": 1,
+        "Neural Network": 3,
+        "Local variation modeling": 2,
+        "Automated Guided Vehicle": 1,
+        "Anomaly detection": 2,
+        "Trajectory features": 1,
+        "AIS data": 2,
+        "Standard route extraction": 1,
+        "Yard truck deployment": 1,
+        "Genetic algorithm": 2,
+        "Multi-objective optimization": 1,
+        "Channel independent convolution": 1,
+        "Multivariate forecasting": 1,
+        "Container throughput forecasting": 1,
+        "EDI data": 2,
+        "Decomposition pairwise mixer": 1,
+        "Discrete Event Simulation": 1,
+        "Operation time prediction": 1,
+        "Vessel arrival time prediction": 1,
+        "Port congestion": 1,
+        "Two-stage prediction": 1,
+        "Maritime logistics": 1,
+        "Satellite image": 1,
+        "Fine dust prediction": 1,
+        "High-resolution spatial analysis": 1,
+        "Environmental monitoring": 1,
+        "Container throughput prediction": 1,
+        "Random forest": 1,
+        "Port operations": 1,
+        "SCFI prediction": 1,
+        "Text data": 2,
+        "NF-LF methodology": 2,
+        "Maritime freight index": 1,
+        "Natural language processing": 2,
+        "Neural architecture search": 1,
+        "Maritime data": 1,
+        "Demand prediction": 1,
+        "Designated driver service": 1,
+        "Regional forecasting": 1,
+        "Weapon system": 1,
+        "Condition diagnosis": 1,
+        "Reliability engineering": 1,
+        "External shock": 1,
+        "health indicator": 1,
+        "Remaining useful life prediction": 1,
+        "Predictive maintenance": 1,
+        "Training mechanism": 1
+      },
+      "lead_topic_profile": {
+        "HS code prediction": 1,
+        "Small language model": 1,
+        "Trie-constrained token prediction": 1,
+        "Hierarchy-aware semantic alignment": 1,
+        "Port logistics": 2,
+        "Container dwell time prediction": 1,
+        "Generative artificial intelligence": 1,
+        "Machine learning": 2,
+        "Data standardization": 1,
+        "Container terminal operations": 2,
+        "Large Language Model": 3,
+        "Container Throughput": 1,
+        "Generative AI": 1,
+        "Smart Port": 1,
+        "Time Series Analysis": 1,
+        "Container throughput forecasting": 1,
+        "EDI data": 1,
+        "Decomposition pairwise mixer": 1,
+        "Time Series Forecasting": 2,
+        "Deep learning": 2,
+        "Container throughput prediction": 1,
+        "SCFI prediction": 1,
+        "Text data": 1,
+        "NF-LF methodology": 1,
+        "Maritime freight index": 1,
+        "Natural language processing": 1,
+        "Demand prediction": 1,
+        "Designated driver service": 1,
+        "Regional forecasting": 1
+      },
+      "recent_topic_profile": {
+        "World action model": 0.890899,
+        "Visual world model": 0.890899,
+        "Masked rectified flow": 0.890899,
+        "Mutual phase-coupled attention": 0.890899,
+        "Latent planning": 0.890899,
+        "Container terminal": 0.890899,
+        "Vessel estimated time of arrival prediction": 0.890899,
+        "Maritime traffic network": 0.890899,
+        "Clustering": 0.890899,
+        "Machine learning": 4.706266,
+        "HS code prediction": 0.890899,
+        "Small language model": 0.890899,
+        "Trie-constrained token prediction": 0.890899,
+        "Hierarchy-aware semantic alignment": 0.890899,
+        "Port logistics": 1.781797,
+        "Condition-based maintenance": 1.629961,
+        "Health indicators": 1.0,
+        "Shape constraint function": 1.0,
+        "Autoencoder": 1.0,
+        "Health indicator learning": 1.0,
+        "Container dwell time prediction": 1.684599,
+        "Generative artificial intelligence": 0.890899,
+        "Data standardization": 0.890899,
+        "Container terminal operations": 3.185407,
+        "Large Language Model": 2.575498,
+        "Container Throughput": 0.890899,
+        "Generative AI": 0.890899,
+        "Smart Port": 0.890899,
+        "Time Series Analysis": 0.890899,
+        "Time Series Forecasting": 4.695661,
+        "Deep learning": 7.697276,
+        "Convolutional Neural Network": 0.890899,
+        "Auto Convolution": 0.890899,
+        "Neural Network": 2.31456,
+        "Local variation modeling": 1.684599,
+        "Automated Guided Vehicle": 0.793701,
+        "Anomaly detection": 1.587401,
+        "Trajectory features": 0.793701,
+        "AIS data": 1.500807,
+        "Standard route extraction": 0.793701,
+        "Yard truck deployment": 0.793701,
+        "Genetic algorithm": 1.500807,
+        "Multi-objective optimization": 0.793701,
+        "Channel independent convolution": 0.793701,
+        "Multivariate forecasting": 0.793701,
+        "Container throughput forecasting": 0.793701,
+        "EDI data": 1.587401,
+        "Decomposition pairwise mixer": 0.793701,
+        "Discrete Event Simulation": 0.707107,
+        "Operation time prediction": 0.707107,
+        "Vessel arrival time prediction": 0.793701,
+        "Port congestion": 0.793701,
+        "Two-stage prediction": 0.793701,
+        "Maritime logistics": 0.793701,
+        "Satellite image": 0.793701,
+        "Fine dust prediction": 0.793701,
+        "High-resolution spatial analysis": 0.793701,
+        "Environmental monitoring": 0.793701,
+        "Container throughput prediction": 0.793701,
+        "Random forest": 0.793701,
+        "Port operations": 0.793701,
+        "SCFI prediction": 0.707107,
+        "Text data": 1.337067,
+        "NF-LF methodology": 1.337067,
+        "Maritime freight index": 0.707107,
+        "Natural language processing": 1.337067,
+        "Neural architecture search": 0.707107,
+        "Maritime data": 0.707107,
+        "Demand prediction": 0.629961,
+        "Designated driver service": 0.629961,
+        "Regional forecasting": 0.629961,
+        "Weapon system": 0.629961,
+        "Condition diagnosis": 0.629961,
+        "Reliability engineering": 0.629961,
+        "External shock": 0.629961,
+        "health indicator": 0.629961,
+        "Remaining useful life prediction": 0.629961,
+        "Predictive maintenance": 0.629961,
+        "Training mechanism": 0.629961
+      },
+      "top_keywords": [
+        {
+          "name": "Deep learning",
+          "count": 10
+        },
+        {
+          "name": "Machine learning",
+          "count": 6
+        },
+        {
+          "name": "Time Series Forecasting",
+          "count": 6
+        },
+        {
+          "name": "Container terminal operations",
+          "count": 4
+        },
+        {
+          "name": "Neural Network",
+          "count": 3
+        }
+      ],
+      "active_from": 2023,
+      "active_to": 2027
+    },
+    {
+      "id": "Sim, Sunghyun",
+      "group": 1,
+      "value": 70,
+      "type": "author",
+      "paper_count": 40,
+      "first_author_count": 15,
+      "first_author_share": 0.375,
+      "collaborative_paper_count": 40,
+      "coauthor_count": 45,
+      "topic_count": 103,
+      "topic_diversity": 0.944,
+      "topic_profile": {
+        "World action model": 1,
+        "Visual world model": 1,
+        "Masked rectified flow": 1,
+        "Mutual phase-coupled attention": 1,
+        "Latent planning": 1,
+        "Data-driven decision making": 1,
+        "individual-level long time series forecasting": 1,
+        "similarity matching": 1,
+        "unsupervised learning": 1,
+        "Arctic Ship Traffic Data": 1,
+        "Arctic Environment": 1,
+        "Ship Emissions": 2,
+        "Time Series Forecasting": 6,
+        "Transformer": 1,
+        "Trans-Arctic Shipping Route": 1,
+        "Regional maritime collision risk assessment": 1,
+        "Relative traffic representation": 1,
+        "Risk influence distribution map": 1,
+        "Centroid radial distribution": 1,
+        "Deep learning": 12,
+        "Explainable AI": 2,
+        "Reinforcement learning": 3,
+        "Process mining": 8,
+        "Large Language Model": 1,
+        "Reasoning": 1,
+        "GRPO": 1,
+        "health indicator": 2,
+        "Remaining useful life prediction": 2,
+        "Time series decomposition": 2,
+        "Predictive maintenance": 3,
+        "Temporal Dependencies": 1,
+        "Correlation recurrent unit": 1,
+        "Neural Network": 2,
+        "Autocorrelation": 1,
+        "Vessel ETA prediction": 1,
+        "AIS data": 3,
+        "Markov Chain": 1,
+        "Bayesian sampling": 1,
+        "Port operations": 1,
+        "Vessel trajectory prediction": 1,
+        "Bezier interpolation": 1,
+        "Manifold learning": 1,
+        "Maritime navigation": 1,
+        "Feature selection": 1,
+        "SHAP": 1,
+        "Order statistics": 1,
+        "Machine learning": 1,
+        "Port air pollution": 1,
+        "LSTM": 3,
+        "Environmental prediction": 1,
+        "Event log conversion": 1,
+        "CNN": 1,
+        "Event density embedding": 1,
+        "Image encoding": 1,
+        "Event log imputation": 2,
+        "Bagging": 1,
+        "RNN": 1,
+        "Missing data": 2,
+        "Baltic Dry Index": 4,
+        "Deep ensemble learning": 1,
+        "Maritime economics": 4,
+        "Multivariate regression": 1,
+        "Deep Neural Network": 1,
+        "Petri Nets": 1,
+        "Simulation": 1,
+        "Operational analytics": 1,
+        "Process data": 1,
+        "Business process modeling": 1,
+        "Process conformance": 3,
+        "Statistical verification": 3,
+        "Model abstraction": 1,
+        "Event log": 2,
+        "Density-based ship domain": 1,
+        "Safety performance indicator": 1,
+        "Maritime safety": 2,
+        "Freight rate prediction": 2,
+        "CoRepNet": 1,
+        "Variable correlation": 1,
+        "Feature interaction": 1,
+        "Representation learning": 1,
+        "Tribunal ruling analysis": 1,
+        "SentenceBERT": 1,
+        "Natural language processing": 1,
+        "Text analysis": 1,
+        "Likelihood-based imputation": 1,
+        "Event chain": 1,
+        "Induction furnace": 1,
+        "Manufacturing": 1,
+        "Training mechanism": 1,
+        "Time series classification": 1,
+        "CRU-LSTM": 1,
+        "Autoencoder": 1,
+        "Feature representation": 1,
+        "Multi-perspective process model": 1,
+        "Process discovery": 1,
+        "Smart Port": 1,
+        "Metaverse": 1,
+        "Artificial intelligence": 1,
+        "Port logistics": 1,
+        "Digital twin": 1,
+        "Log equality test": 1,
+        "Big data": 1,
+        "Model fitness": 1
+      },
+      "lead_topic_profile": {
+        "Time Series Forecasting": 1,
+        "Correlation recurrent unit": 1,
+        "Time series decomposition": 1,
+        "Neural Network": 2,
+        "Autocorrelation": 1,
+        "Deep learning": 5,
+        "Port air pollution": 1,
+        "AIS data": 1,
+        "LSTM": 1,
+        "Ship Emissions": 1,
+        "Environmental prediction": 1,
+        "Event log conversion": 1,
+        "CNN": 1,
+        "Event density embedding": 1,
+        "Process mining": 6,
+        "Image encoding": 1,
+        "Event log imputation": 2,
+        "Bagging": 1,
+        "RNN": 1,
+        "Missing data": 2,
+        "Process conformance": 2,
+        "Statistical verification": 2,
+        "Model abstraction": 1,
+        "Event log": 2,
+        "CoRepNet": 1,
+        "Variable correlation": 1,
+        "Feature interaction": 1,
+        "Representation learning": 1,
+        "Likelihood-based imputation": 1,
+        "Event chain": 1,
+        "Predictive maintenance": 1,
+        "Induction furnace": 1,
+        "Manufacturing": 1,
+        "Reinforcement learning": 1,
+        "Multi-perspective process model": 1,
+        "Process discovery": 1,
+        "Smart Port": 1,
+        "Metaverse": 1,
+        "Artificial intelligence": 1,
+        "Port logistics": 1,
+        "Digital twin": 1,
+        "Model fitness": 1
+      },
+      "recent_topic_profile": {
+        "World action model": 0.890899,
+        "Visual world model": 0.890899,
+        "Masked rectified flow": 0.890899,
+        "Mutual phase-coupled attention": 0.890899,
+        "Latent planning": 0.890899,
+        "Data-driven decision making": 0.890899,
+        "individual-level long time series forecasting": 0.890899,
+        "similarity matching": 0.890899,
+        "unsupervised learning": 0.890899,
+        "Arctic Ship Traffic Data": 0.890899,
+        "Arctic Environment": 0.890899,
+        "Ship Emissions": 1.45213,
+        "Time Series Forecasting": 3.113563,
+        "Transformer": 0.890899,
+        "Trans-Arctic Shipping Route": 0.890899,
+        "Regional maritime collision risk assessment": 0.890899,
+        "Relative traffic representation": 0.890899,
+        "Risk influence distribution map": 0.890899,
+        "Centroid radial distribution": 0.890899,
+        "Deep learning": 7.767209,
+        "Explainable AI": 1.598005,
+        "Reinforcement learning": 1.95213,
+        "Process mining": 3.824995,
+        "Large Language Model": 0.890899,
+        "Reasoning": 0.890899,
+        "GRPO": 0.890899,
+        "health indicator": 1.423661,
+        "Remaining useful life prediction": 1.423661,
+        "Time series decomposition": 1.423661,
+        "Predictive maintenance": 1.86911,
+        "Temporal Dependencies": 0.793701,
+        "Correlation recurrent unit": 0.629961,
+        "Neural Network": 1.07541,
+        "Autocorrelation": 0.629961,
+        "Vessel ETA prediction": 0.5,
+        "AIS data": 1.622462,
+        "Markov Chain": 0.5,
+        "Bayesian sampling": 0.5,
+        "Port operations": 0.5,
+        "Vessel trajectory prediction": 0.707107,
+        "Bezier interpolation": 0.707107,
+        "Manifold learning": 0.707107,
+        "Maritime navigation": 0.707107,
+        "Feature selection": 0.707107,
+        "SHAP": 0.707107,
+        "Order statistics": 0.707107,
+        "Machine learning": 0.707107,
+        "Port air pollution": 0.561231,
+        "LSTM": 1.360234,
+        "Environmental prediction": 0.561231,
+        "Event log conversion": 0.561231,
+        "CNN": 0.561231,
+        "Event density embedding": 0.561231,
+        "Image encoding": 0.561231,
+        "Event log imputation": 0.89685,
+        "Bagging": 0.5,
+        "RNN": 0.5,
+        "Missing data": 0.89685,
+        "Baltic Dry Index": 1.592703,
+        "Deep ensemble learning": 0.445449,
+        "Maritime economics": 1.592703,
+        "Multivariate regression": 0.39685,
+        "Deep Neural Network": 0.39685,
+        "Petri Nets": 0.353553,
+        "Simulation": 0.353553,
+        "Operational analytics": 0.353553,
+        "Process data": 0.353553,
+        "Business process modeling": 0.353553,
+        "Process conformance": 0.914784,
+        "Statistical verification": 0.914784,
+        "Model abstraction": 0.353553,
+        "Event log": 0.634169,
+        "Density-based ship domain": 0.561231,
+        "Safety performance indicator": 0.561231,
+        "Maritime safety": 1.191192,
+        "Freight rate prediction": 0.750404,
+        "CoRepNet": 0.629961,
+        "Variable correlation": 0.629961,
+        "Feature interaction": 0.629961,
+        "Representation learning": 0.629961,
+        "Tribunal ruling analysis": 0.629961,
+        "SentenceBERT": 0.629961,
+        "Natural language processing": 0.629961,
+        "Text analysis": 0.629961,
+        "Likelihood-based imputation": 0.39685,
+        "Event chain": 0.39685,
+        "Induction furnace": 0.445449,
+        "Manufacturing": 0.445449,
+        "Training mechanism": 0.629961,
+        "Time series classification": 0.629961,
+        "CRU-LSTM": 0.629961,
+        "Autoencoder": 0.629961,
+        "Feature representation": 0.629961,
+        "Multi-perspective process model": 0.561231,
+        "Process discovery": 0.561231,
+        "Smart Port": 0.707107,
+        "Metaverse": 0.707107,
+        "Artificial intelligence": 0.707107,
+        "Port logistics": 0.707107,
+        "Digital twin": 0.707107,
+        "Log equality test": 0.280616,
+        "Big data": 0.280616,
+        "Model fitness": 0.280616
+      },
+      "top_keywords": [
+        {
+          "name": "Deep learning",
+          "count": 12
+        },
+        {
+          "name": "Process mining",
+          "count": 8
+        },
+        {
+          "name": "Baltic Dry Index",
+          "count": 4
+        },
+        {
+          "name": "Maritime economics",
+          "count": 4
+        },
+        {
+          "name": "Time Series Forecasting",
+          "count": 6
+        }
+      ],
+      "active_from": 2015,
       "active_to": 2026
     },
     {
@@ -2143,7 +2695,7 @@
       "first_author_count": 12,
       "first_author_share": 0.343,
       "collaborative_paper_count": 35,
-      "coauthor_count": 41,
+      "coauthor_count": 40,
       "topic_count": 102,
       "topic_diversity": 0.956,
       "topic_profile": {
@@ -2643,21 +3195,25 @@
     {
       "id": "Park, Hanbyeol",
       "group": 1,
-      "value": 61,
+      "value": 64,
       "type": "author",
-      "paper_count": 39,
-      "first_author_count": 11,
-      "first_author_share": 0.282,
-      "collaborative_paper_count": 39,
-      "coauthor_count": 37,
-      "topic_count": 111,
-      "topic_diversity": 0.952,
+      "paper_count": 40,
+      "first_author_count": 12,
+      "first_author_share": 0.3,
+      "collaborative_paper_count": 40,
+      "coauthor_count": 36,
+      "topic_count": 114,
+      "topic_diversity": 0.951,
       "topic_profile": {
         "Container terminal": 1,
         "Vessel estimated time of arrival prediction": 1,
         "Maritime traffic network": 1,
         "Clustering": 2,
-        "Machine learning": 5,
+        "Machine learning": 6,
+        "Remaining useful life prediction": 4,
+        "Rolling bearings": 1,
+        "Factorized axis convolutional gated recurrent unit": 1,
+        "Dynamic adaptive pooling": 1,
         "Data-driven decision making": 1,
         "individual-level long time series forecasting": 1,
         "similarity matching": 1,
@@ -2668,7 +3224,6 @@
         "Aggregate demand constraint": 1,
         "Similarity-based forecasting": 1,
         "Degradation process modeling": 1,
-        "Remaining useful life prediction": 3,
         "Health indicator forecasting": 1,
         "Local-global feature mixer": 1,
         "Trend-guided rollout-consistent loss": 1,
@@ -2766,6 +3321,11 @@
         "Feature representation": 1
       },
       "lead_topic_profile": {
+        "Remaining useful life prediction": 4,
+        "Rolling bearings": 1,
+        "Factorized axis convolutional gated recurrent unit": 1,
+        "Dynamic adaptive pooling": 1,
+        "Machine learning": 2,
         "Data-driven decision making": 1,
         "individual-level long time series forecasting": 1,
         "similarity matching": 1,
@@ -2776,7 +3336,6 @@
         "Aggregate demand constraint": 1,
         "Similarity-based forecasting": 1,
         "Degradation process modeling": 1,
-        "Remaining useful life prediction": 3,
         "Health indicator forecasting": 1,
         "Local-global feature mixer": 1,
         "Trend-guided rollout-consistent loss": 1,
@@ -2817,7 +3376,6 @@
         "Random forest": 1,
         "EDI data": 1,
         "Port operations": 1,
-        "Machine learning": 1,
         "Training mechanism": 1
       },
       "recent_topic_profile": {
@@ -2825,7 +3383,11 @@
         "Vessel estimated time of arrival prediction": 0.890899,
         "Maritime traffic network": 0.890899,
         "Clustering": 1.520859,
-        "Machine learning": 3.76669,
+        "Machine learning": 4.657588,
+        "Remaining useful life prediction": 3.205458,
+        "Rolling bearings": 0.890899,
+        "Factorized axis convolutional gated recurrent unit": 0.890899,
+        "Dynamic adaptive pooling": 0.890899,
         "Data-driven decision making": 0.890899,
         "individual-level long time series forecasting": 0.890899,
         "similarity matching": 0.890899,
@@ -2836,7 +3398,6 @@
         "Aggregate demand constraint": 0.890899,
         "Similarity-based forecasting": 0.890899,
         "Degradation process modeling": 0.890899,
-        "Remaining useful life prediction": 2.31456,
         "Health indicator forecasting": 0.890899,
         "Local-global feature mixer": 0.890899,
         "Trend-guided rollout-consistent loss": 0.890899,
@@ -2939,6 +3500,10 @@
           "count": 12
         },
         {
+          "name": "Machine learning",
+          "count": 6
+        },
+        {
           "name": "Time Series Forecasting",
           "count": 6
         },
@@ -2949,395 +3514,153 @@
         {
           "name": "Condition-based maintenance",
           "count": 4
-        },
-        {
-          "name": "Machine learning",
-          "count": 5
         }
       ],
       "active_from": 2021,
       "active_to": 2027
     },
     {
-      "id": "Kim, Minseop",
+      "id": "Choo, Jungho",
       "group": 1,
-      "value": 49,
+      "value": 18,
       "type": "author",
-      "paper_count": 31,
-      "first_author_count": 9,
-      "first_author_share": 0.29,
-      "collaborative_paper_count": 31,
-      "coauthor_count": 32,
-      "topic_count": 74,
-      "topic_diversity": 0.944,
+      "paper_count": 10,
+      "first_author_count": 4,
+      "first_author_share": 0.4,
+      "collaborative_paper_count": 10,
+      "coauthor_count": 15,
+      "topic_count": 41,
+      "topic_diversity": 0.981,
       "topic_profile": {
-        "Container terminal": 1,
-        "Vessel estimated time of arrival prediction": 1,
-        "Maritime traffic network": 1,
-        "Clustering": 1,
-        "Machine learning": 6,
-        "HS code prediction": 1,
-        "Small language model": 1,
-        "Trie-constrained token prediction": 1,
-        "Hierarchy-aware semantic alignment": 1,
-        "Port logistics": 2,
-        "Condition-based maintenance": 2,
-        "Health indicators": 1,
-        "Shape constraint function": 1,
-        "Autoencoder": 1,
-        "Health indicator learning": 1,
-        "Container dwell time prediction": 2,
-        "Generative artificial intelligence": 1,
-        "Data standardization": 1,
-        "Container terminal operations": 4,
-        "Large Language Model": 3,
-        "Container Throughput": 1,
-        "Generative AI": 1,
-        "Smart Port": 1,
-        "Time Series Analysis": 1,
-        "Time Series Forecasting": 6,
-        "Deep learning": 10,
-        "Convolutional Neural Network": 1,
-        "Auto Convolution": 1,
-        "Neural Network": 3,
-        "Local variation modeling": 2,
-        "Automated Guided Vehicle": 1,
-        "Anomaly detection": 2,
-        "Trajectory features": 1,
-        "AIS data": 2,
-        "Standard route extraction": 1,
-        "Yard truck deployment": 1,
-        "Genetic algorithm": 2,
-        "Multi-objective optimization": 1,
-        "Channel independent convolution": 1,
-        "Multivariate forecasting": 1,
-        "Container throughput forecasting": 1,
-        "EDI data": 2,
-        "Decomposition pairwise mixer": 1,
-        "Discrete Event Simulation": 1,
-        "Operation time prediction": 1,
-        "Vessel arrival time prediction": 1,
-        "Port congestion": 1,
-        "Two-stage prediction": 1,
-        "Maritime logistics": 1,
-        "Satellite image": 1,
-        "Fine dust prediction": 1,
-        "High-resolution spatial analysis": 1,
-        "Environmental monitoring": 1,
-        "Container throughput prediction": 1,
-        "Random forest": 1,
-        "Port operations": 1,
-        "SCFI prediction": 1,
-        "Text data": 2,
-        "NF-LF methodology": 2,
-        "Maritime freight index": 1,
-        "Natural language processing": 2,
-        "Neural architecture search": 1,
-        "Maritime data": 1,
-        "Demand prediction": 1,
-        "Designated driver service": 1,
-        "Regional forecasting": 1,
-        "Weapon system": 1,
-        "Condition diagnosis": 1,
-        "Reliability engineering": 1,
-        "External shock": 1,
-        "health indicator": 1,
         "Remaining useful life prediction": 1,
-        "Predictive maintenance": 1,
-        "Training mechanism": 1
+        "Rolling bearings": 1,
+        "Factorized axis convolutional gated recurrent unit": 1,
+        "Dynamic adaptive pooling": 1,
+        "Machine learning": 1,
+        "Modeling": 1,
+        "Timing": 1,
+        "Frequency": 1,
+        "Spectrogram": 1,
+        "Degradation": 1,
+        "Construction": 1,
+        "Testing": 1,
+        "Image sensors": 1,
+        "Machinery": 1,
+        "Convolutional Neural Network": 1,
+        "health indicator": 2,
+        "multidomain supervised time-frequency feature fusion autoencoder": 1,
+        "rotating machinery": 1,
+        "Health indicator learning": 1,
+        "Domain adaptation": 2,
+        "Degradation stage synchronization": 1,
+        "Large-kernel autoencoder": 1,
+        "Cross-attention": 1,
+        "Industrial condition monitoring": 1,
+        "Automated Guided Vehicle": 1,
+        "Anomaly detection": 1,
+        "Time Series Forecasting": 3,
+        "Trajectory features": 1,
+        "Deep learning": 3,
+        "Transfer learning": 1,
+        "Ship fuel consumption": 2,
+        "Maritime sustainability": 2,
+        "Degradation function": 1,
+        "Change point detection": 1,
+        "Condition-based maintenance": 1,
+        "Weapon system": 1,
+        "Missing data imputation": 1,
+        "CII regulations": 1,
+        "Spatiotemporal data": 1,
+        "Ship fuel consumption prediction": 1,
+        "Maritime logistics": 1
       },
       "lead_topic_profile": {
-        "HS code prediction": 1,
-        "Small language model": 1,
-        "Trie-constrained token prediction": 1,
-        "Hierarchy-aware semantic alignment": 1,
-        "Port logistics": 2,
-        "Container dwell time prediction": 1,
-        "Generative artificial intelligence": 1,
-        "Machine learning": 2,
-        "Data standardization": 1,
-        "Container terminal operations": 2,
-        "Large Language Model": 3,
-        "Container Throughput": 1,
-        "Generative AI": 1,
-        "Smart Port": 1,
-        "Time Series Analysis": 1,
-        "Container throughput forecasting": 1,
-        "EDI data": 1,
-        "Decomposition pairwise mixer": 1,
+        "Health indicator learning": 1,
+        "Domain adaptation": 2,
+        "Degradation stage synchronization": 1,
+        "Large-kernel autoencoder": 1,
+        "Cross-attention": 1,
+        "Industrial condition monitoring": 1,
+        "Automated Guided Vehicle": 1,
+        "Anomaly detection": 1,
         "Time Series Forecasting": 2,
+        "Trajectory features": 1,
         "Deep learning": 2,
-        "Container throughput prediction": 1,
-        "SCFI prediction": 1,
-        "Text data": 1,
-        "NF-LF methodology": 1,
-        "Maritime freight index": 1,
-        "Natural language processing": 1,
-        "Demand prediction": 1,
-        "Designated driver service": 1,
-        "Regional forecasting": 1
+        "Transfer learning": 1,
+        "Ship fuel consumption": 1,
+        "Maritime sustainability": 1,
+        "health indicator": 1,
+        "Degradation function": 1,
+        "Change point detection": 1,
+        "Condition-based maintenance": 1,
+        "Weapon system": 1
       },
       "recent_topic_profile": {
-        "Container terminal": 0.890899,
-        "Vessel estimated time of arrival prediction": 0.890899,
-        "Maritime traffic network": 0.890899,
-        "Clustering": 0.890899,
-        "Machine learning": 4.706266,
-        "HS code prediction": 0.890899,
-        "Small language model": 0.890899,
-        "Trie-constrained token prediction": 0.890899,
-        "Hierarchy-aware semantic alignment": 0.890899,
-        "Port logistics": 1.781797,
-        "Condition-based maintenance": 1.629961,
-        "Health indicators": 1.0,
-        "Shape constraint function": 1.0,
-        "Autoencoder": 1.0,
-        "Health indicator learning": 1.0,
-        "Container dwell time prediction": 1.684599,
-        "Generative artificial intelligence": 0.890899,
-        "Data standardization": 0.890899,
-        "Container terminal operations": 3.185407,
-        "Large Language Model": 2.575498,
-        "Container Throughput": 0.890899,
-        "Generative AI": 0.890899,
-        "Smart Port": 0.890899,
-        "Time Series Analysis": 0.890899,
-        "Time Series Forecasting": 4.695661,
-        "Deep learning": 7.697276,
+        "Remaining useful life prediction": 0.890899,
+        "Rolling bearings": 0.890899,
+        "Factorized axis convolutional gated recurrent unit": 0.890899,
+        "Dynamic adaptive pooling": 0.890899,
+        "Machine learning": 0.890899,
+        "Modeling": 0.890899,
+        "Timing": 0.890899,
+        "Frequency": 0.890899,
+        "Spectrogram": 0.890899,
+        "Degradation": 0.890899,
+        "Construction": 0.890899,
+        "Testing": 0.890899,
+        "Image sensors": 0.890899,
+        "Machinery": 0.890899,
         "Convolutional Neural Network": 0.890899,
-        "Auto Convolution": 0.890899,
-        "Neural Network": 2.31456,
-        "Local variation modeling": 1.684599,
+        "health indicator": 1.684599,
+        "multidomain supervised time-frequency feature fusion autoencoder": 0.890899,
+        "rotating machinery": 0.890899,
+        "Health indicator learning": 0.890899,
+        "Domain adaptation": 1.684599,
+        "Degradation stage synchronization": 0.890899,
+        "Large-kernel autoencoder": 0.890899,
+        "Cross-attention": 0.890899,
+        "Industrial condition monitoring": 0.890899,
         "Automated Guided Vehicle": 0.793701,
-        "Anomaly detection": 1.587401,
+        "Anomaly detection": 0.793701,
+        "Time Series Forecasting": 2.381102,
         "Trajectory features": 0.793701,
-        "AIS data": 1.500807,
-        "Standard route extraction": 0.793701,
-        "Yard truck deployment": 0.793701,
-        "Genetic algorithm": 1.500807,
-        "Multi-objective optimization": 0.793701,
-        "Channel independent convolution": 0.793701,
-        "Multivariate forecasting": 0.793701,
-        "Container throughput forecasting": 0.793701,
-        "EDI data": 1.587401,
-        "Decomposition pairwise mixer": 0.793701,
-        "Discrete Event Simulation": 0.707107,
-        "Operation time prediction": 0.707107,
-        "Vessel arrival time prediction": 0.793701,
-        "Port congestion": 0.793701,
-        "Two-stage prediction": 0.793701,
-        "Maritime logistics": 0.793701,
-        "Satellite image": 0.793701,
-        "Fine dust prediction": 0.793701,
-        "High-resolution spatial analysis": 0.793701,
-        "Environmental monitoring": 0.793701,
-        "Container throughput prediction": 0.793701,
-        "Random forest": 0.793701,
-        "Port operations": 0.793701,
-        "SCFI prediction": 0.707107,
-        "Text data": 1.337067,
-        "NF-LF methodology": 1.337067,
-        "Maritime freight index": 0.707107,
-        "Natural language processing": 1.337067,
-        "Neural architecture search": 0.707107,
-        "Maritime data": 0.707107,
-        "Demand prediction": 0.629961,
-        "Designated driver service": 0.629961,
-        "Regional forecasting": 0.629961,
-        "Weapon system": 0.629961,
-        "Condition diagnosis": 0.629961,
-        "Reliability engineering": 0.629961,
-        "External shock": 0.629961,
-        "health indicator": 0.629961,
-        "Remaining useful life prediction": 0.629961,
-        "Predictive maintenance": 0.629961,
-        "Training mechanism": 0.629961
+        "Deep learning": 2.294508,
+        "Transfer learning": 0.793701,
+        "Ship fuel consumption": 1.587401,
+        "Maritime sustainability": 1.587401,
+        "Degradation function": 0.793701,
+        "Change point detection": 0.793701,
+        "Condition-based maintenance": 0.793701,
+        "Weapon system": 0.793701,
+        "Missing data imputation": 0.793701,
+        "CII regulations": 0.793701,
+        "Spatiotemporal data": 0.707107,
+        "Ship fuel consumption prediction": 0.707107,
+        "Maritime logistics": 0.707107
       },
       "top_keywords": [
         {
-          "name": "Deep learning",
-          "count": 10
+          "name": "Maritime sustainability",
+          "count": 2
         },
         {
-          "name": "Machine learning",
-          "count": 6
+          "name": "Ship fuel consumption",
+          "count": 2
+        },
+        {
+          "name": "Domain adaptation",
+          "count": 2
         },
         {
           "name": "Time Series Forecasting",
-          "count": 6
-        },
-        {
-          "name": "Container terminal operations",
-          "count": 4
-        },
-        {
-          "name": "Neural Network",
           "count": 3
+        },
+        {
+          "name": "health indicator",
+          "count": 2
         }
       ],
-      "active_from": 2023,
-      "active_to": 2027
-    },
-    {
-      "id": "Park,Hanbyeol",
-      "group": 1,
-      "value": 3,
-      "type": "author",
-      "paper_count": 1,
-      "first_author_count": 1,
-      "first_author_share": 1.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 2,
-      "topic_count": 5,
-      "topic_diversity": 1.0,
-      "topic_profile": {
-        "Remaining useful life prediction": 1,
-        "Rolling bearings": 1,
-        "Factorized axis convolutional gated recurrent unit": 1,
-        "Dynamic adaptive pooling": 1,
-        "Machine learning": 1
-      },
-      "lead_topic_profile": {
-        "Remaining useful life prediction": 1,
-        "Rolling bearings": 1,
-        "Factorized axis convolutional gated recurrent unit": 1,
-        "Dynamic adaptive pooling": 1,
-        "Machine learning": 1
-      },
-      "recent_topic_profile": {
-        "Remaining useful life prediction": 0.890899,
-        "Rolling bearings": 0.890899,
-        "Factorized axis convolutional gated recurrent unit": 0.890899,
-        "Dynamic adaptive pooling": 0.890899,
-        "Machine learning": 0.890899
-      },
-      "top_keywords": [
-        {
-          "name": "Dynamic adaptive pooling",
-          "count": 1
-        },
-        {
-          "name": "Factorized axis convolutional gated recurrent unit",
-          "count": 1
-        },
-        {
-          "name": "Rolling bearings",
-          "count": 1
-        },
-        {
-          "name": "Remaining useful life prediction",
-          "count": 1
-        },
-        {
-          "name": "Machine learning",
-          "count": 1
-        }
-      ],
-      "active_from": 2026,
-      "active_to": 2026
-    },
-    {
-      "id": "Choo,Jungho",
-      "group": 1,
-      "value": 1,
-      "type": "author",
-      "paper_count": 1,
-      "first_author_count": 0,
-      "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 2,
-      "topic_count": 5,
-      "topic_diversity": 1.0,
-      "topic_profile": {
-        "Remaining useful life prediction": 1,
-        "Rolling bearings": 1,
-        "Factorized axis convolutional gated recurrent unit": 1,
-        "Dynamic adaptive pooling": 1,
-        "Machine learning": 1
-      },
-      "lead_topic_profile": {},
-      "recent_topic_profile": {
-        "Remaining useful life prediction": 0.890899,
-        "Rolling bearings": 0.890899,
-        "Factorized axis convolutional gated recurrent unit": 0.890899,
-        "Dynamic adaptive pooling": 0.890899,
-        "Machine learning": 0.890899
-      },
-      "top_keywords": [
-        {
-          "name": "Dynamic adaptive pooling",
-          "count": 1
-        },
-        {
-          "name": "Factorized axis convolutional gated recurrent unit",
-          "count": 1
-        },
-        {
-          "name": "Rolling bearings",
-          "count": 1
-        },
-        {
-          "name": "Remaining useful life prediction",
-          "count": 1
-        },
-        {
-          "name": "Machine learning",
-          "count": 1
-        }
-      ],
-      "active_from": 2026,
-      "active_to": 2026
-    },
-    {
-      "id": "Bae,Hyerim",
-      "group": 1,
-      "value": 1,
-      "type": "author",
-      "paper_count": 1,
-      "first_author_count": 0,
-      "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 2,
-      "topic_count": 5,
-      "topic_diversity": 1.0,
-      "topic_profile": {
-        "Remaining useful life prediction": 1,
-        "Rolling bearings": 1,
-        "Factorized axis convolutional gated recurrent unit": 1,
-        "Dynamic adaptive pooling": 1,
-        "Machine learning": 1
-      },
-      "lead_topic_profile": {},
-      "recent_topic_profile": {
-        "Remaining useful life prediction": 0.890899,
-        "Rolling bearings": 0.890899,
-        "Factorized axis convolutional gated recurrent unit": 0.890899,
-        "Dynamic adaptive pooling": 0.890899,
-        "Machine learning": 0.890899
-      },
-      "top_keywords": [
-        {
-          "name": "Dynamic adaptive pooling",
-          "count": 1
-        },
-        {
-          "name": "Factorized axis convolutional gated recurrent unit",
-          "count": 1
-        },
-        {
-          "name": "Rolling bearings",
-          "count": 1
-        },
-        {
-          "name": "Remaining useful life prediction",
-          "count": 1
-        },
-        {
-          "name": "Machine learning",
-          "count": 1
-        }
-      ],
-      "active_from": 2026,
+      "active_from": 2024,
       "active_to": 2026
     },
     {
@@ -3554,287 +3877,6 @@
         }
       ],
       "active_from": 2026,
-      "active_to": 2026
-    },
-    {
-      "id": "Sim, Sunghyun",
-      "group": 1,
-      "value": 69,
-      "type": "author",
-      "paper_count": 39,
-      "first_author_count": 15,
-      "first_author_share": 0.385,
-      "collaborative_paper_count": 39,
-      "coauthor_count": 45,
-      "topic_count": 98,
-      "topic_diversity": 0.943,
-      "topic_profile": {
-        "Data-driven decision making": 1,
-        "individual-level long time series forecasting": 1,
-        "similarity matching": 1,
-        "unsupervised learning": 1,
-        "Arctic Ship Traffic Data": 1,
-        "Arctic Environment": 1,
-        "Ship Emissions": 2,
-        "Time Series Forecasting": 6,
-        "Transformer": 1,
-        "Trans-Arctic Shipping Route": 1,
-        "Regional maritime collision risk assessment": 1,
-        "Relative traffic representation": 1,
-        "Risk influence distribution map": 1,
-        "Centroid radial distribution": 1,
-        "Deep learning": 12,
-        "Explainable AI": 2,
-        "Reinforcement learning": 3,
-        "Process mining": 8,
-        "Large Language Model": 1,
-        "Reasoning": 1,
-        "GRPO": 1,
-        "health indicator": 2,
-        "Remaining useful life prediction": 2,
-        "Time series decomposition": 2,
-        "Predictive maintenance": 3,
-        "Temporal Dependencies": 1,
-        "Correlation recurrent unit": 1,
-        "Neural Network": 2,
-        "Autocorrelation": 1,
-        "Vessel ETA prediction": 1,
-        "AIS data": 3,
-        "Markov Chain": 1,
-        "Bayesian sampling": 1,
-        "Port operations": 1,
-        "Vessel trajectory prediction": 1,
-        "Bezier interpolation": 1,
-        "Manifold learning": 1,
-        "Maritime navigation": 1,
-        "Feature selection": 1,
-        "SHAP": 1,
-        "Order statistics": 1,
-        "Machine learning": 1,
-        "Port air pollution": 1,
-        "LSTM": 3,
-        "Environmental prediction": 1,
-        "Event log conversion": 1,
-        "CNN": 1,
-        "Event density embedding": 1,
-        "Image encoding": 1,
-        "Event log imputation": 2,
-        "Bagging": 1,
-        "RNN": 1,
-        "Missing data": 2,
-        "Baltic Dry Index": 4,
-        "Deep ensemble learning": 1,
-        "Maritime economics": 4,
-        "Multivariate regression": 1,
-        "Deep Neural Network": 1,
-        "Petri Nets": 1,
-        "Simulation": 1,
-        "Operational analytics": 1,
-        "Process data": 1,
-        "Business process modeling": 1,
-        "Process conformance": 3,
-        "Statistical verification": 3,
-        "Model abstraction": 1,
-        "Event log": 2,
-        "Density-based ship domain": 1,
-        "Safety performance indicator": 1,
-        "Maritime safety": 2,
-        "Freight rate prediction": 2,
-        "CoRepNet": 1,
-        "Variable correlation": 1,
-        "Feature interaction": 1,
-        "Representation learning": 1,
-        "Tribunal ruling analysis": 1,
-        "SentenceBERT": 1,
-        "Natural language processing": 1,
-        "Text analysis": 1,
-        "Likelihood-based imputation": 1,
-        "Event chain": 1,
-        "Induction furnace": 1,
-        "Manufacturing": 1,
-        "Training mechanism": 1,
-        "Time series classification": 1,
-        "CRU-LSTM": 1,
-        "Autoencoder": 1,
-        "Feature representation": 1,
-        "Multi-perspective process model": 1,
-        "Process discovery": 1,
-        "Smart Port": 1,
-        "Metaverse": 1,
-        "Artificial intelligence": 1,
-        "Port logistics": 1,
-        "Digital twin": 1,
-        "Log equality test": 1,
-        "Big data": 1,
-        "Model fitness": 1
-      },
-      "lead_topic_profile": {
-        "Time Series Forecasting": 1,
-        "Correlation recurrent unit": 1,
-        "Time series decomposition": 1,
-        "Neural Network": 2,
-        "Autocorrelation": 1,
-        "Deep learning": 5,
-        "Port air pollution": 1,
-        "AIS data": 1,
-        "LSTM": 1,
-        "Ship Emissions": 1,
-        "Environmental prediction": 1,
-        "Event log conversion": 1,
-        "CNN": 1,
-        "Event density embedding": 1,
-        "Process mining": 6,
-        "Image encoding": 1,
-        "Event log imputation": 2,
-        "Bagging": 1,
-        "RNN": 1,
-        "Missing data": 2,
-        "Process conformance": 2,
-        "Statistical verification": 2,
-        "Model abstraction": 1,
-        "Event log": 2,
-        "CoRepNet": 1,
-        "Variable correlation": 1,
-        "Feature interaction": 1,
-        "Representation learning": 1,
-        "Likelihood-based imputation": 1,
-        "Event chain": 1,
-        "Predictive maintenance": 1,
-        "Induction furnace": 1,
-        "Manufacturing": 1,
-        "Reinforcement learning": 1,
-        "Multi-perspective process model": 1,
-        "Process discovery": 1,
-        "Smart Port": 1,
-        "Metaverse": 1,
-        "Artificial intelligence": 1,
-        "Port logistics": 1,
-        "Digital twin": 1,
-        "Model fitness": 1
-      },
-      "recent_topic_profile": {
-        "Data-driven decision making": 0.890899,
-        "individual-level long time series forecasting": 0.890899,
-        "similarity matching": 0.890899,
-        "unsupervised learning": 0.890899,
-        "Arctic Ship Traffic Data": 0.890899,
-        "Arctic Environment": 0.890899,
-        "Ship Emissions": 1.45213,
-        "Time Series Forecasting": 3.113563,
-        "Transformer": 0.890899,
-        "Trans-Arctic Shipping Route": 0.890899,
-        "Regional maritime collision risk assessment": 0.890899,
-        "Relative traffic representation": 0.890899,
-        "Risk influence distribution map": 0.890899,
-        "Centroid radial distribution": 0.890899,
-        "Deep learning": 7.767209,
-        "Explainable AI": 1.598005,
-        "Reinforcement learning": 1.95213,
-        "Process mining": 3.824995,
-        "Large Language Model": 0.890899,
-        "Reasoning": 0.890899,
-        "GRPO": 0.890899,
-        "health indicator": 1.423661,
-        "Remaining useful life prediction": 1.423661,
-        "Time series decomposition": 1.423661,
-        "Predictive maintenance": 1.86911,
-        "Temporal Dependencies": 0.793701,
-        "Correlation recurrent unit": 0.629961,
-        "Neural Network": 1.07541,
-        "Autocorrelation": 0.629961,
-        "Vessel ETA prediction": 0.5,
-        "AIS data": 1.622462,
-        "Markov Chain": 0.5,
-        "Bayesian sampling": 0.5,
-        "Port operations": 0.5,
-        "Vessel trajectory prediction": 0.707107,
-        "Bezier interpolation": 0.707107,
-        "Manifold learning": 0.707107,
-        "Maritime navigation": 0.707107,
-        "Feature selection": 0.707107,
-        "SHAP": 0.707107,
-        "Order statistics": 0.707107,
-        "Machine learning": 0.707107,
-        "Port air pollution": 0.561231,
-        "LSTM": 1.360234,
-        "Environmental prediction": 0.561231,
-        "Event log conversion": 0.561231,
-        "CNN": 0.561231,
-        "Event density embedding": 0.561231,
-        "Image encoding": 0.561231,
-        "Event log imputation": 0.89685,
-        "Bagging": 0.5,
-        "RNN": 0.5,
-        "Missing data": 0.89685,
-        "Baltic Dry Index": 1.592703,
-        "Deep ensemble learning": 0.445449,
-        "Maritime economics": 1.592703,
-        "Multivariate regression": 0.39685,
-        "Deep Neural Network": 0.39685,
-        "Petri Nets": 0.353553,
-        "Simulation": 0.353553,
-        "Operational analytics": 0.353553,
-        "Process data": 0.353553,
-        "Business process modeling": 0.353553,
-        "Process conformance": 0.914784,
-        "Statistical verification": 0.914784,
-        "Model abstraction": 0.353553,
-        "Event log": 0.634169,
-        "Density-based ship domain": 0.561231,
-        "Safety performance indicator": 0.561231,
-        "Maritime safety": 1.191192,
-        "Freight rate prediction": 0.750404,
-        "CoRepNet": 0.629961,
-        "Variable correlation": 0.629961,
-        "Feature interaction": 0.629961,
-        "Representation learning": 0.629961,
-        "Tribunal ruling analysis": 0.629961,
-        "SentenceBERT": 0.629961,
-        "Natural language processing": 0.629961,
-        "Text analysis": 0.629961,
-        "Likelihood-based imputation": 0.39685,
-        "Event chain": 0.39685,
-        "Induction furnace": 0.445449,
-        "Manufacturing": 0.445449,
-        "Training mechanism": 0.629961,
-        "Time series classification": 0.629961,
-        "CRU-LSTM": 0.629961,
-        "Autoencoder": 0.629961,
-        "Feature representation": 0.629961,
-        "Multi-perspective process model": 0.561231,
-        "Process discovery": 0.561231,
-        "Smart Port": 0.707107,
-        "Metaverse": 0.707107,
-        "Artificial intelligence": 0.707107,
-        "Port logistics": 0.707107,
-        "Digital twin": 0.707107,
-        "Log equality test": 0.280616,
-        "Big data": 0.280616,
-        "Model fitness": 0.280616
-      },
-      "top_keywords": [
-        {
-          "name": "Deep learning",
-          "count": 12
-        },
-        {
-          "name": "Process mining",
-          "count": 8
-        },
-        {
-          "name": "Baltic Dry Index",
-          "count": 4
-        },
-        {
-          "name": "Maritime economics",
-          "count": 4
-        },
-        {
-          "name": "Time Series Forecasting",
-          "count": 6
-        }
-      ],
-      "active_from": 2015,
       "active_to": 2026
     },
     {
@@ -4426,140 +4468,6 @@
         }
       ],
       "active_from": 2026,
-      "active_to": 2026
-    },
-    {
-      "id": "Choo, Jungho",
-      "group": 1,
-      "value": 17,
-      "type": "author",
-      "paper_count": 9,
-      "first_author_count": 4,
-      "first_author_share": 0.444,
-      "collaborative_paper_count": 9,
-      "coauthor_count": 15,
-      "topic_count": 36,
-      "topic_diversity": 0.979,
-      "topic_profile": {
-        "Modeling": 1,
-        "Timing": 1,
-        "Frequency": 1,
-        "Spectrogram": 1,
-        "Degradation": 1,
-        "Construction": 1,
-        "Testing": 1,
-        "Image sensors": 1,
-        "Machinery": 1,
-        "Convolutional Neural Network": 1,
-        "health indicator": 2,
-        "multidomain supervised time-frequency feature fusion autoencoder": 1,
-        "rotating machinery": 1,
-        "Health indicator learning": 1,
-        "Domain adaptation": 2,
-        "Degradation stage synchronization": 1,
-        "Large-kernel autoencoder": 1,
-        "Cross-attention": 1,
-        "Industrial condition monitoring": 1,
-        "Automated Guided Vehicle": 1,
-        "Anomaly detection": 1,
-        "Time Series Forecasting": 3,
-        "Trajectory features": 1,
-        "Deep learning": 3,
-        "Transfer learning": 1,
-        "Ship fuel consumption": 2,
-        "Maritime sustainability": 2,
-        "Degradation function": 1,
-        "Change point detection": 1,
-        "Condition-based maintenance": 1,
-        "Weapon system": 1,
-        "Missing data imputation": 1,
-        "CII regulations": 1,
-        "Spatiotemporal data": 1,
-        "Ship fuel consumption prediction": 1,
-        "Maritime logistics": 1
-      },
-      "lead_topic_profile": {
-        "Health indicator learning": 1,
-        "Domain adaptation": 2,
-        "Degradation stage synchronization": 1,
-        "Large-kernel autoencoder": 1,
-        "Cross-attention": 1,
-        "Industrial condition monitoring": 1,
-        "Automated Guided Vehicle": 1,
-        "Anomaly detection": 1,
-        "Time Series Forecasting": 2,
-        "Trajectory features": 1,
-        "Deep learning": 2,
-        "Transfer learning": 1,
-        "Ship fuel consumption": 1,
-        "Maritime sustainability": 1,
-        "health indicator": 1,
-        "Degradation function": 1,
-        "Change point detection": 1,
-        "Condition-based maintenance": 1,
-        "Weapon system": 1
-      },
-      "recent_topic_profile": {
-        "Modeling": 0.890899,
-        "Timing": 0.890899,
-        "Frequency": 0.890899,
-        "Spectrogram": 0.890899,
-        "Degradation": 0.890899,
-        "Construction": 0.890899,
-        "Testing": 0.890899,
-        "Image sensors": 0.890899,
-        "Machinery": 0.890899,
-        "Convolutional Neural Network": 0.890899,
-        "health indicator": 1.684599,
-        "multidomain supervised time-frequency feature fusion autoencoder": 0.890899,
-        "rotating machinery": 0.890899,
-        "Health indicator learning": 0.890899,
-        "Domain adaptation": 1.684599,
-        "Degradation stage synchronization": 0.890899,
-        "Large-kernel autoencoder": 0.890899,
-        "Cross-attention": 0.890899,
-        "Industrial condition monitoring": 0.890899,
-        "Automated Guided Vehicle": 0.793701,
-        "Anomaly detection": 0.793701,
-        "Time Series Forecasting": 2.381102,
-        "Trajectory features": 0.793701,
-        "Deep learning": 2.294508,
-        "Transfer learning": 0.793701,
-        "Ship fuel consumption": 1.587401,
-        "Maritime sustainability": 1.587401,
-        "Degradation function": 0.793701,
-        "Change point detection": 0.793701,
-        "Condition-based maintenance": 0.793701,
-        "Weapon system": 0.793701,
-        "Missing data imputation": 0.793701,
-        "CII regulations": 0.793701,
-        "Spatiotemporal data": 0.707107,
-        "Ship fuel consumption prediction": 0.707107,
-        "Maritime logistics": 0.707107
-      },
-      "top_keywords": [
-        {
-          "name": "Maritime sustainability",
-          "count": 2
-        },
-        {
-          "name": "Ship fuel consumption",
-          "count": 2
-        },
-        {
-          "name": "Domain adaptation",
-          "count": 2
-        },
-        {
-          "name": "Time Series Forecasting",
-          "count": 3
-        },
-        {
-          "name": "health indicator",
-          "count": 2
-        }
-      ],
-      "active_from": 2024,
       "active_to": 2026
     },
     {
@@ -5940,12 +5848,12 @@
     {
       "id": "Kim, Kihun",
       "group": 1,
-      "value": 11,
+      "value": 12,
       "type": "author",
-      "paper_count": 11,
+      "paper_count": 12,
       "first_author_count": 0,
       "first_author_share": 0.0,
-      "collaborative_paper_count": 11,
+      "collaborative_paper_count": 12,
       "coauthor_count": 23,
       "topic_count": 30,
       "topic_diversity": 0.994,
@@ -7706,13 +7614,13 @@
     {
       "id": "Park, Jaehun",
       "group": 1,
-      "value": 31,
+      "value": 37,
       "type": "author",
-      "paper_count": 13,
-      "first_author_count": 9,
-      "first_author_share": 0.692,
-      "collaborative_paper_count": 13,
-      "coauthor_count": 12,
+      "paper_count": 17,
+      "first_author_count": 10,
+      "first_author_share": 0.588,
+      "collaborative_paper_count": 17,
+      "coauthor_count": 14,
       "topic_count": 40,
       "topic_diversity": 0.963,
       "topic_profile": {
@@ -8100,7 +8008,7 @@
       "first_author_count": 7,
       "first_author_share": 0.28,
       "collaborative_paper_count": 25,
-      "coauthor_count": 41,
+      "coauthor_count": 40,
       "topic_count": 53,
       "topic_diversity": 0.966,
       "topic_profile": {
@@ -9813,13 +9721,13 @@
     {
       "id": "Yahya, Bernardo Nugroho",
       "group": 1,
-      "value": 72,
+      "value": 73,
       "type": "author",
-      "paper_count": 30,
+      "paper_count": 31,
       "first_author_count": 21,
-      "first_author_share": 0.7,
-      "collaborative_paper_count": 30,
-      "coauthor_count": 32,
+      "first_author_share": 0.677,
+      "collaborative_paper_count": 31,
+      "coauthor_count": 31,
       "topic_count": 56,
       "topic_diversity": 0.967,
       "topic_profile": {
@@ -10104,12 +10012,12 @@
     {
       "id": "Wu, Jei-Zheng",
       "group": 1,
-      "value": 2,
+      "value": 3,
       "type": "author",
-      "paper_count": 2,
+      "paper_count": 3,
       "first_author_count": 0,
       "first_author_share": 0.0,
-      "collaborative_paper_count": 2,
+      "collaborative_paper_count": 3,
       "coauthor_count": 4,
       "topic_count": 4,
       "topic_diversity": 1.0,
@@ -12448,13 +12356,13 @@
     {
       "id": "Park, Yongtae",
       "group": 1,
-      "value": 3,
+      "value": 4,
       "type": "author",
-      "paper_count": 3,
+      "paper_count": 4,
       "first_author_count": 0,
       "first_author_share": 0.0,
-      "collaborative_paper_count": 3,
-      "coauthor_count": 8,
+      "collaborative_paper_count": 4,
+      "coauthor_count": 11,
       "topic_count": 5,
       "topic_diversity": 1.0,
       "topic_profile": {
@@ -14612,7 +14520,7 @@
       "first_author_count": 2,
       "first_author_share": 1.0,
       "collaborative_paper_count": 2,
-      "coauthor_count": 5,
+      "coauthor_count": 4,
       "topic_count": 0,
       "topic_diversity": 0.0,
       "topic_profile": {},
@@ -14642,15 +14550,15 @@
       "active_to": 2019
     },
     {
-      "id": "Lee, Seung-Min",
+      "id": "Lee, Seungmin",
       "group": 1,
-      "value": 1,
+      "value": 2,
       "type": "author",
-      "paper_count": 1,
+      "paper_count": 2,
       "first_author_count": 0,
       "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 3,
+      "collaborative_paper_count": 2,
+      "coauthor_count": 4,
       "topic_count": 0,
       "topic_diversity": 0.0,
       "topic_profile": {},
@@ -14700,25 +14608,6 @@
     },
     {
       "id": "Shon, Mi",
-      "group": 1,
-      "value": 1,
-      "type": "author",
-      "paper_count": 1,
-      "first_author_count": 0,
-      "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 3,
-      "topic_count": 0,
-      "topic_diversity": 0.0,
-      "topic_profile": {},
-      "lead_topic_profile": {},
-      "recent_topic_profile": {},
-      "top_keywords": [],
-      "active_from": 2019,
-      "active_to": 2019
-    },
-    {
-      "id": "Lee, Seungmin",
       "group": 1,
       "value": 1,
       "type": "author",
@@ -15060,33 +14949,14 @@
       "active_to": 2012
     },
     {
-      "id": "Park, Jae‐Hun",
-      "group": 1,
-      "value": 5,
-      "type": "author",
-      "paper_count": 3,
-      "first_author_count": 1,
-      "first_author_share": 0.333,
-      "collaborative_paper_count": 3,
-      "coauthor_count": 5,
-      "topic_count": 0,
-      "topic_diversity": 0.0,
-      "topic_profile": {},
-      "lead_topic_profile": {},
-      "recent_topic_profile": {},
-      "top_keywords": [],
-      "active_from": 2012,
-      "active_to": 2014
-    },
-    {
       "id": "Lee, Dongha",
       "group": 1,
-      "value": 11,
+      "value": 14,
       "type": "author",
-      "paper_count": 5,
-      "first_author_count": 3,
-      "first_author_share": 0.6,
-      "collaborative_paper_count": 5,
+      "paper_count": 6,
+      "first_author_count": 4,
+      "first_author_share": 0.667,
+      "collaborative_paper_count": 6,
       "coauthor_count": 5,
       "topic_count": 0,
       "topic_diversity": 0.0,
@@ -15155,64 +15025,7 @@
       "active_to": 2014
     },
     {
-      "id": "Dongha, Lee",
-      "group": 1,
-      "value": 3,
-      "type": "author",
-      "paper_count": 1,
-      "first_author_count": 1,
-      "first_author_share": 1.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 2,
-      "topic_count": 0,
-      "topic_diversity": 0.0,
-      "topic_profile": {},
-      "lead_topic_profile": {},
-      "recent_topic_profile": {},
-      "top_keywords": [],
-      "active_from": 2013,
-      "active_to": 2013
-    },
-    {
-      "id": "Park, Jae Hun",
-      "group": 1,
-      "value": 1,
-      "type": "author",
-      "paper_count": 1,
-      "first_author_count": 0,
-      "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 2,
-      "topic_count": 0,
-      "topic_diversity": 0.0,
-      "topic_profile": {},
-      "lead_topic_profile": {},
-      "recent_topic_profile": {},
-      "top_keywords": [],
-      "active_from": 2013,
-      "active_to": 2013
-    },
-    {
-      "id": "Rim, Bae Hye",
-      "group": 1,
-      "value": 1,
-      "type": "author",
-      "paper_count": 1,
-      "first_author_count": 0,
-      "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 2,
-      "topic_count": 0,
-      "topic_diversity": 0.0,
-      "topic_profile": {},
-      "lead_topic_profile": {},
-      "recent_topic_profile": {},
-      "top_keywords": [],
-      "active_from": 2013,
-      "active_to": 2013
-    },
-    {
-      "id": "Jeon, Dae‐Woo",
+      "id": "Jeon, Dae-Woo",
       "group": 1,
       "value": 3,
       "type": "author",
@@ -15258,26 +15071,7 @@
       "first_author_count": 2,
       "first_author_share": 1.0,
       "collaborative_paper_count": 2,
-      "coauthor_count": 2,
-      "topic_count": 0,
-      "topic_diversity": 0.0,
-      "topic_profile": {},
-      "lead_topic_profile": {},
-      "recent_topic_profile": {},
-      "top_keywords": [],
-      "active_from": 2012,
-      "active_to": 2012
-    },
-    {
-      "id": "Wu, Jei‐Zheng",
-      "group": 1,
-      "value": 1,
-      "type": "author",
-      "paper_count": 1,
-      "first_author_count": 0,
-      "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 2,
+      "coauthor_count": 1,
       "topic_count": 0,
       "topic_diversity": 0.0,
       "topic_profile": {},
@@ -15326,7 +15120,7 @@
       "active_to": 2012
     },
     {
-      "id": "Kang, Byoung‐Ho",
+      "id": "Kang, Byoung-Ho",
       "group": 1,
       "value": 1,
       "type": "author",
@@ -15383,25 +15177,6 @@
       "active_to": 2012
     },
     {
-      "id": "Bae, Hye-Rim",
-      "group": 1,
-      "value": 1,
-      "type": "author",
-      "paper_count": 1,
-      "first_author_count": 0,
-      "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 1,
-      "topic_count": 0,
-      "topic_diversity": 0.0,
-      "topic_profile": {},
-      "lead_topic_profile": {},
-      "recent_topic_profile": {},
-      "top_keywords": [],
-      "active_from": 2012,
-      "active_to": 2012
-    },
-    {
       "id": "Yu, Youngwoong",
       "group": 1,
       "value": 12,
@@ -15440,22 +15215,22 @@
       "active_to": 2011
     },
     {
-      "id": "Koo, Hoon-Young",
+      "id": "Koo, Hoonyoung",
       "group": 1,
-      "value": 1,
+      "value": 2,
       "type": "author",
-      "paper_count": 1,
+      "paper_count": 2,
       "first_author_count": 0,
       "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 2,
+      "collaborative_paper_count": 2,
+      "coauthor_count": 3,
       "topic_count": 0,
       "topic_diversity": 0.0,
       "topic_profile": {},
       "lead_topic_profile": {},
       "recent_topic_profile": {},
       "top_keywords": [],
-      "active_from": 2011,
+      "active_from": 2009,
       "active_to": 2011
     },
     {
@@ -15668,25 +15443,6 @@
       "active_to": 2011
     },
     {
-      "id": "BAE, H",
-      "group": 1,
-      "value": 2,
-      "type": "author",
-      "paper_count": 2,
-      "first_author_count": 0,
-      "first_author_share": 0.0,
-      "collaborative_paper_count": 2,
-      "coauthor_count": 5,
-      "topic_count": 0,
-      "topic_diversity": 0.0,
-      "topic_profile": {},
-      "lead_topic_profile": {},
-      "recent_topic_profile": {},
-      "top_keywords": [],
-      "active_from": 2010,
-      "active_to": 2011
-    },
-    {
       "id": "Ha, Jaekyung",
       "group": 1,
       "value": 1,
@@ -15744,25 +15500,6 @@
       "active_to": 2010
     },
     {
-      "id": "YAHYA, BN",
-      "group": 1,
-      "value": 1,
-      "type": "author",
-      "paper_count": 1,
-      "first_author_count": 0,
-      "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 2,
-      "topic_count": 0,
-      "topic_diversity": 0.0,
-      "topic_profile": {},
-      "lead_topic_profile": {},
-      "recent_topic_profile": {},
-      "top_keywords": [],
-      "active_from": 2010,
-      "active_to": 2010
-    },
-    {
       "id": "Lee, Taehan",
       "group": 1,
       "value": 1,
@@ -15799,25 +15536,6 @@
       "top_keywords": [],
       "active_from": 2010,
       "active_to": 2010
-    },
-    {
-      "id": "Koo, Hoonyoung",
-      "group": 1,
-      "value": 1,
-      "type": "author",
-      "paper_count": 1,
-      "first_author_count": 0,
-      "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 2,
-      "topic_count": 0,
-      "topic_diversity": 0.0,
-      "topic_profile": {},
-      "lead_topic_profile": {},
-      "recent_topic_profile": {},
-      "top_keywords": [],
-      "active_from": 2009,
-      "active_to": 2009
     },
     {
       "id": "Zhang, Shuo",
@@ -16181,45 +15899,26 @@
       "active_to": 2004
     },
     {
-      "id": "Yoo, Woo Sik",
+      "id": "Yoo, Woo-Sik",
       "group": 1,
-      "value": 1,
+      "value": 2,
       "type": "author",
-      "paper_count": 1,
+      "paper_count": 2,
       "first_author_count": 0,
       "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 5,
+      "collaborative_paper_count": 2,
+      "coauthor_count": 7,
       "topic_count": 0,
       "topic_diversity": 0.0,
       "topic_profile": {},
       "lead_topic_profile": {},
       "recent_topic_profile": {},
       "top_keywords": [],
-      "active_from": 2004,
+      "active_from": 2003,
       "active_to": 2004
     },
     {
       "id": "Kwak, Byeong Kwon",
-      "group": 1,
-      "value": 1,
-      "type": "author",
-      "paper_count": 1,
-      "first_author_count": 0,
-      "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 5,
-      "topic_count": 0,
-      "topic_diversity": 0.0,
-      "topic_profile": {},
-      "lead_topic_profile": {},
-      "recent_topic_profile": {},
-      "top_keywords": [],
-      "active_from": 2004,
-      "active_to": 2004
-    },
-    {
-      "id": "Park, Yong-Tae",
       "group": 1,
       "value": 1,
       "type": "author",
@@ -16323,25 +16022,6 @@
       "first_author_share": 0.0,
       "collaborative_paper_count": 1,
       "coauthor_count": 3,
-      "topic_count": 0,
-      "topic_diversity": 0.0,
-      "topic_profile": {},
-      "lead_topic_profile": {},
-      "recent_topic_profile": {},
-      "top_keywords": [],
-      "active_from": 2003,
-      "active_to": 2003
-    },
-    {
-      "id": "Yoo, Woo-Sik",
-      "group": 1,
-      "value": 1,
-      "type": "author",
-      "paper_count": 1,
-      "first_author_count": 0,
-      "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 4,
       "topic_count": 0,
       "topic_diversity": 0.0,
       "topic_profile": {},
@@ -16504,25 +16184,6 @@
       "active_to": 1997
     },
     {
-      "id": "Kim, Ki-Hun",
-      "group": 1,
-      "value": 1,
-      "type": "author",
-      "paper_count": 1,
-      "first_author_count": 0,
-      "first_author_share": 0.0,
-      "collaborative_paper_count": 1,
-      "coauthor_count": 5,
-      "topic_count": 0,
-      "topic_diversity": 0.0,
-      "topic_profile": {},
-      "lead_topic_profile": {},
-      "recent_topic_profile": {},
-      "top_keywords": [],
-      "active_from": 2025,
-      "active_to": 2025
-    },
-    {
       "id": "kw:Maritime safety",
       "name": "Maritime safety",
       "group": 2,
@@ -16609,7 +16270,7 @@
       "group": 2,
       "value": 19,
       "paper_count": 19,
-      "author_count": 35,
+      "author_count": 33,
       "type": "keyword"
     },
     {
@@ -16636,7 +16297,7 @@
       "group": 2,
       "value": 5,
       "paper_count": 5,
-      "author_count": 13,
+      "author_count": 11,
       "type": "keyword"
     },
     {
@@ -17734,6 +17395,28 @@
       "selected": true
     },
     {
+      "id": "paper:park2026sunyawmdissolvingplatonicforms:1",
+      "bib_key": "park2026sunyawmdissolvingplatonicforms",
+      "name": "SunyaWM: Dissolving Platonic Forms into Co-Arising State-Action Flow",
+      "type": "paper",
+      "value": 1,
+      "year": 2026,
+      "venue": "",
+      "authors": [
+        "Park, Taekhyun",
+        "Kim, Minseop",
+        "Sim, Sunghyun",
+        "Bae, Hyerim"
+      ],
+      "keywords": [
+        "World action model",
+        "Visual world model",
+        "Masked rectified flow",
+        "Mutual phase-coupled attention",
+        "Latent planning"
+      ]
+    },
+    {
       "id": "paper:11704279:1",
       "bib_key": "11704279",
       "name": "LLM-Based Maritime Risk Scenario Generation for Intelligent Vessel Traffic Services",
@@ -17821,9 +17504,9 @@
       "year": 2026,
       "venue": "",
       "authors": [
-        "Park,Hanbyeol",
-        "Choo,Jungho",
-        "Bae,Hyerim"
+        "Park, Hanbyeol",
+        "Choo, Jungho",
+        "Bae, Hyerim"
       ],
       "keywords": [
         "Remaining useful life prediction",
@@ -22599,7 +22282,7 @@
         "Kim, Younghwan",
         "Bae, Hyerim",
         "Kim, Sungkyum",
-        "Lee, Seung-Min"
+        "Lee, Seungmin"
       ],
       "keywords": []
     },
@@ -22959,7 +22642,7 @@
       "authors": [
         "Sutrisnowati, Riska Asriana",
         "Bae, Hyerim",
-        "Park, Jae‐Hun"
+        "Park, Jaehun"
       ],
       "keywords": []
     },
@@ -22987,7 +22670,7 @@
       "year": 2014,
       "venue": "ICIC Express Letters, Part B: Applications",
       "authors": [
-        "Park, Jae‐Hun",
+        "Park, Jaehun",
         "Lee, Dongha",
         "Bae, Hyerim"
       ],
@@ -23048,9 +22731,9 @@
       "year": 2013,
       "venue": "Korean Journal of Digital Industry",
       "authors": [
-        "Dongha, Lee",
-        "Park, Jae Hun",
-        "Rim, Bae Hye"
+        "Lee, Dongha",
+        "Park, Jaehun",
+        "Bae, Hyerim"
       ],
       "keywords": []
     },
@@ -23078,7 +22761,7 @@
       "year": 2013,
       "venue": "Scholarworks@UNIST (Ulsan National Institute of Science and Technology)",
       "authors": [
-        "Jeon, Dae‐Woo",
+        "Jeon, Dae-Woo",
         "Yahya, Bernardo Nugroho",
         "Bae, Hyerim",
         "Song, Minseok",
@@ -23154,7 +22837,7 @@
       "venue": "Industrial Engineering & Management Systems",
       "authors": [
         "Yahya, Bernardo Nugroho",
-        "Wu, Jei‐Zheng",
+        "Wu, Jei-Zheng",
         "Bae, Hyerim"
       ],
       "keywords": []
@@ -23174,7 +22857,7 @@
         "Kwon, Eui-Sik",
         "Lee, Hoon",
         "Sul, Sung-ook",
-        "Kang, Byoung‐Ho"
+        "Kang, Byoung-Ho"
       ],
       "keywords": []
     },
@@ -23216,7 +22899,7 @@
       "venue": "The Journal of Information Technology and Architecture",
       "authors": [
         "Nisafani, Amna Shifia",
-        "Park, Jae‐Hun",
+        "Park, Jaehun",
         "Bae, Hyerim",
         "Yahya, Bernardo Nugroho"
       ],
@@ -23247,7 +22930,7 @@
       "venue": "산업공학 (IE interfaces)",
       "authors": [
         "Lee, Yoo-Chul",
-        "Bae, Hye-Rim"
+        "Bae, Hyerim"
       ],
       "keywords": []
     },
@@ -23277,7 +22960,7 @@
       "authors": [
         "Zhang, Shuzhu",
         "Bae, Hyerim",
-        "Koo, Hoon-Young"
+        "Koo, Hoonyoung"
       ],
       "keywords": []
     },
@@ -23416,7 +23099,7 @@
         "NISAFANI, AS",
         "HA, B",
         "HA, J",
-        "BAE, H"
+        "Bae, Hyerim"
       ],
       "keywords": []
     },
@@ -23508,8 +23191,8 @@
       "venue": "대한산업공학회 추계학술대회 논문집",
       "authors": [
         "WIBISONO, A",
-        "YAHYA, BN",
-        "BAE, H"
+        "Yahya, Bernardo Nugroho",
+        "Bae, Hyerim"
       ],
       "keywords": []
     },
@@ -24000,10 +23683,10 @@
       "authors": [
         "Bae, Hyerim",
         "Hu, Wonchang",
-        "Yoo, Woo Sik",
+        "Yoo, Woo-Sik",
         "Kwak, Byeong Kwon",
         "Kim, Yeongho",
-        "Park, Yong-Tae"
+        "Park, Yongtae"
       ],
       "keywords": []
     },
@@ -24397,7 +24080,7 @@
         "Kim, Dohee",
         "Park, Hanbyeol",
         "Kim, Minseop",
-        "Kim, Ki-Hun",
+        "Kim, Kihun",
         "Bae, Hyerim"
       ],
       "keywords": []
@@ -24439,14 +24122,44 @@
     },
     {
       "source": "Bae, Hyerim",
-      "target": "Hong, Seongmoon",
-      "value": 4,
+      "target": "Kim, Minseop",
+      "value": 32,
       "type": "coauthor"
     },
     {
       "source": "Bae, Hyerim",
       "target": "Park, Taekhyun",
-      "value": 12,
+      "value": 13,
+      "type": "coauthor"
+    },
+    {
+      "source": "Bae, Hyerim",
+      "target": "Sim, Sunghyun",
+      "value": 40,
+      "type": "coauthor"
+    },
+    {
+      "source": "Kim, Minseop",
+      "target": "Park, Taekhyun",
+      "value": 5,
+      "type": "coauthor"
+    },
+    {
+      "source": "Kim, Minseop",
+      "target": "Sim, Sunghyun",
+      "value": 2,
+      "type": "coauthor"
+    },
+    {
+      "source": "Park, Taekhyun",
+      "target": "Sim, Sunghyun",
+      "value": 2,
+      "type": "coauthor"
+    },
+    {
+      "source": "Bae, Hyerim",
+      "target": "Hong, Seongmoon",
+      "value": 4,
       "type": "coauthor"
     },
     {
@@ -24499,12 +24212,6 @@
     },
     {
       "source": "Bae, Hyerim",
-      "target": "Kim, Minseop",
-      "value": 31,
-      "type": "coauthor"
-    },
-    {
-      "source": "Bae, Hyerim",
       "target": "Lee, Hyunha",
       "value": 6,
       "type": "coauthor"
@@ -24512,7 +24219,7 @@
     {
       "source": "Bae, Hyerim",
       "target": "Park, Hanbyeol",
-      "value": 39,
+      "value": 40,
       "type": "coauthor"
     },
     {
@@ -24582,21 +24289,15 @@
       "type": "coauthor"
     },
     {
-      "source": "Bae,Hyerim",
-      "target": "Choo,Jungho",
-      "value": 1,
+      "source": "Bae, Hyerim",
+      "target": "Choo, Jungho",
+      "value": 10,
       "type": "coauthor"
     },
     {
-      "source": "Bae,Hyerim",
-      "target": "Park,Hanbyeol",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
-      "source": "Choo,Jungho",
-      "target": "Park,Hanbyeol",
-      "value": 1,
+      "source": "Choo, Jungho",
+      "target": "Park, Hanbyeol",
+      "value": 7,
       "type": "coauthor"
     },
     {
@@ -24696,12 +24397,6 @@
       "type": "coauthor"
     },
     {
-      "source": "Bae, Hyerim",
-      "target": "Sim, Sunghyun",
-      "value": 39,
-      "type": "coauthor"
-    },
-    {
       "source": "Lee, Yongjae",
       "target": "Park, Eunhee",
       "value": 2,
@@ -24792,12 +24487,6 @@
       "type": "coauthor"
     },
     {
-      "source": "Kim, Minseop",
-      "target": "Park, Taekhyun",
-      "value": 4,
-      "type": "coauthor"
-    },
-    {
       "source": "Park, Kikun",
       "target": "Park, Taekhyun",
       "value": 2,
@@ -24823,12 +24512,6 @@
     },
     {
       "source": "Bae, Hyerim",
-      "target": "Choo, Jungho",
-      "value": 9,
-      "type": "coauthor"
-    },
-    {
-      "source": "Bae, Hyerim",
       "target": "Lee, Gawon",
       "value": 12,
       "type": "coauthor"
@@ -24837,12 +24520,6 @@
       "source": "Choo, Jungho",
       "target": "Lee, Gawon",
       "value": 2,
-      "type": "coauthor"
-    },
-    {
-      "source": "Choo, Jungho",
-      "target": "Park, Hanbyeol",
-      "value": 6,
       "type": "coauthor"
     },
     {
@@ -25350,27 +25027,21 @@
       "type": "coauthor"
     },
     {
-      "source": "Park, Taekhyun",
-      "target": "Sim, Sunghyun",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
       "source": "Bae, Hyerim",
       "target": "Kim, Kihun",
-      "value": 11,
+      "value": 12,
       "type": "coauthor"
     },
     {
       "source": "Kim, Kihun",
       "target": "Kim, Minseop",
-      "value": 5,
+      "value": 6,
       "type": "coauthor"
     },
     {
       "source": "Kim, Kihun",
       "target": "Park, Kikun",
-      "value": 7,
+      "value": 8,
       "type": "coauthor"
     },
     {
@@ -25466,7 +25137,7 @@
     {
       "source": "Kim, Kihun",
       "target": "Park, Hanbyeol",
-      "value": 5,
+      "value": 6,
       "type": "coauthor"
     },
     {
@@ -26072,7 +25743,7 @@
     {
       "source": "Bae, Hyerim",
       "target": "Park, Jaehun",
-      "value": 13,
+      "value": 17,
       "type": "coauthor"
     },
     {
@@ -26846,13 +26517,13 @@
     {
       "source": "Bae, Hyerim",
       "target": "Wu, Jei-Zheng",
-      "value": 2,
+      "value": 3,
       "type": "coauthor"
     },
     {
       "source": "Bae, Hyerim",
       "target": "Yahya, Bernardo Nugroho",
-      "value": 30,
+      "value": 31,
       "type": "coauthor"
     },
     {
@@ -26888,7 +26559,7 @@
     {
       "source": "Wu, Jei-Zheng",
       "target": "Yahya, Bernardo Nugroho",
-      "value": 2,
+      "value": 3,
       "type": "coauthor"
     },
     {
@@ -27506,7 +27177,7 @@
     {
       "source": "Kim, Dohee",
       "target": "Kim, Kihun",
-      "value": 1,
+      "value": 2,
       "type": "coauthor"
     },
     {
@@ -27870,12 +27541,6 @@
       "type": "coauthor"
     },
     {
-      "source": "Kim, Minseop",
-      "target": "Sim, Sunghyun",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
       "source": "Park, Hanbyeol",
       "target": "Park, Myunggwan",
       "value": 1,
@@ -27932,13 +27597,13 @@
     {
       "source": "Park, Jaehun",
       "target": "Sutrisnowati, Riska Asriana",
-      "value": 1,
+      "value": 2,
       "type": "coauthor"
     },
     {
       "source": "Park, Jaehun",
       "target": "Yahya, Bernardo Nugroho",
-      "value": 1,
+      "value": 2,
       "type": "coauthor"
     },
     {
@@ -27962,7 +27627,7 @@
     {
       "source": "Bae, Hyerim",
       "target": "Park, Yongtae",
-      "value": 3,
+      "value": 4,
       "type": "coauthor"
     },
     {
@@ -29071,8 +28736,8 @@
     },
     {
       "source": "Bae, Hyerim",
-      "target": "Lee, Seung-Min",
-      "value": 1,
+      "target": "Lee, Seungmin",
+      "value": 2,
       "type": "coauthor"
     },
     {
@@ -29083,14 +28748,14 @@
     },
     {
       "source": "Kim, Sungkyum",
-      "target": "Lee, Seung-Min",
+      "target": "Lee, Seungmin",
       "value": 1,
       "type": "coauthor"
     },
     {
       "source": "Kim, Younghwan",
-      "target": "Lee, Seung-Min",
-      "value": 1,
+      "target": "Lee, Seungmin",
+      "value": 2,
       "type": "coauthor"
     },
     {
@@ -29137,19 +28802,7 @@
     },
     {
       "source": "Bae, Hyerim",
-      "target": "Lee, Seungmin",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
-      "source": "Bae, Hyerim",
       "target": "Shon, Mi",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
-      "source": "Kim, Younghwan",
-      "target": "Lee, Seungmin",
       "value": 1,
       "type": "coauthor"
     },
@@ -29700,18 +29353,6 @@
       "type": "coauthor"
     },
     {
-      "source": "Bae, Hyerim",
-      "target": "Park, Jae‐Hun",
-      "value": 3,
-      "type": "coauthor"
-    },
-    {
-      "source": "Park, Jae‐Hun",
-      "target": "Sutrisnowati, Riska Asriana",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
       "source": "Lim, Sungmook",
       "target": "Park, Jaehoon",
       "value": 3,
@@ -29720,13 +29361,13 @@
     {
       "source": "Bae, Hyerim",
       "target": "Lee, Dongha",
-      "value": 5,
+      "value": 6,
       "type": "coauthor"
     },
     {
       "source": "Lee, Dongha",
-      "target": "Park, Jae‐Hun",
-      "value": 1,
+      "target": "Park, Jaehun",
+      "value": 2,
       "type": "coauthor"
     },
     {
@@ -29784,24 +29425,6 @@
       "type": "coauthor"
     },
     {
-      "source": "Dongha, Lee",
-      "target": "Park, Jae Hun",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
-      "source": "Dongha, Lee",
-      "target": "Rim, Bae Hye",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
-      "source": "Park, Jae Hun",
-      "target": "Rim, Bae Hye",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
       "source": "Lee, Dongha",
       "target": "Park, Jaehoon",
       "value": 2,
@@ -29809,7 +29432,7 @@
     },
     {
       "source": "Bae, Hyerim",
-      "target": "Jeon, Dae‐Woo",
+      "target": "Jeon, Dae-Woo",
       "value": 1,
       "type": "coauthor"
     },
@@ -29820,25 +29443,25 @@
       "type": "coauthor"
     },
     {
-      "source": "Jeon, Dae‐Woo",
+      "source": "Jeon, Dae-Woo",
       "target": "Song, Minseok",
       "value": 1,
       "type": "coauthor"
     },
     {
-      "source": "Jeon, Dae‐Woo",
+      "source": "Jeon, Dae-Woo",
       "target": "Sul, Sanghun",
       "value": 1,
       "type": "coauthor"
     },
     {
-      "source": "Jeon, Dae‐Woo",
+      "source": "Jeon, Dae-Woo",
       "target": "Sutrisnowati, Riska Asriana",
       "value": 1,
       "type": "coauthor"
     },
     {
-      "source": "Jeon, Dae‐Woo",
+      "source": "Jeon, Dae-Woo",
       "target": "Yahya, Bernardo Nugroho",
       "value": 1,
       "type": "coauthor"
@@ -29864,24 +29487,12 @@
     {
       "source": "Bae, Hyerim",
       "target": "Lee, Yoo-Chul",
-      "value": 1,
+      "value": 2,
       "type": "coauthor"
     },
     {
       "source": "Bae, Hyerim",
-      "target": "Wu, Jei‐Zheng",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
-      "source": "Wu, Jei‐Zheng",
-      "target": "Yahya, Bernardo Nugroho",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
-      "source": "Bae, Hyerim",
-      "target": "Kang, Byoung‐Ho",
+      "target": "Kang, Byoung-Ho",
       "value": 1,
       "type": "coauthor"
     },
@@ -29899,7 +29510,7 @@
     },
     {
       "source": "Jeon, Daeuk",
-      "target": "Kang, Byoung‐Ho",
+      "target": "Kang, Byoung-Ho",
       "value": 1,
       "type": "coauthor"
     },
@@ -29928,25 +29539,25 @@
       "type": "coauthor"
     },
     {
-      "source": "Kang, Byoung‐Ho",
+      "source": "Kang, Byoung-Ho",
       "target": "Kwon, Eui-Sik",
       "value": 1,
       "type": "coauthor"
     },
     {
-      "source": "Kang, Byoung‐Ho",
+      "source": "Kang, Byoung-Ho",
       "target": "Lee, Hoon",
       "value": 1,
       "type": "coauthor"
     },
     {
-      "source": "Kang, Byoung‐Ho",
+      "source": "Kang, Byoung-Ho",
       "target": "Song, Minseok",
       "value": 1,
       "type": "coauthor"
     },
     {
-      "source": "Kang, Byoung‐Ho",
+      "source": "Kang, Byoung-Ho",
       "target": "Sul, Sung-ook",
       "value": 1,
       "type": "coauthor"
@@ -29983,7 +29594,7 @@
     },
     {
       "source": "Nisafani, Amna Shifia",
-      "target": "Park, Jae‐Hun",
+      "target": "Park, Jaehun",
       "value": 1,
       "type": "coauthor"
     },
@@ -29991,12 +29602,6 @@
       "source": "Nisafani, Amna Shifia",
       "target": "Yahya, Bernardo Nugroho",
       "value": 2,
-      "type": "coauthor"
-    },
-    {
-      "source": "Park, Jae‐Hun",
-      "target": "Yahya, Bernardo Nugroho",
-      "value": 1,
       "type": "coauthor"
     },
     {
@@ -30018,12 +29623,6 @@
       "type": "coauthor"
     },
     {
-      "source": "Bae, Hye-Rim",
-      "target": "Lee, Yoo-Chul",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
       "source": "Bae, Hyerim",
       "target": "Yu, Youngwoong",
       "value": 4,
@@ -30037,8 +29636,8 @@
     },
     {
       "source": "Bae, Hyerim",
-      "target": "Koo, Hoon-Young",
-      "value": 1,
+      "target": "Koo, Hoonyoung",
+      "value": 2,
       "type": "coauthor"
     },
     {
@@ -30048,7 +29647,7 @@
       "type": "coauthor"
     },
     {
-      "source": "Koo, Hoon-Young",
+      "source": "Koo, Hoonyoung",
       "target": "Zhang, Shuzhu",
       "value": 1,
       "type": "coauthor"
@@ -30240,19 +29839,19 @@
       "type": "coauthor"
     },
     {
-      "source": "BAE, H",
+      "source": "Bae, Hyerim",
       "target": "HA, B",
       "value": 1,
       "type": "coauthor"
     },
     {
-      "source": "BAE, H",
+      "source": "Bae, Hyerim",
       "target": "HA, J",
       "value": 1,
       "type": "coauthor"
     },
     {
-      "source": "BAE, H",
+      "source": "Bae, Hyerim",
       "target": "NISAFANI, AS",
       "value": 1,
       "type": "coauthor"
@@ -30330,20 +29929,14 @@
       "type": "coauthor"
     },
     {
-      "source": "BAE, H",
+      "source": "Bae, Hyerim",
       "target": "WIBISONO, A",
       "value": 1,
       "type": "coauthor"
     },
     {
-      "source": "BAE, H",
-      "target": "YAHYA, BN",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
       "source": "WIBISONO, A",
-      "target": "YAHYA, BN",
+      "target": "Yahya, Bernardo Nugroho",
       "value": 1,
       "type": "coauthor"
     },
@@ -30386,12 +29979,6 @@
     {
       "source": "Mo, Jeongkwan",
       "target": "Seo, Changseok",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
-      "source": "Bae, Hyerim",
-      "target": "Koo, Hoonyoung",
       "value": 1,
       "type": "coauthor"
     },
@@ -30667,14 +30254,8 @@
     },
     {
       "source": "Bae, Hyerim",
-      "target": "Park, Yong-Tae",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
-      "source": "Bae, Hyerim",
-      "target": "Yoo, Woo Sik",
-      "value": 1,
+      "target": "Yoo, Woo-Sik",
+      "value": 2,
       "type": "coauthor"
     },
     {
@@ -30691,13 +30272,13 @@
     },
     {
       "source": "Hu, Wonchang",
-      "target": "Park, Yong-Tae",
+      "target": "Park, Yongtae",
       "value": 1,
       "type": "coauthor"
     },
     {
       "source": "Hu, Wonchang",
-      "target": "Yoo, Woo Sik",
+      "target": "Yoo, Woo-Sik",
       "value": 1,
       "type": "coauthor"
     },
@@ -30709,32 +30290,32 @@
     },
     {
       "source": "Kim, Yeongho",
-      "target": "Park, Yong-Tae",
+      "target": "Park, Yongtae",
       "value": 1,
       "type": "coauthor"
     },
     {
       "source": "Kim, Yeongho",
-      "target": "Yoo, Woo Sik",
+      "target": "Yoo, Woo-Sik",
       "value": 1,
       "type": "coauthor"
     },
     {
       "source": "Kwak, Byeong Kwon",
-      "target": "Park, Yong-Tae",
+      "target": "Park, Yongtae",
       "value": 1,
       "type": "coauthor"
     },
     {
       "source": "Kwak, Byeong Kwon",
-      "target": "Yoo, Woo Sik",
+      "target": "Yoo, Woo-Sik",
       "value": 1,
       "type": "coauthor"
     },
     {
-      "source": "Park, Yong-Tae",
-      "target": "Yoo, Woo Sik",
-      "value": 1,
+      "source": "Park, Yongtae",
+      "target": "Yoo, Woo-Sik",
+      "value": 2,
       "type": "coauthor"
     },
     {
@@ -30828,12 +30409,6 @@
       "type": "coauthor"
     },
     {
-      "source": "Bae, Hyerim",
-      "target": "Yoo, Woo-Sik",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
       "source": "Kim, Youngho",
       "target": "Lee, Seunghyun",
       "value": 1,
@@ -30859,12 +30434,6 @@
     },
     {
       "source": "Lee, Seunghyun",
-      "target": "Yoo, Woo-Sik",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
-      "source": "Park, Yongtae",
       "target": "Yoo, Woo-Sik",
       "value": 1,
       "type": "coauthor"
@@ -31194,36 +30763,6 @@
       "type": "coauthor"
     },
     {
-      "source": "Bae, Hyerim",
-      "target": "Kim, Ki-Hun",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
-      "source": "Kim, Dohee",
-      "target": "Kim, Ki-Hun",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
-      "source": "Kim, Ki-Hun",
-      "target": "Kim, Minseop",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
-      "source": "Kim, Ki-Hun",
-      "target": "Park, Hanbyeol",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
-      "source": "Kim, Ki-Hun",
-      "target": "Park, Kikun",
-      "value": 1,
-      "type": "coauthor"
-    },
-    {
       "source": "Kim, Dohee",
       "target": "kw:Maritime safety",
       "value": 6,
@@ -31548,8 +31087,8 @@
     {
       "source": "Bae, Hyerim",
       "target": "kw:Machine learning",
-      "value": 18,
-      "paper_count": 18,
+      "value": 19,
+      "paper_count": 19,
       "type": "author_keyword"
     },
     {
@@ -31660,8 +31199,8 @@
     {
       "source": "Park, Hanbyeol",
       "target": "kw:Machine learning",
-      "value": 7,
-      "paper_count": 5,
+      "value": 10,
+      "paper_count": 6,
       "type": "author_keyword"
     },
     {
@@ -31672,42 +31211,28 @@
       "type": "author_keyword"
     },
     {
-      "source": "Park,Hanbyeol",
+      "source": "Park, Hanbyeol",
       "target": "kw:Remaining useful life prediction",
-      "value": 3,
-      "paper_count": 1,
+      "value": 12,
+      "paper_count": 4,
       "type": "author_keyword"
     },
     {
-      "source": "Choo,Jungho",
-      "target": "kw:Remaining useful life prediction",
-      "value": 1,
-      "paper_count": 1,
-      "type": "author_keyword"
-    },
-    {
-      "source": "Bae,Hyerim",
+      "source": "Choo, Jungho",
       "target": "kw:Remaining useful life prediction",
       "value": 1,
       "paper_count": 1,
       "type": "author_keyword"
     },
     {
-      "source": "Park,Hanbyeol",
-      "target": "kw:Machine learning",
-      "value": 3,
-      "paper_count": 1,
+      "source": "Bae, Hyerim",
+      "target": "kw:Remaining useful life prediction",
+      "value": 5,
+      "paper_count": 5,
       "type": "author_keyword"
     },
     {
-      "source": "Choo,Jungho",
-      "target": "kw:Machine learning",
-      "value": 1,
-      "paper_count": 1,
-      "type": "author_keyword"
-    },
-    {
-      "source": "Bae,Hyerim",
+      "source": "Choo, Jungho",
       "target": "kw:Machine learning",
       "value": 1,
       "paper_count": 1,
@@ -31809,20 +31334,6 @@
       "target": "kw:Port logistics",
       "value": 5,
       "paper_count": 5,
-      "type": "author_keyword"
-    },
-    {
-      "source": "Park, Hanbyeol",
-      "target": "kw:Remaining useful life prediction",
-      "value": 9,
-      "paper_count": 3,
-      "type": "author_keyword"
-    },
-    {
-      "source": "Bae, Hyerim",
-      "target": "kw:Remaining useful life prediction",
-      "value": 4,
-      "paper_count": 4,
       "type": "author_keyword"
     },
     {
@@ -40017,6 +39528,30 @@
       "type": "paper_keyword"
     },
     {
+      "source": "paper:park2026sunyawmdissolvingplatonicforms:1",
+      "target": "Park, Taekhyun",
+      "value": 1,
+      "type": "paper_author"
+    },
+    {
+      "source": "paper:park2026sunyawmdissolvingplatonicforms:1",
+      "target": "Kim, Minseop",
+      "value": 1,
+      "type": "paper_author"
+    },
+    {
+      "source": "paper:park2026sunyawmdissolvingplatonicforms:1",
+      "target": "Sim, Sunghyun",
+      "value": 1,
+      "type": "paper_author"
+    },
+    {
+      "source": "paper:park2026sunyawmdissolvingplatonicforms:1",
+      "target": "Bae, Hyerim",
+      "value": 1,
+      "type": "paper_author"
+    },
+    {
       "source": "paper:11704279:1",
       "target": "Park, Taekhyun",
       "value": 1,
@@ -40192,19 +39727,19 @@
     },
     {
       "source": "paper:park2026factorizedaxisconvolutionalgated:1",
-      "target": "Park,Hanbyeol",
+      "target": "Park, Hanbyeol",
       "value": 1,
       "type": "paper_author"
     },
     {
       "source": "paper:park2026factorizedaxisconvolutionalgated:1",
-      "target": "Choo,Jungho",
+      "target": "Choo, Jungho",
       "value": 1,
       "type": "paper_author"
     },
     {
       "source": "paper:park2026factorizedaxisconvolutionalgated:1",
-      "target": "Bae,Hyerim",
+      "target": "Bae, Hyerim",
       "value": 1,
       "type": "paper_author"
     },
@@ -48976,7 +48511,7 @@
     },
     {
       "source": "paper:kim2019network:1",
-      "target": "Lee, Seung-Min",
+      "target": "Lee, Seungmin",
       "value": 1,
       "type": "paper_author"
     },
@@ -49480,7 +49015,7 @@
     },
     {
       "source": "paper:sutrisnowati2014bayesian_2:1",
-      "target": "Park, Jae‐Hun",
+      "target": "Park, Jaehun",
       "value": 1,
       "type": "paper_author"
     },
@@ -49504,7 +49039,7 @@
     },
     {
       "source": "paper:park2014event:1",
-      "target": "Park, Jae‐Hun",
+      "target": "Park, Jaehun",
       "value": 1,
       "type": "paper_author"
     },
@@ -49582,19 +49117,19 @@
     },
     {
       "source": "paper:dongha2013paper:1",
-      "target": "Dongha, Lee",
+      "target": "Lee, Dongha",
       "value": 1,
       "type": "paper_author"
     },
     {
       "source": "paper:dongha2013paper:1",
-      "target": "Park, Jae Hun",
+      "target": "Park, Jaehun",
       "value": 1,
       "type": "paper_author"
     },
     {
       "source": "paper:dongha2013paper:1",
-      "target": "Rim, Bae Hye",
+      "target": "Bae, Hyerim",
       "value": 1,
       "type": "paper_author"
     },
@@ -49618,7 +49153,7 @@
     },
     {
       "source": "paper:jeon2013conceptual:1",
-      "target": "Jeon, Dae‐Woo",
+      "target": "Jeon, Dae-Woo",
       "value": 1,
       "type": "paper_author"
     },
@@ -49714,7 +49249,7 @@
     },
     {
       "source": "paper:yahya2012generation:1",
-      "target": "Wu, Jei‐Zheng",
+      "target": "Wu, Jei-Zheng",
       "value": 1,
       "type": "paper_author"
     },
@@ -49762,7 +49297,7 @@
     },
     {
       "source": "paper:jeon2012application:1",
-      "target": "Kang, Byoung‐Ho",
+      "target": "Kang, Byoung-Ho",
       "value": 1,
       "type": "paper_author"
     },
@@ -49798,7 +49333,7 @@
     },
     {
       "source": "paper:nisafani2012container:1",
-      "target": "Park, Jae‐Hun",
+      "target": "Park, Jaehun",
       "value": 1,
       "type": "paper_author"
     },
@@ -49840,7 +49375,7 @@
     },
     {
       "source": "paper:lee2012methodologies:1",
-      "target": "Bae, Hye-Rim",
+      "target": "Bae, Hyerim",
       "value": 1,
       "type": "paper_author"
     },
@@ -49876,7 +49411,7 @@
     },
     {
       "source": "paper:zhang2011efficient:1",
-      "target": "Koo, Hoon-Young",
+      "target": "Koo, Hoonyoung",
       "value": 1,
       "type": "paper_author"
     },
@@ -50062,7 +49597,7 @@
     },
     {
       "source": "paper:nisafani2011modeling:1",
-      "target": "BAE, H",
+      "target": "Bae, Hyerim",
       "value": 1,
       "type": "paper_author"
     },
@@ -50182,13 +49717,13 @@
     },
     {
       "source": "paper:wibisono2010performers:1",
-      "target": "YAHYA, BN",
+      "target": "Yahya, Bernardo Nugroho",
       "value": 1,
       "type": "paper_author"
     },
     {
       "source": "paper:wibisono2010performers:1",
-      "target": "BAE, H",
+      "target": "Bae, Hyerim",
       "value": 1,
       "type": "paper_author"
     },
@@ -50758,7 +50293,7 @@
     },
     {
       "source": "paper:bae2004document:1",
-      "target": "Yoo, Woo Sik",
+      "target": "Yoo, Woo-Sik",
       "value": 1,
       "type": "paper_author"
     },
@@ -50776,7 +50311,7 @@
     },
     {
       "source": "paper:bae2004document:1",
-      "target": "Park, Yong-Tae",
+      "target": "Park, Yongtae",
       "value": 1,
       "type": "paper_author"
     },
@@ -51340,7 +50875,7 @@
     },
     {
       "source": "paper:park2025forecasting:1",
-      "target": "Kim, Ki-Hun",
+      "target": "Kim, Kihun",
       "value": 1,
       "type": "paper_author"
     },

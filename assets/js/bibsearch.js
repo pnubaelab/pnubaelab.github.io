@@ -23,7 +23,20 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       });
     }
+    hideEmptyGroups();
+  };
 
+  // Shows exactly the given entries, by the id of each one, instead of matching text.
+  const showEntries = (ids) => {
+    filterItems(""); // Also clears earlier highlights
+    const wanted = new Set(ids);
+    document.querySelectorAll(".bibliography > li").forEach((element) => {
+      if (![...element.querySelectorAll("[id]")].some(({ id }) => wanted.has(id))) element.classList.add("unloaded");
+    });
+    hideEmptyGroups();
+  };
+
+  const hideEmptyGroups = () => {
     document.querySelectorAll("h2.bibliography").forEach(function (element) {
       let iterator = element.nextElementSibling; // get next sibling element after h2, which can be h3 or ol
       let hideFirstGroupingElement = true;
@@ -63,6 +76,12 @@ document.addEventListener("DOMContentLoaded", function () {
     clearTimeout(timeoutId); // Clear the previous timeout
     const searchTerm = this.value.toLowerCase();
     timeoutId = setTimeout(filterItems(searchTerm), 300);
+  });
+
+  // Sent by the research map when a node is clicked
+  document.addEventListener("bibsearch:entries", ({ detail }) => {
+    document.getElementById("bibsearch").value = detail.label;
+    showEntries(detail.ids);
   });
 
   window.addEventListener("hashchange", updateInputField); // Update the filter when the hash changes
