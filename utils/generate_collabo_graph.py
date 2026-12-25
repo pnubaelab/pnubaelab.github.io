@@ -50,15 +50,29 @@ KEYWORD_ALIAS_DISPLAY = {
 }
 AUTHOR_ALIASES = {
     # Explicit aliases are safer than fuzzy merging people with similar names.
+    "BAE, H": "Bae, Hyerim",
+    "Bae, Hye-Rim": "Bae, Hyerim",
     "Changdong Lee": "Lee, Changdong",
+    "Dongha, Lee": "Lee, Dongha",
     "Kang, Eungjun": "Kang, Eung-Jun",
+    "Kim, Ki-Hun": "Kim, Kihun",
+    "Koo, Hoon-Young": "Koo, Hoonyoung",
+    "Lee, Seung-Min": "Lee, Seungmin",
+    "Park, Jae Hun": "Park, Jaehun",
+    "Park, Jae-Hun": "Park, Jaehun",
     "Park, Yeon-kyung": "Park, Yeonkyung",
+    "Park, Yong-Tae": "Park, Yongtae",
+    "Rim, Bae Hye": "Bae, Hyerim",
     "Sutrisnowati, Riska A": "Sutrisnowati, Riska Asriana",
+    "YAHYA, BN": "Yahya, Bernardo Nugroho",
+    "Yoo, Woo Sik": "Yoo, Woo-Sik",
 }
 
 
 def normalize_author(author):
     author = re.sub(r'\s+', ' ', author.strip())
+    author = re.sub(r'[\u2010-\u2015\u2212]', '-', author)
+    author = re.sub(r'\s*,\s*', ', ', author)  # "Bae,Hyerim" is "Bae, Hyerim"
     return AUTHOR_ALIASES.get(author, author)
 
 
