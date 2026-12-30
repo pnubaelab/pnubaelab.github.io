@@ -171,7 +171,8 @@
         opacity = d >= -1 ? 1 + d * 0.62 : clamp(0.38 + (d + 1) * 0.76, 0, 1);
         turn = Math.min(-d, 1) * 18;
       }
-      chip.style.transform = "perspective(700px) translate3d(" + x.toFixed(1) + "px, 0, 0) rotateY(" + turn.toFixed(1) + "deg) scale(" + scale.toFixed(3) + ")";
+      chip.style.transform =
+        "perspective(700px) translate3d(" + x.toFixed(1) + "px, 0, 0) rotateY(" + turn.toFixed(1) + "deg) scale(" + scale.toFixed(3) + ")";
       chip.style.opacity = opacity.toFixed(3);
       chip.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
       chip.style.pointerEvents = opacity < 0.15 ? "none" : "";
@@ -228,9 +229,13 @@
     }
 
     var scrolling = !reducedMotion.matches && "onscrollend" in window;
-    window.addEventListener("scrollend", function () {
-      scrolling = false;
-    }, { once: true });
+    window.addEventListener(
+      "scrollend",
+      function () {
+        scrolling = false;
+      },
+      { once: true }
+    );
     window.addEventListener("scrollend", onScrollEnd);
     userInputs.forEach(function (name) {
       window.addEventListener(name, release, true);

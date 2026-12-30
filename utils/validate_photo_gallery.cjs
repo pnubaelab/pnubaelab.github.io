@@ -353,8 +353,15 @@ const alternating = fixture({
 function validateAlternation() {
   const plan = validateLayout(alternating.grids[0], 3);
   const wide = plan.filter((card) => [0, 2, 4, 6].includes(card.index));
-  assert.deepEqual(wide.map((card) => card.column), [0, 1, 0, 1], "large photos must alternate left and right in date order");
-  assert.ok(wide.every((card, index) => index === 0 || card.row > wide[index - 1].row), "packing must preserve visual order of large photos");
+  assert.deepEqual(
+    wide.map((card) => card.column),
+    [0, 1, 0, 1],
+    "large photos must alternate left and right in date order"
+  );
+  assert.ok(
+    wide.every((card, index) => index === 0 || card.row > wide[index - 1].row),
+    "packing must preserve visual order of large photos"
+  );
 }
 alternating.flushFrame();
 validateAlternation();

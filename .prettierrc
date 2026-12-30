@@ -2,6 +2,6 @@ plugins: ["@shopify/prettier-plugin-liquid"]
 printWidth: 150
 trailingComma: "es5"
 overrides:
-  - files: "_includes/photo.html"
+  - files: ["_includes/photo.html", "_includes/people/*.html"]
     options:
       parser: liquid-html

@@ -1,7 +1,10 @@
 <div class="cv-interests">
   {% for content in data[1] %}
     <div class="cv-interest">
-      <span class="cv-interest-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+      <span class="cv-interest-num">
+        {%- if forloop.index < 10 %}0{% endif -%}
+        {{- forloop.index -}}
+      </span>
       <div class="cv-interest-body">
         <div class="cv-interest-title">{{ content.name }}</div>
         <div class="cv-interest-kws">

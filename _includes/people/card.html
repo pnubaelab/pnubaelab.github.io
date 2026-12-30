@@ -14,11 +14,25 @@
   {%- assign ko_suffix = '(' | append: name_parts.last -%}
   {%- assign name_en = person.title | replace: ko_suffix, '' | strip -%}
 {%- endif -%}
-<a class="person-card" href="{{ person_link }}"{% if person.redirect %} target="_blank" rel="noopener"{% endif %}>
-  <div class="person-photo"{% if person.photo_color %} style="--photo-color: {{ person.photo_color }}"{% endif %}>
+<a
+  class="person-card"
+  href="{{ person_link }}"
+  {% if person.redirect %}
+    target="_blank" rel="noopener"
+  {% endif %}
+>
+  <div
+    class="person-photo"
+    {% if person.photo_color %}
+      style="--photo-color: {{ person.photo_color }}"
+    {% endif %}
+  >
     {%- assign initials = '' -%}
     {%- assign words = name_en | split: ' ' -%}
-    {%- for word in words limit: 2 -%}{%- assign first_letter = word | slice: 0 -%}{%- assign initials = initials | append: first_letter -%}{%- endfor -%}
+    {%- for word in words limit: 2 -%}
+      {%- assign first_letter = word | slice: 0 -%}
+      {%- assign initials = initials | append: first_letter -%}
+    {%- endfor -%}
     <span class="person-initials" aria-hidden="true">{{ initials | upcase }}</span>
     {%- if person.img and person.img != '' -%}
       {%- assign sources = person.photo_sources -%}
@@ -30,7 +44,9 @@
         {% else %}
           src="{{ person.img | relative_url }}"
         {% endif %}
-        {% if person.photo_width and person.photo_height %}width="{{ person.photo_width }}" height="{{ person.photo_height }}"{% endif %}
+        {% if person.photo_width and person.photo_height %}
+          width="{{ person.photo_width }}" height="{{ person.photo_height }}"
+        {% endif %}
         alt="{{ name_en }}"
         loading="{% if include.eager %}eager{% else %}lazy{% endif %}"
         decoding="async"
@@ -40,7 +56,11 @@
   </div>
   <div class="person-body">
     <h3 class="person-name">{{ name_en }}</h3>
-    {% if name_ko != '' %}<div class="person-name-ko">{{ name_ko }}</div>{% endif %}
-    {% if person.description %}<div class="person-role">{{ person.description }}</div>{% endif %}
+    {% if name_ko != '' %}
+      <div class="person-name-ko">{{ name_ko }}</div>
+    {% endif %}
+    {% if person.description %}
+      <div class="person-role">{{ person.description }}</div>
+    {% endif %}
   </div>
 </a>

@@ -215,34 +215,36 @@ display_categories: [current, parttime, alumni]
   {% if categorized_people.size == 0 %}{% continue %}{% endif %}
   <h2 class="category" id="{{ category }}" data-toc-text="{% if category == 'parttime' %}Part-time{% else %}{{ category | capitalize }}{% endif %}">{% if category == 'parttime' %}Part-time{% else %}{{ category }}{% endif %}<span class="category-count">{{ categorized_people.size }}</span></h2>
 
-  {% if category == "alumni" %}
-    {% assign sorted_people = categorized_people | sort: "importance" | reverse %}
-    <div class="alumni-grid">
-      {% for person in sorted_people %}
-        {% include people/alumni.html person=person %}
-      {% endfor %}
-    </div>
-  {% else %}
-    {% comment %} Professor, PhD, M.S, Undergraduate, then everyone else; each by importance. {% endcomment %}
-    {% assign professor_people = categorized_people | where_exp: "item", "item.description contains 'Professor'" | sort: "importance" %}
-    {% assign phd_people = categorized_people | where_exp: "item", "item.description contains 'PhD'" | sort: "importance" %}
-    {% assign ms_people = categorized_people | where_exp: "item", "item.description contains 'M.S'" | sort: "importance" %}
-    {% assign undergrad_people = categorized_people | where_exp: "item", "item.description contains 'Undergraduate'" | sort: "importance" %}
-    {% assign other_people = "" | split: "" %}
-    {% assign by_importance = categorized_people | sort: "importance" %}
-    {% for p in by_importance %}
-      {% unless p.description contains 'Professor' or p.description contains 'PhD' or p.description contains 'M.S' or p.description contains 'Undergraduate' %}
-        {% assign other_people = other_people | push: p %}
-      {% endunless %}
-    {% endfor %}
-    {% assign sorted_people = professor_people | concat: phd_people | concat: ms_people | concat: undergrad_people | concat: other_people %}
-    <div class="grid people-grid">
-      {% for person in sorted_people %}
-        {% assign eager_count = eager_count | plus: 1 %}
-        {% assign is_eager = false %}{% if eager_count <= 4 %}{% assign is_eager = true %}{% endif %}
-        <div class="grid-item">{% include people/card.html person=person eager=is_eager %}</div>
-      {% endfor %}
-    </div>
-  {% endif %}
+{% if category == "alumni" %}
+{% assign sorted_people = categorized_people | sort: "importance" | reverse %}
+
+<div class="alumni-grid">
+{% for person in sorted_people %}
+{% include people/alumni.html person=person %}
 {% endfor %}
+</div>
+{% else %}
+{% comment %} Professor, PhD, M.S, Undergraduate, then everyone else; each by importance. {% endcomment %}
+{% assign professor_people = categorized_people | where_exp: "item", "item.description contains 'Professor'" | sort: "importance" %}
+{% assign phd_people = categorized_people | where_exp: "item", "item.description contains 'PhD'" | sort: "importance" %}
+{% assign ms_people = categorized_people | where_exp: "item", "item.description contains 'M.S'" | sort: "importance" %}
+{% assign undergrad_people = categorized_people | where_exp: "item", "item.description contains 'Undergraduate'" | sort: "importance" %}
+{% assign other_people = "" | split: "" %}
+{% assign by_importance = categorized_people | sort: "importance" %}
+{% for p in by_importance %}
+{% unless p.description contains 'Professor' or p.description contains 'PhD' or p.description contains 'M.S' or p.description contains 'Undergraduate' %}
+{% assign other_people = other_people | push: p %}
+{% endunless %}
+{% endfor %}
+{% assign sorted_people = professor_people | concat: phd_people | concat: ms_people | concat: undergrad_people | concat: other_people %}
+<div class="grid people-grid">
+{% for person in sorted_people %}
+{% assign eager_count = eager_count | plus: 1 %}
+{% assign is_eager = false %}{% if eager_count <= 4 %}{% assign is_eager = true %}{% endif %}
+<div class="grid-item">{% include people/card.html person=person eager=is_eager %}</div>
+{% endfor %}
+</div>
+{% endif %}
+{% endfor %}
+
 </div>

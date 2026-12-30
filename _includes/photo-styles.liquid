@@ -71,11 +71,7 @@
     left: 10px;
     right: 10px;
     bottom: 35px;
-    background: radial-gradient(
-      circle at var(--glare-x, 50%) var(--glare-y, 0%),
-      rgba(255, 255, 255, 0.32),
-      rgba(255, 255, 255, 0) 55%
-    );
+    background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 0%), rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 55%);
     opacity: 0;
     transition: opacity 0.3s;
     pointer-events: none;
@@ -196,18 +192,53 @@
     -webkit-mask-image: linear-gradient(to top, transparent var(--from), #000 var(--to));
     mask-image: linear-gradient(to top, transparent var(--from), #000 var(--to));
   }
-  .photo-year-blur > i:nth-child(1) { --r: 0.94px; --from: 0%; --to: 16.67%; }
-  .photo-year-blur > i:nth-child(2) { --r: 2.24px; --from: 16.67%; --to: 33.33%; }
-  .photo-year-blur > i:nth-child(3) { --r: 4.14px; --from: 33.33%; --to: 50%; }
-  .photo-year-blur > i:nth-child(4) { --r: 7.09px; --from: 50%; --to: 66.67%; }
-  .photo-year-blur > i:nth-child(5) { --r: 11.74px; --from: 66.67%; --to: 83.33%; }
-  .photo-year-blur > i:nth-child(6) { --r: 19.1px; --from: 83.33%; --to: 100%; }
+  .photo-year-blur > i:nth-child(1) {
+    --r: 0.94px;
+    --from: 0%;
+    --to: 16.67%;
+  }
+  .photo-year-blur > i:nth-child(2) {
+    --r: 2.24px;
+    --from: 16.67%;
+    --to: 33.33%;
+  }
+  .photo-year-blur > i:nth-child(3) {
+    --r: 4.14px;
+    --from: 33.33%;
+    --to: 50%;
+  }
+  .photo-year-blur > i:nth-child(4) {
+    --r: 7.09px;
+    --from: 50%;
+    --to: 66.67%;
+  }
+  .photo-year-blur > i:nth-child(5) {
+    --r: 11.74px;
+    --from: 66.67%;
+    --to: 83.33%;
+  }
+  .photo-year-blur > i:nth-child(6) {
+    --r: 19.1px;
+    --from: 83.33%;
+    --to: 100%;
+  }
   /* Tint wash: fades the blurred photos into the page color at the top. */
   .photo-year-blur > b {
     position: absolute;
     inset: 0;
     background: var(--global-bg-color);
-    --wash: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.016) 12.5%, rgba(0, 0, 0, 0.104) 25%, rgba(0, 0, 0, 0.275) 37.5%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.725) 62.5%, rgba(0, 0, 0, 0.896) 75%, rgba(0, 0, 0, 0.984) 87.5%, #000 100%);
+    --wash: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.016) 12.5%,
+      rgba(0, 0, 0, 0.104) 25%,
+      rgba(0, 0, 0, 0.275) 37.5%,
+      rgba(0, 0, 0, 0.5) 50%,
+      rgba(0, 0, 0, 0.725) 62.5%,
+      rgba(0, 0, 0, 0.896) 75%,
+      rgba(0, 0, 0, 0.984) 87.5%,
+      #000 100%
+    );
     -webkit-mask-image: var(--wash);
     mask-image: var(--wash);
     opacity: 0.92;

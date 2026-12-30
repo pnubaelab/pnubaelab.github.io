@@ -16,7 +16,6 @@ pagination:
     after: 3 # The number of links after the current page
 ---
 
-
 {% assign featured_posts = site.posts | where: "featured", "true" %}
 {% if featured_posts.size > 0 %}
 <br>
@@ -164,7 +163,6 @@ pagination:
 {% if page.pagination.enabled %}
 {% include pagination.liquid %}
 {% endif %}
-
 
 <style>
   .post-list .blog-post-item { padding: 1.6rem 0; }

@@ -267,14 +267,10 @@
   }
   .pj-bar.is-ongoing {
     opacity: 1;
-    background:
-      repeating-linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0.28) 0 6px,
-        transparent 6px 12px
-      ),
-      var(--pj-ongoing);
-    background-size: 17px 17px, auto;
+    background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.28) 0 6px, transparent 6px 12px), var(--pj-ongoing);
+    background-size:
+      17px 17px,
+      auto;
     box-shadow: 0 0 10px color-mix(in srgb, var(--pj-ongoing) 55%, transparent);
     animation: pj-stripes 1.2s linear infinite;
   }
@@ -294,7 +290,9 @@
   }
   @keyframes pj-stripes {
     to {
-      background-position: 17px 0, 0 0;
+      background-position:
+        17px 0,
+        0 0;
     }
   }
 
@@ -614,18 +612,20 @@
   {%- endfor -%}
 
   {%- if active_count > 0 %}
-  <div class="pj-year-head is-active">
-    <h2 id="in-progress">In Progress</h2>
-    <span class="pj-count">{{ active_count }} project{% if active_count != 1 %}s{% endif %}</span>
-  </div>
-  <div class="pj-cards">
-    {%- for project in sorted_projects -%}
-      {%- assign end_num = project.end_date | date: '%Y%m%d' | plus: 0 -%}
-      {%- if end_num >= today_num -%}
-        {%- include projects_timeline_card.liquid project=project -%}
-      {%- endif -%}
-    {%- endfor %}
-  </div>
+    <div class="pj-year-head is-active">
+      <h2 id="in-progress">In Progress</h2>
+      <span class="pj-count">
+        {{- active_count }} project{% if active_count != 1 %}s{% endif -%}
+      </span>
+    </div>
+    <div class="pj-cards">
+      {%- for project in sorted_projects -%}
+        {%- assign end_num = project.end_date | date: '%Y%m%d' | plus: 0 -%}
+        {%- if end_num >= today_num -%}
+          {%- include projects_timeline_card.liquid project=project -%}
+        {%- endif -%}
+      {%- endfor %}
+    </div>
   {%- endif -%}
 
   {%- assign year = '' -%}
@@ -642,12 +642,14 @@
         {%- assign pe = p.end_date | date: '%Y%m%d' | plus: 0 -%}
         {%- if py == current_year and pe < today_num -%}{%- assign year_count = year_count | plus: 1 -%}{%- endif -%}
       {%- endfor %}
-  <div class="pj-year-head">
-    <h2 id="y{{ current_year }}">{{ current_year }}</h2>
-    <span class="pj-count">{{ year_count }} project{% if year_count != 1 %}s{% endif %}</span>
-  </div>
-  <div class="pj-cards">
-      {%- assign year = current_year -%}
+      <div class="pj-year-head">
+        <h2 id="y{{ current_year }}">{{ current_year }}</h2>
+        <span class="pj-count">
+          {{- year_count }} project{% if year_count != 1 %}s{% endif -%}
+        </span>
+      </div>
+      <div class="pj-cards">
+        {%- assign year = current_year -%}
     {%- endif -%}
     {%- include projects_timeline_card.liquid project=project -%}
   {%- endfor -%}
@@ -658,11 +660,11 @@
   (() => {
     const DAY = 86400000;
     const today = new Date();
-    const parse = value => {
+    const parse = (value) => {
       const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
       return match ? new Date(+match[1], +match[2] - 1, +match[3]) : null;
     };
-    const fmt = date => `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}`;
+    const fmt = (date) => `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}`;
     const duration = (start, end) => {
       const months = Math.max(1, Math.round((end - start) / DAY / 30.44));
       const years = Math.floor(months / 12);
@@ -671,7 +673,7 @@
     };
 
     const cards = [...document.querySelectorAll('.pj-card')];
-    const projects = cards.map(card => {
+    const projects = cards.map((card) => {
       const start = parse(card.dataset.start);
       const end = parse(card.dataset.end);
       const valid = Boolean(start && end && end >= start);
@@ -682,7 +684,7 @@
 
     // Cards: status badge, duration and progress meter.
     const labels = { ongoing: 'Ongoing', completed: 'Completed', upcoming: 'Upcoming' };
-    projects.forEach(p => {
+    projects.forEach((p) => {
       p.card.classList.add(`is-${p.status}`);
       p.card.querySelector('.pj-badge').textContent = labels[p.status];
       if (p.valid) {
@@ -697,17 +699,17 @@
     // Gantt.
     const chart = document.getElementById('pj-chart');
     // Only ongoing projects are drawn; finished ones live in the cards below.
-    const rows = projects.filter(p => p.valid && p.status === 'ongoing').sort((a, b) => b.start - a.start || b.end - a.end);
+    const rows = projects.filter((p) => p.valid && p.status === 'ongoing').sort((a, b) => b.start - a.start || b.end - a.end);
     if (!chart) return;
     if (!rows.length) {
       chart.closest('.pj-gantt').hidden = true;
       return;
     }
-    const minYear = Math.min(...rows.map(p => p.start.getFullYear()));
-    const maxYear = Math.max(...rows.map(p => p.end.getFullYear()), today.getFullYear());
+    const minYear = Math.min(...rows.map((p) => p.start.getFullYear()));
+    const maxYear = Math.max(...rows.map((p) => p.end.getFullYear()), today.getFullYear());
     const t0 = new Date(minYear, 0, 1);
     const t1 = new Date(maxYear + 1, 0, 1);
-    const pct = date => ((date - t0) / (t1 - t0)) * 100;
+    const pct = (date) => ((date - t0) / (t1 - t0)) * 100;
 
     const el = (tag, className, parent) => {
       const node = document.createElement(tag);
@@ -734,7 +736,7 @@
     }
     const fitYearLabels = () => {
       const narrow = axisTrack.clientWidth / (maxYear - minYear + 1) < 40;
-      axisTrack.querySelectorAll('.pj-year').forEach(label => {
+      axisTrack.querySelectorAll('.pj-year').forEach((label) => {
         label.textContent = narrow ? `'${String(label.dataset.year).slice(2)}` : label.dataset.year;
       });
     };
@@ -752,7 +754,7 @@
       tip.classList.add('is-visible');
       moveTip(event);
     };
-    const moveTip = event => {
+    const moveTip = (event) => {
       const x = Math.min(event.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
       const y = event.clientY + 16 + tip.offsetHeight > window.innerHeight ? event.clientY - tip.offsetHeight - 12 : event.clientY + 16;
       tip.style.left = `${Math.max(8, x)}px`;
@@ -776,7 +778,7 @@
       bar.style.transitionDelay = `${Math.min(index * 25, 600)}ms`;
       if (p.status === 'ongoing') el('span', 'pj-progress', bar).style.width = `${p.progress * 100}%`;
 
-      row.addEventListener('mouseenter', event => showTip(p, event));
+      row.addEventListener('mouseenter', (event) => showTip(p, event));
       row.addEventListener('mousemove', moveTip);
       row.addEventListener('mouseleave', hideTip);
       const jump = () => {
@@ -788,7 +790,7 @@
       };
       // Off-centre rows roll into place first; the centred row opens its card.
       row.addEventListener('click', () => (index === current ? jump() : goTo(index)));
-      row.addEventListener('keydown', event => {
+      row.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
           jump();
@@ -816,7 +818,7 @@
     // its shortest wrapped distance from it, so 7 is followed by 1 again.
     const count = rowEls.length;
     const loop = count >= 3;
-    const wrap = index => ((index % count) + count) % count;
+    const wrap = (index) => ((index % count) + count) % count;
     const offsetOf = (index, at) => {
       let distance = index - at;
       if (loop) {
@@ -857,19 +859,19 @@
       paintWheel();
       animFrame = pos === target ? 0 : requestAnimationFrame(animate);
     };
-    const setTarget = value => {
+    const setTarget = (value) => {
       target = loop ? value : Math.max(0, Math.min(count - 1, value));
       if (!animFrame) animFrame = requestAnimationFrame(animate);
     };
-    const step = delta => setTarget(Math.round(target) + delta);
-    const goTo = index => {
+    const step = (delta) => setTarget(Math.round(target) + delta);
+    const goTo = (index) => {
       const base = Math.round(target);
       setTarget(loop ? base + offsetOf(index, base) : index);
     };
 
     upButton.addEventListener('click', () => step(-1));
     downButton.addEventListener('click', () => step(1));
-    body.addEventListener('keydown', event => {
+    body.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
         step(event.key === 'ArrowDown' ? 1 : -1);
@@ -881,28 +883,32 @@
     // scroll on once it reaches either end.
     let wheelAccum = 0;
     let wheelLock = 0;
-    body.addEventListener('wheel', event => {
-      if (Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
-      const down = event.deltaY > 0;
-      if (!loop && ((down && current === count - 1) || (!down && current === 0))) return;
-      event.preventDefault();
-      if (Date.now() < wheelLock) return;
-      wheelAccum += event.deltaY;
-      if (Math.abs(wheelAccum) >= 30) {
-        step(wheelAccum > 0 ? 1 : -1);
-        wheelAccum = 0;
-        wheelLock = Date.now() + 160;
-      }
-    }, { passive: false });
+    body.addEventListener(
+      'wheel',
+      (event) => {
+        if (Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+        const down = event.deltaY > 0;
+        if (!loop && ((down && current === count - 1) || (!down && current === 0))) return;
+        event.preventDefault();
+        if (Date.now() < wheelLock) return;
+        wheelAccum += event.deltaY;
+        if (Math.abs(wheelAccum) >= 30) {
+          step(wheelAccum > 0 ? 1 : -1);
+          wheelAccum = 0;
+          wheelLock = Date.now() + 160;
+        }
+      },
+      { passive: false }
+    );
 
     // Drag / swipe with a little momentum, then settle on the nearest row.
     let drag = null;
     let suppressClick = false;
-    body.addEventListener('pointerdown', event => {
+    body.addEventListener('pointerdown', (event) => {
       if (event.button !== 0) return;
       drag = { id: event.pointerId, startY: event.clientY, startPos: pos, lastY: event.clientY, lastT: event.timeStamp, velocity: 0, moved: false };
     });
-    body.addEventListener('pointermove', event => {
+    body.addEventListener('pointermove', (event) => {
       if (!drag || event.pointerId !== drag.id) return;
       const dy = event.clientY - drag.startY;
       if (!drag.moved && Math.abs(dy) < 5) return;
@@ -923,7 +929,7 @@
       target = pos;
       paintWheel();
     });
-    const endDrag = event => {
+    const endDrag = (event) => {
       if (!drag || event.pointerId !== drag.id) return;
       if (drag.moved) {
         suppressClick = true;
@@ -934,23 +940,30 @@
     };
     body.addEventListener('pointerup', endDrag);
     body.addEventListener('pointercancel', endDrag);
-    body.addEventListener('click', event => {
-      if (!suppressClick) return;
-      suppressClick = false;
-      event.stopPropagation();
-      event.preventDefault();
-    }, true);
+    body.addEventListener(
+      'click',
+      (event) => {
+        if (!suppressClick) return;
+        suppressClick = false;
+        event.stopPropagation();
+        event.preventDefault();
+      },
+      true
+    );
 
     paintWheel();
 
     // Grow bars in when the chart scrolls into view.
     if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          chart.classList.add('is-shown');
-          observer.disconnect();
-        }
-      }, { threshold: 0.15 });
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            chart.classList.add('is-shown');
+            observer.disconnect();
+          }
+        },
+        { threshold: 0.15 }
+      );
       observer.observe(chart);
       // Never leave the bars collapsed if the observer does not fire.
       setTimeout(() => chart.classList.add('is-shown'), 2500);
