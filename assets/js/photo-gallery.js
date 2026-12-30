@@ -196,8 +196,10 @@
     var occupied = Array.from({ length: columnCount }, function () {
       return [];
     });
+    var area = 0;
     var previousWideTop = -1;
     var placements = order.map(function (card) {
+      area += card.rows * card.columns;
       var placement = findOpenPlacement(card, occupied, card.wideColumn === null ? 0 : previousWideTop + 1);
       if (card.wideColumn !== null) previousWideTop = placement.top;
       for (var offset = 0; offset < card.columns; offset += 1) {
@@ -226,11 +228,18 @@
       .reduce(function (cost, placement, index) {
         return cost + Math.abs(placement.card.index - index);
       }, 0);
-    return { placements: placements, height: height, gaps: gaps, chronologyCost: chronologyCost, order: order };
+    // Normalize rank displacement against reverse order and empty space against
+    // the grid area. Count interior gaps twice since they interrupt the gallery.
+    var maxDisplacement = Math.floor(order.length * order.length / 2);
+    var disorder = chronologyCost / Math.max(1, maxDisplacement);
+    var gridArea = height * columnCount;
+    var emptySpace = (gridArea - area + gaps) / Math.max(1, 2 * gridArea);
+    var score = 0.55 * disorder + 0.45 * emptySpace;
+    return { placements: placements, height: height, gaps: gaps, score: score, order: order };
   }
 
   function comparePlans(first, second) {
-    return first.height - second.height || first.gaps - second.gaps || first.chronologyCost - second.chronologyCost;
+    return first.score - second.score || first.height - second.height || first.gaps - second.gaps;
   }
 
   function compactPlan(cards, columnCount) {
@@ -240,20 +249,6 @@
       return !card.priority && card.wideColumn === null;
     });
     if (columnCount === 1 || movable.length < 2) return best.placements;
-    var lowerBound = Math.max.apply(
-      null,
-      cards.map(function (card) {
-        return card.rows;
-      })
-    );
-    lowerBound = Math.max(
-      lowerBound,
-      Math.ceil(
-        cards.reduce(function (area, card) {
-          return area + card.rows * card.columns;
-        }, 0) / columnCount
-      )
-    );
     var orders = [
       movable.slice().sort(function (a, b) {
         return b.rows - a.rows || a.index - b.index;
@@ -299,7 +294,7 @@
       if (!card.priority && card.wideColumn === null) movableSlots.push(index);
     });
     // Bound local refinement so a dense year cannot monopolize the main thread.
-    for (var attempt = 0; attempt < Math.min(24, movable.length * 2) && best.height > lowerBound; attempt += 1) {
+    for (var attempt = 0; attempt < Math.min(24, movable.length * 2); attempt += 1) {
       var order = best.order.slice();
       var offset = attempt % (movable.length - 1);
       var first = movableSlots[offset];

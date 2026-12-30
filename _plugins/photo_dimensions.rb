@@ -46,6 +46,8 @@ module Jekyll
     end
 
     def identify_dimensions(path)
+      # Read only the first frame so animated GIFs return one set of dimensions.
+      path = "#{path}[0]" if File.extname(path).downcase == ".gif"
       output, _error, status = Open3.capture3('identify', '-ping', '-format', '%w %h %[orientation]', path)
       return unless status.success?
       match = output.match(/\A([1-9]\d*) ([1-9]\d*)(?: ([A-Za-z]*))?\z/)
