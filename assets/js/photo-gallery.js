@@ -220,17 +220,18 @@
       });
       height = Math.max(height, bottom);
     });
+    // Allow nearby swaps within one row so the planner can still close gaps.
     var chronologyCost = placements
       .slice()
       .sort(function (first, second) {
         return first.top - second.top || first.column - second.column;
       })
       .reduce(function (cost, placement, index) {
-        return cost + Math.abs(placement.card.index - index);
+        return cost + Math.max(0, Math.abs(placement.card.index - index) - columnCount);
       }, 0);
-    // Normalize rank displacement against reverse order and empty space against
+    // Scale the remaining displacement by the full reverse-order distance and empty space against
     // the grid area. Count interior gaps twice since they interrupt the gallery.
-    var maxDisplacement = Math.floor(order.length * order.length / 2);
+    var maxDisplacement = Math.floor((order.length * order.length) / 2);
     var disorder = chronologyCost / Math.max(1, maxDisplacement);
     var gridArea = height * columnCount;
     var emptySpace = (gridArea - area + gaps) / Math.max(1, 2 * gridArea);
