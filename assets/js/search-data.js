@@ -1758,6 +1758,36 @@ ninja.data = [{
           description: "37th Baekam Paper Award, 산업공학회, BPEX, Busan, Korea",
           section: "Photo",handler: () => {
               window.location.href = "/photo/2026%EB%B0%B1%EC%95%94%EB%85%BC%EB%AC%B8%EC%83%811/";
+            },},{id: "photo-baelab-workshop",
+          title: 'BAELAB Workshop',
+          description: "BAELAB Workshop at Muju Deogyusan Ski Resort, Muju, South Korea",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/2026%EB%AC%B4%EC%A3%BC%EC%8A%A4%ED%82%A4%EC%9E%A55/";
+            },},{id: "photo-baelab-workshop",
+          title: 'BAELAB Workshop',
+          description: "BAELAB Workshop at Muju Deogyusan Ski Resort, Muju, South Korea",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/2026%EB%AC%B4%EC%A3%BC%EC%8A%A4%ED%82%A4%EC%9E%A54/";
+            },},{id: "photo-baelab-workshop",
+          title: 'BAELAB Workshop',
+          description: "BAELAB Workshop at Muju Deogyusan Ski Resort, Muju, South Korea",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/2026%EB%AC%B4%EC%A3%BC%EC%8A%A4%ED%82%A4%EC%9E%A56/";
+            },},{id: "photo-baelab-workshop",
+          title: 'BAELAB Workshop',
+          description: "BAELAB Workshop at Muju Deogyusan Ski Resort, Muju, South Korea",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/2026%EB%AC%B4%EC%A3%BC%EC%8A%A4%ED%82%A4%EC%9E%A53/";
+            },},{id: "photo-baelab-workshop",
+          title: 'BAELAB Workshop',
+          description: "BAELAB Workshop at Muju Deogyusan Ski Resort, Muju, South Korea",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/2026%EB%AC%B4%EC%A3%BC%EC%8A%A4%ED%82%A4%EC%9E%A52/";
+            },},{id: "photo-baelab-workshop",
+          title: 'BAELAB Workshop',
+          description: "BAELAB Workshop at Muju Deogyusan Ski Resort, Muju, South Korea",
+          section: "Photo",handler: () => {
+              window.location.href = "/photo/2026%EB%AC%B4%EC%A3%BC%EC%8A%A4%ED%82%A4%EC%9E%A51/";
             },},{id: "projects-",
           title: '',
           description: "센서 인식 기술을 활용한 AGV 트랜스폰더 예지보전 기술 개발",
