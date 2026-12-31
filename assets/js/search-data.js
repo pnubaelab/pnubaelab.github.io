@@ -770,7 +770,7 @@ ninja.data = [{
               window.location.href = "/people/%EC%A0%95%ED%9A%A8%EA%B2%BD/";
             },},{id: "people-sangmin-jo-조상민",
           title: 'Sangmin Jo(조상민)',
-          description: "M.S",
+          description: "M.S. DN Solutions.",
           section: "People",handler: () => {
               window.location.href = "/people/%EC%A1%B0%EC%83%81%EB%AF%BC/";
             },},{id: "people-suhyeon-jo-조수현",
