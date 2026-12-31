@@ -1280,36 +1280,88 @@ progress::-moz-progress-bar {
     }
   }
 
-  // Publication years: small chips under their decade. The newest decade is
-  // open until one is being read.
-  .toc-decades .nav {
-    grid-template-columns: repeat(auto-fill, minmax(2.9rem, 1fr));
-    gap: 0.3rem;
-    padding: 0.15rem 0.5rem 0.6rem 2rem;
+  // Publication years, set in the Swiss manner: hairlines, a strict grid and one
+  // typeface. Ink marks the decade being read, a single accent the year. The
+  // newest decade is open until one is being read.
+  > .toc-decades {
+    padding: 0;
 
-    > li > a {
-      padding: 0.2rem 0;
-      border-radius: 6px;
-      background: color-mix(in srgb, var(--global-text-color) 6%, transparent);
-      text-align: center;
-      transition:
-        color 0.2s ease,
-        background-color 0.2s ease;
+    &::before,
+    > li > a::before {
+      content: none;
+    }
 
-      &:hover {
-        background: color-mix(in srgb, var(--global-theme-color) 18%, transparent);
-      }
+    > li {
+      border-top: 1px solid var(--global-divider-color);
 
-      &.active {
-        background: var(--global-theme-color);
-        color: var(--global-hover-text-color);
+      &:last-child {
+        border-bottom: 1px solid var(--global-divider-color);
       }
     }
-  }
 
-  .toc-decades .nav-link.active + .nav,
-  .toc-decades:not(:has(.active)) > li:first-child > .nav {
-    display: grid;
+    // KorailJang has a single weight, so size and ink set the order, not bold.
+    li > a {
+      font-variant-numeric: tabular-nums;
+
+      &:focus-visible {
+        border-radius: 0;
+      }
+    }
+
+    > li > a {
+      padding: 0.4rem 0;
+      color: color-mix(in srgb, var(--global-text-color) 66%, var(--global-bg-color));
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1;
+
+      &:hover,
+      &.active {
+        color: var(--global-text-color);
+        font-weight: 400;
+      }
+    }
+
+    .nav {
+      // three columns, or two where the sidebar is narrow
+      grid-template-columns: repeat(auto-fill, minmax(max(2.6rem, 28%), 1fr));
+      gap: 0 0.5rem;
+      max-width: 11rem;
+      padding: 0 0 0.6rem;
+
+      > li > a {
+        padding: 0.15rem 0;
+        color: color-mix(in srgb, var(--global-text-color) 66%, var(--global-bg-color));
+        font-size: 1.2rem;
+        font-weight: 400;
+
+        &:hover,
+        &.active {
+          color: var(--global-text-color);
+        }
+
+        &.active {
+          font-weight: 400;
+          text-decoration: underline 2px var(--global-theme-color);
+          text-underline-offset: 0.2em;
+        }
+      }
+    }
+
+    // the decade being read, or the newest one before that
+    > li:has(> .active),
+    &:not(:has(.active)) > li:first-child {
+      border-top: 2px solid var(--global-text-color);
+
+      > a {
+        color: var(--global-text-color);
+      }
+
+      > .nav {
+        display: grid;
+      }
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
