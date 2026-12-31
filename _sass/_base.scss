@@ -374,7 +374,7 @@ ul.task-list input[type="checkbox"] {
   .navbar-nav .nav-item .nav-link {
     font-family: "KorailJang", $global-font-stack;
     font-size: 1.15rem;
-    font-weight: 800;
+    font-weight: 400; // the only real weight; anything bolder is faked by the browser
     letter-spacing: -0.02em;
     color: var(--global-text-color);
 
@@ -388,9 +388,19 @@ ul.task-list input[type="checkbox"] {
     }
   }
 
+  // Sit the menu on the same line as the small text in the logo, without
+  // changing the height of the bar. The collapsed phone menu stays put.
+  @media (min-width: 576px) {
+    .navbar-nav .nav-item .nav-link,
+    .toggle-container {
+      position: relative;
+      top: 8.5px;
+    }
+  }
+
   .navbar-nav .nav-item.active > .nav-link {
     background-color: inherit;
-    font-weight: 800;
+    font-weight: 400;
     color: var(--global-theme-color);
 
     &:hover {
