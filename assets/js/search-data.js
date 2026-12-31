@@ -428,8 +428,8 @@ ninja.data = [{
           description: "",
           section: "News",handler: () => {
               window.location.href = "/news/2026-11-11-%EB%B0%B1%EC%95%94%EB%85%BC%EB%AC%B8%EC%83%81/";
-            },},{id: "news-dohee-kim-39-s-paper-accepted-to-ocean-engineering",
-          title: 'Dohee Kim&amp;#39;s Paper Accepted to Ocean Engineering!!!',
+            },},{id: "news-dohee-kim-and-sangmin-jo-39-s-paper-accepted-to-ocean-engineering",
+          title: 'Dohee Kim and Sangmin Jo&amp;#39;s Paper Accepted to Ocean Engineering!!!',
           description: "",
           section: "News",handler: () => {
               window.location.href = "/news/2026-12-20-DoheeKimOE/";
