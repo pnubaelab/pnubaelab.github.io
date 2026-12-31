@@ -373,9 +373,15 @@ ul.task-list input[type="checkbox"] {
 
   .navbar-nav .nav-item .nav-link {
     font-family: "KorailJang", $global-font-stack;
-    font-size: 1rem;
+    font-size: 1.15rem;
     font-weight: 800;
+    letter-spacing: -0.02em;
     color: var(--global-text-color);
+
+    // The full menu has no room to grow beside the logo on tablets.
+    @media (min-width: 576px) and (max-width: 991.98px) {
+      font-size: 1rem;
+    }
 
     &:hover {
       color: var(--global-hover-color);
