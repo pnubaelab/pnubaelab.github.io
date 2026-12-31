@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Dohee Kim's Paper Accepted to Ocean Engineering!!!
+title: Dohee Kim and Sangmin Jo's Paper Accepted to Ocean Engineering!!!
 date: 2026-12-20 01:42
 inline: false
 related_posts: false
