@@ -1,6 +1,7 @@
 ---
 layout: page
 title: 📸Photos
+nav_title: Photos # menu label; the menu is still sorted by title
 permalink: /photos/
 description:
 nav: true
