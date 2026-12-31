@@ -71,7 +71,11 @@ latest_posts:
 
 .hero-colon {
   color: #ff0000;
-  font-size: clamp(1.2rem, 5vw, 5rem);
+  font-size: 1.6em;
+  line-height: 0; /* keep the big dot from stretching the heading line */
+  /* The font draws its period above the baseline; set it down on the line. */
+  position: relative;
+  top: 0.06em;
 }
 
 .section-container {
@@ -130,17 +134,24 @@ latest_posts:
   text-align: center;
 }
 
-/* Document style intro override */
-.highlight-box.doc-intro { text-align:left; padding:0; margin:10px 0 18px 0; }
-.highlight-box.doc-intro .doc-heading { font-family:'KorailJang', sans-serif; font-size:2.2rem; font-weight: 800; margin:0 0 14px 0; letter-spacing:.5px; text-transform:none; }
-.highlight-box.doc-intro .doc-body { font-size:1rem; line-height:1.6; margin:0; max-width:860px; }
-.highlight-box.doc-intro.doc-center { text-align:center; }
+/* Intro: headline, then a lead sentence a step above the body text */
+.about-text { padding:0; margin-bottom:30px; }
+.highlight-box.doc-intro { text-align:left; padding:0; margin:28px 0 36px 0; }
+.highlight-box.doc-intro .doc-heading { font-family:'KorailJang', sans-serif; font-size:clamp(2.2rem, 5.6vw, 3.15rem); line-height:1.05; font-weight:800; margin:0 0 12px 0; letter-spacing:0; text-transform:none; text-wrap:balance; }
+.highlight-box.doc-intro .doc-body { font-size:1.25rem; line-height:1.5; margin:0; }
 
-/* Research Scope: key words in full ink and the rest muted */
-.research-scope { margin:0 0 18px 0; }
-.research-scope h2 { font-family:'KorailJang', sans-serif; font-size:1.85rem; margin:0 0 14px 0; letter-spacing:.5px; }
-.research-scope p { margin:0; line-height:1.6; color:color-mix(in srgb, var(--global-text-color) 66%, var(--global-bg-color)); }
-.research-scope strong { color:var(--global-text-color); font-weight:600; }
+/* Sections: stacked, set apart by space and type size alone */
+.about-text .doc-section { margin:0 0 32px 0; }
+.about-text .doc-section h2 { font-family:'KorailJang', sans-serif; font-size:1.6rem; line-height:1.2; margin:0 0 8px 0; }
+.about-text .doc-section p { margin:0; line-height:1.65; color:color-mix(in srgb, var(--global-text-color) 62%, var(--global-bg-color)); }
+.about-text .doc-section p.scope-text { font-size:1.12rem; line-height:1.7; text-wrap:pretty; }
+.about-text .doc-section strong { color:var(--global-text-color); font-weight:600; }
+.about-text .doc-section p.contact-note-line { margin-top:10px; color:var(--global-text-color); }
+
+/* The logo strip around this text is 8px wider than the photo on phones. */
+@media (max-width: 768px) {
+  .about-text { padding:0 8px; }
+}
 
 .highlight-text {
   font-family: 'KorailJang', sans-serif;
@@ -298,14 +309,14 @@ latest_posts:
     </a>
   </div>
 
-<div class="section-container">
+<div class="section-container about-text">
     <div class="highlight-box doc-intro">
       <h2 class="doc-heading">From Raw Signals to Operational Intelligence<span class="hero-colon">.</span></h2>
       <p class="doc-body">We turn the complexity of real-world industry into intelligent, resilient systems.</p>
     </div>
-    <section class="doc-section research-scope">
+    <section class="doc-section">
       <h2>Research Scope</h2>
-      <p>
+      <p class="scope-text">
         We study how <strong>ports</strong>, <strong>shipyards</strong>, <strong>factories</strong>,
         <strong>services</strong>, and <strong>defense</strong> really run.
         <strong>Deep learning</strong> and <strong>time-series modeling</strong> are at our core. We use them
@@ -316,16 +327,18 @@ latest_posts:
       </p>
     </section>
 
-  <section class="doc-section" style="margin:0 0 30px 0;">
-      <h2 style="font-family:'KorailJang',sans-serif;font-size:1.85rem;margin:0 0 14px 0;letter-spacing:.5px;">Contact & Location</h2>
-      <p style="margin:0 0 6px 0;">Room 409, 10th Engineering Building, Pusan National University</p>
-      <p style="margin:0 0 6px 0;">
-        2, Busandaehak-ro 63beon-gil, Geumjeong-gu, Busan 46241, Republic of Korea ·
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Pusan+National+University+10th+Engineering+Building" target="_blank" rel="noopener" aria-label="Open the lab location in Google Maps" style="white-space:nowrap;">Map ↗</a>
-      </p>
-      <p style="margin:0 0 14px 0;">Email: <a href="mailto:hrbae@pusan.ac.kr">hrbae@pusan.ac.kr</a></p>
-      <p style="margin:0;">We welcome inquiries from prospective graduate students and research partners.</p>
-  </section>
+    <section class="doc-section">
+      <h2>Contact & Location</h2>
+      <div>
+        <p><strong>Room 409, 10th Engineering Building, Pusan National University</strong></p>
+        <p>
+          2, Busandaehak-ro 63beon-gil, Geumjeong-gu, Busan 46241, Republic of Korea ·
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Pusan+National+University+10th+Engineering+Building" target="_blank" rel="noopener" aria-label="Open the lab location in Google Maps" style="white-space:nowrap;">Map ↗</a>
+        </p>
+        <p>Email: <a href="mailto:hrbae@pusan.ac.kr">hrbae@pusan.ac.kr</a></p>
+        <p class="contact-note-line">We welcome inquiries from prospective graduate students and research partners.</p>
+      </div>
+    </section>
 </div>
 
 </div>
