@@ -61,7 +61,7 @@ $(document).ready(function () {
     if (!searchBox) return;
     searchBox.value = $(this).text().trim();
     searchBox.dispatchEvent(new Event("input", { bubbles: true }));
-    searchBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    document.getElementById("bibsearch-summary").scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
   // bootstrap-toc

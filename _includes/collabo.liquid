@@ -364,10 +364,18 @@
   .publications-page .publications {
     margin-top: 1.5rem;
   }
-  .publications-page .bibsearch-form-input {
-    box-sizing: border-box;
-    background: transparent;
-    color: var(--global-text-color);
+  .bibsearch-summary {
+    margin: 0;
+    color: var(--global-text-color-light);
+  }
+  .bibsearch-summary button {
+    margin-left: 0.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--global-theme-color);
+    text-decoration: underline;
+    cursor: pointer;
   }
   @media (max-width: 575.98px) {
     .publications-page .publications-reading-pane {
@@ -530,7 +538,7 @@
 <div class="collabo-section" style="display: flex; flex-direction: column; gap: 1.5rem; align-items: stretch;">
   <div id="coauthor-graph-wrapper" style="position: relative;">
     <input
-      id="collabo-search"
+      id="bibsearch"
       class="collabo-search"
       type="search"
       placeholder="Find a publication, author or topic…"
@@ -693,17 +701,6 @@ const COLLABO_RESEARCH_REFERENCE_AUTHOR_ID = 'Bae, Hyerim';
       if (COLLABO_PHOTOS[candidate]) return COLLABO_PHOTOS[candidate];
     }
     return null;
-  }
-
-  function setBibSearchValue(value, retries = 6) {
-    const searchBox = document.getElementById('bibsearch');
-    if (searchBox) {
-      searchBox.value = value;
-      searchBox.dispatchEvent(new Event('input', { bubbles: true }));
-      searchBox.focus({ preventScroll: true });
-    } else if (retries > 0) {
-      setTimeout(() => setBibSearchValue(value, retries - 1), 250);
-    }
   }
 
   // The publication list gives a repeated BibTeX key a new last letter
@@ -1854,7 +1851,7 @@ const COLLABO_RESEARCH_REFERENCE_AUTHOR_ID = 'Bae, Hyerim';
       nodes: data.nodes,
       links: data.links.filter(link => ['paper_author', 'paper_keyword'].includes(link.type))
     };
-    const searchInput = document.getElementById('collabo-search');
+    const searchInput = document.getElementById('bibsearch');
     const status = document.getElementById('collabo-status');
     const layerButtons = [...document.querySelectorAll('[data-collabo-layer]')];
     const visibleTypes = new Set(['paper', 'author', 'keyword']);
@@ -2122,6 +2119,7 @@ const COLLABO_RESEARCH_REFERENCE_AUTHOR_ID = 'Bae, Hyerim';
       .onNodeClick(node => {
         viewportInteracted = true;
         selectedId = node.id;
+        searchMatches = null; // The node takes the place of a typed search
         refreshFocus();
         const target = { x: node.x || 0, y: node.y || 0, z: node.z || 0 };
         const direction = new THREE.Vector3().copy(g.cameraPosition()).sub(new THREE.Vector3(target.x, target.y, target.z));
@@ -2132,7 +2130,7 @@ const COLLABO_RESEARCH_REFERENCE_AUTHOR_ID = 'Bae, Hyerim';
         showPublicationsOf(node, data.nodes.filter(item => item.type === 'paper'));
       })
       .onBackgroundClick(() => {
-        selectedId = null;
+        if (selectedId) clearSearch(); // Also lists every publication again
         hoveredId = null;
         refreshFocus();
       })
@@ -2402,12 +2400,20 @@ const COLLABO_RESEARCH_REFERENCE_AUTHOR_ID = 'Bae, Hyerim';
       pauseRotationForCamera(duration);
       g.cameraPosition({ x: center.x, y: center.y, z: center.z + distance }, center, duration);
     }
-    const onSearch = () => {
-      viewportInteracted = true;
+    // The one search box filters this map and, in bibsearch.js, the publication list.
+    const applySearch = () => {
       selectedId = hoveredId = null;
       const query = searchInput.value.trim().toLocaleLowerCase();
       searchMatches = query ? new Set(data.nodes.filter(node => [node.name, ...(node.authors || []), ...(node.keywords || [])].join(' ').toLocaleLowerCase().includes(query)).map(node => node.id)) : null;
       refreshFocus();
+    };
+    const onSearch = () => {
+      viewportInteracted = true;
+      applySearch();
+    };
+    const clearSearch = () => {
+      searchInput.value = '';
+      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
     };
     searchInput.addEventListener('input', onSearch);
     const onSearchKey = event => { if (event.key === 'Enter') fitView(); };
@@ -2429,9 +2435,8 @@ const COLLABO_RESEARCH_REFERENCE_AUTHOR_ID = 'Bae, Hyerim';
     });
     const resetView = () => {
       viewportInteracted = true;
-      selectedId = hoveredId = draggedId = null;
-      searchMatches = null;
-      searchInput.value = '';
+      draggedId = null;
+      clearSearch();
       layerButtons.forEach(button => {
         visibleTypes.add(button.dataset.collaboLayer);
         button.setAttribute('aria-pressed', 'true');
@@ -2439,7 +2444,6 @@ const COLLABO_RESEARCH_REFERENCE_AUTHOR_ID = 'Bae, Hyerim';
       g.nodeVisibility(isVisible).linkVisibility(isLinkVisible);
       refreshFocus();
       fitView();
-      setBibSearchValue('');
     };
     backButton.addEventListener('click', resetView);
 
@@ -2495,6 +2499,7 @@ const COLLABO_RESEARCH_REFERENCE_AUTHOR_ID = 'Bae, Hyerim';
       wake();
     });
     document.getElementById('coauthor-graph-loader')?.remove();
+    if (searchInput.value) applySearch(); // Typed, or taken from the address, before the map was ready
 
     window.addEventListener('pagehide', event => {
       // Browsers may restore this same page and WebGL context from history.

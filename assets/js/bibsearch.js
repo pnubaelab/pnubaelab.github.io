@@ -1,6 +1,11 @@
 import { highlightSearchTerm } from "./highlight-search-term.js";
 
 document.addEventListener("DOMContentLoaded", function () {
+  // The search box above the research map, which also filters the map
+  const searchBox = document.getElementById("bibsearch");
+  const summary = document.getElementById("bibsearch-summary");
+  if (!searchBox) return;
+
   // actual bibsearch logic
   const filterItems = (searchTerm) => {
     document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
@@ -36,6 +41,15 @@ document.addEventListener("DOMContentLoaded", function () {
     hideEmptyGroups();
   };
 
+  // Above the list, says what it is filtered by: the search box may be out of sight.
+  const updateSummary = () => {
+    const label = searchBox.value.trim();
+    summary.hidden = !label;
+    if (!label) return;
+    const count = document.querySelectorAll(".bibliography > li:not(.unloaded)").length;
+    summary.querySelector("span").textContent = `${count} ${count === 1 ? "publication" : "publications"} for “${label}”`;
+  };
+
   const hideEmptyGroups = () => {
     document.querySelectorAll("h2.bibliography").forEach(function (element) {
       let iterator = element.nextElementSibling; // get next sibling element after h2, which can be h3 or ol
@@ -63,25 +77,29 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   };
 
+  // The input event reaches both the list and the map.
+  const setSearch = (value) => {
+    searchBox.value = value;
+    searchBox.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+
   const updateInputField = () => {
     let hashValue = decodeURIComponent(window.location.hash.substring(1)); // Remove the '#' character
     if (/^y\d{4}$/.test(hashValue)) hashValue = ""; // A year from the sidebar, not a search term
-    document.getElementById("bibsearch").value = hashValue;
-    filterItems(hashValue);
+    setSearch(hashValue);
   };
 
-  // Sensitive search. Only start searching if there's been no input for 300 ms
-  let timeoutId;
-  document.getElementById("bibsearch").addEventListener("input", function () {
-    clearTimeout(timeoutId); // Clear the previous timeout
-    const searchTerm = this.value.toLowerCase();
-    timeoutId = setTimeout(filterItems(searchTerm), 300);
+  searchBox.addEventListener("input", () => {
+    filterItems(searchBox.value.trim().toLowerCase());
+    updateSummary();
   });
+  summary.querySelector("button").addEventListener("click", () => setSearch(""));
 
   // Sent by the research map when a node is clicked
   document.addEventListener("bibsearch:entries", ({ detail }) => {
-    document.getElementById("bibsearch").value = detail.label;
+    searchBox.value = detail.label;
     showEntries(detail.ids);
+    updateSummary();
   });
 
   window.addEventListener("hashchange", updateInputField); // Update the filter when the hash changes
